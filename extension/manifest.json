@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Sturdy — Timmy Awareness",
+  "version": "1.0.0",
+  "description": "Demo extension scaffold for Timmy tab awareness.",
+  "permissions": ["tabs"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Sturdy"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-bg text-white font-mono;
+    -webkit-app-region: no-drag;
+    margin: 0;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #131318;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e1e28;
+    border-radius: 3px;
+  }
+}
