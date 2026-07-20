@@ -18,6 +18,31 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const url = require('url');
+
+// ── .env loader ──────────────────────────────────────────────
+// Keys live in a gitignored .env file, never on a command line (shell history)
+// and never in a source file. Must run BEFORE the service requires below, since
+// those read process.env at module load.
+(function loadEnv() {
+  const file = path.join(__dirname, '.env');
+  if (!fs.existsSync(file)) return;
+  try {
+    for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+      const t = line.trim();
+      if (!t || t.startsWith('#')) continue;
+      const eq = t.indexOf('=');
+      if (eq < 1) continue;
+      const key = t.slice(0, eq).trim();
+      let val = t.slice(eq + 1).trim();
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+        val = val.slice(1, -1);
+      }
+      if (!process.env[key]) process.env[key] = val;   // real env always wins
+    }
+    console.log('[dev] loaded .env');
+  } catch (e) { console.warn('[dev] .env unreadable:', e.message); }
+})();
+
 const jarvisBrain = require('./services/jarvis-brain');
 const jarvisSkills = require('./services/jarvis-skills');
 const geminiLive = require('./services/gemini-live');
@@ -469,10 +494,13 @@ async function api(req, res, pathname, query) {
     case '/api/jarvis/chat':
       return jarvisChat(req, res, me, body);
 
-    case '/api/jarvis/live-status':
+    case '/api/jarvis/live-status': {
+      const shape = geminiLive.keyShape();
       return send(res, 200, {
         available: geminiLive.isConfigured() && geminiLive.hasWebSocket(),
         key: geminiLive.isConfigured(),
+        key_shape_ok: shape.ok,
+        key_warning: geminiLive.isConfigured() && !shape.ok ? shape.note : null,
         node_ws: geminiLive.hasWebSocket(),
         node: process.version,
         model: geminiLive.MODEL,
@@ -481,6 +509,7 @@ async function api(req, res, pathname, query) {
               : !geminiLive.hasWebSocket() ? 'Node 22+ required for the built-in WebSocket client'
               : null
       });
+    }
 
     default:
       console.log('[dev] unhandled API:', req.method, pathname);

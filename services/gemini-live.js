@@ -27,6 +27,21 @@ function isConfigured() { return !!getApiKey(); }
 function hasWebSocket() { return typeof globalThis.WebSocket === 'function'; }
 
 /**
+ * Sanity-check the key SHAPE before we open a socket. Never returns the key.
+ * An OAuth/ephemeral token connects and then dies an hour later, which is a
+ * miserable thing to debug at 3am — better to say so up front.
+ */
+function keyShape() {
+  const k = getApiKey();
+  if (!k) return { ok: false, note: 'GEMINI_API_KEY not set' };
+  if (/^AIza[A-Za-z0-9_\-]{30,}$/.test(k)) return { ok: true, note: null };
+  if (/^ya29\.|^AQ\.|^auth_tokens\//.test(k)) {
+    return { ok: false, note: 'That looks like an OAuth or ephemeral token, not an AI Studio API key. It will expire in about an hour. Get one at aistudio.google.com/apikey — it starts with AIzaSy.' };
+  }
+  return { ok: false, note: 'Key does not match the expected AI Studio format (AIzaSy…, 39 chars). It may still work; if setup fails, check aistudio.google.com/apikey.' };
+}
+
+/**
  * Convert Anthropic-style tool schemas to Gemini functionDeclarations.
  * Same tools, same handlers, different wire format — this is the whole cost of
  * keeping the model swappable.
@@ -172,4 +187,4 @@ function connect(o) {
   };
 }
 
-module.exports = { connect, toGeminiTools, isConfigured, hasWebSocket, MODEL, VOICE };
+module.exports = { connect, toGeminiTools, isConfigured, hasWebSocket, keyShape, MODEL, VOICE };

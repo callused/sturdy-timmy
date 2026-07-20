@@ -418,7 +418,10 @@
       liveBtn.disabled = true;
       liveBtn.title = s.reason || 'live voice unavailable';
       liveLabel.textContent = 'Live voice — ' + (s.key ? 'needs Node 22+' : 'no Gemini key');
+      return;
     }
+    // Key present but the wrong shape: say so now, not in an hour when it expires.
+    if (s.key_warning) sys('⚠ <b>Key check:</b> ' + s.key_warning);
   }).catch(() => { liveBtn.disabled = true; });
 
   fetch('/api/jarvis/status').then((r) => r.json()).then((s) => {
