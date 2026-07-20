@@ -47,6 +47,8 @@ const jarvisBrain = require('./services/jarvis-brain');
 const jarvisSkills = require('./services/jarvis-skills');
 const geminiLive = require('./services/gemini-live');
 const wsServer = require('./services/ws-server');
+const gear = require('./services/gear');
+const lore = require('./services/lore');
 
 const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
@@ -160,7 +162,8 @@ const PAGES = {
   '/protocols': 'protocols.html', '/action-log': 'action-log.html',
   '/accountability': 'accountability.html', '/mind-map': 'mind-map.html',
   '/reset-password': 'reset-password.html', '/landing': 'index.html',
-  '/jarvis': 'jarvis.html'
+  '/jarvis': 'jarvis.html',
+  '/jungle': 'jungle.html', '/canopy': 'jungle.html', '/comic': 'comic.html'
 };
 
 function serveStatic(req, res, pathname) {
@@ -493,6 +496,46 @@ async function api(req, res, pathname, query) {
 
     case '/api/jarvis/chat':
       return jarvisChat(req, res, me, body);
+
+    // ── GEAR + LORE ─────────────────────────────────────────
+    case '/api/gear/vitrine':
+      return send(res, 200, { gear: gear.vitrine(DB.gear_ledger || {}) });
+
+    case '/api/gear/tiers': {
+      const claimed = ((DB.gear_ledger || {})['jersey-firstgen'] || []).length;
+      return send(res, 200, {
+        tiers: gear.TIERS,
+        founding_claimed: claimed,
+        founding_remaining: Math.max(0, gear.TIERS.founding.capped - claimed)
+      });
+    }
+
+    case '/api/gear/mine': {
+      if (!me) return send(res, 200, { owned: [], tier: 'free', credits: gear.credits('free', 0) });
+      const tier = me.tier || 'free';
+      return send(res, 200, {
+        owned: gear.ownedBy(DB.gear_ledger || {}, me.id),
+        tier,
+        slots: gear.TIERS[tier].gear_slots,
+        credits: gear.credits(tier, (DB.jarvis_minutes || {})[me.id] || 0)
+      });
+    }
+
+    case '/api/gear/claim': {
+      if (!me) return need();
+      const ledger = DB.gear_ledger = DB.gear_ledger || {};
+      const result = gear.claim(ledger, { gearId: body.gearId, userId: me.id, tier: me.tier || 'free' });
+      if (result.ok) saveDB();
+      return send(res, result.ok ? 200 : 409, result);
+    }
+
+    case '/api/lore/chapters':
+      return send(res, 200, { canon: lore.CANON, chapters: lore.chapters(DB.comic_art || {}) });
+
+    case '/api/lore/chapter': {
+      const c = lore.chapter(query.id);
+      return c ? send(res, 200, c) : send(res, 404, { error: 'no such chapter' });
+    }
 
     case '/api/jarvis/live-status': {
       const shape = geminiLive.keyShape();

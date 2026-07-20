@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Origin of the Sturdys</title>
+<link rel="icon" href="/icons/icon.svg">
+<style>
+  :root{
+    --canopy:#07130E; --canopy2:#0C1F17; --moss:#1E4034; --fern:#52B788;
+    --glow:#FFB84D; --lilac:#B388FF; --ink:#E8F5EE; --dim:#7E9A8C;
+    --line:rgba(232,245,238,.10);
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--canopy);color:var(--ink);font-family:var(--font);line-height:1.65}
+  a{color:var(--fern)}
+  nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px 28px;
+    backdrop-filter:blur(14px);background:rgba(7,19,14,.8);border-bottom:1px solid var(--line);font-size:13.5px}
+  nav .brand{font-weight:700}
+  nav a{text-decoration:none;color:var(--dim)}
+  nav a:hover{color:var(--ink)}
+
+  .shell{display:grid;grid-template-columns:250px 1fr;gap:44px;max-width:1140px;margin:0 auto;padding:40px 28px 90px}
+  @media(max-width:880px){.shell{grid-template-columns:1fr;gap:24px}}
+
+  .toc{position:sticky;top:78px;align-self:start}
+  .toc h4{font:700 10.5px var(--mono);letter-spacing:.2em;color:var(--fern);margin:0 0 14px}
+  .toc a{display:block;padding:9px 12px;border-radius:9px;text-decoration:none;color:var(--dim);
+    font-size:13.5px;border-left:2px solid transparent;transition:.15s}
+  .toc a:hover{color:var(--ink);background:rgba(232,245,238,.04)}
+  .toc a.on{color:var(--ink);border-left-color:var(--fern);background:rgba(82,183,136,.08)}
+
+  .hero{margin-bottom:52px}
+  .hero .eyebrow{font:700 11px var(--mono);letter-spacing:.24em;color:var(--fern)}
+  .hero h1{font-size:clamp(34px,5.6vw,60px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 18px}
+  .hero p{color:var(--dim);font-size:17px;max-width:60ch}
+  .canonbox{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--canopy2);margin-top:28px}
+  .canonbox .k{font:700 10px var(--mono);letter-spacing:.18em;color:var(--glow)}
+  .canonbox p{margin:8px 0 20px;color:var(--ink);font-size:15px}
+  .canonbox ul{margin:8px 0 0;padding-left:18px;color:var(--dim);font-size:14px}
+  .canonbox li{margin:6px 0}
+
+  .chapter{padding:44px 0;border-top:1px solid var(--line)}
+  .chapter .n{font:700 11px var(--mono);letter-spacing:.2em;color:var(--fern)}
+  .chapter h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em;margin:12px 0 6px}
+  .chapter .hook{font-size:18px;color:var(--glow);font-style:italic;margin:0 0 20px}
+  .chapter .body{font-size:16px;color:#C7DBD0;max-width:64ch}
+
+  .panels{margin-top:26px;display:grid;gap:14px}
+  .panel{border:1px dashed rgba(232,245,238,.16);border-radius:14px;padding:18px 20px;background:rgba(12,31,23,.55)}
+  .panel .pn{font:700 10px var(--mono);letter-spacing:.16em;color:var(--lilac)}
+  .panel .desc{font-size:14px;color:var(--dim);margin-top:7px}
+  .panel img{width:100%;border-radius:10px;display:block;margin-top:12px}
+  .status{display:inline-flex;align-items:center;gap:7px;font:11px var(--mono);letter-spacing:.1em;
+    color:#5E7D6E;margin-top:18px}
+  .status i{width:6px;height:6px;border-radius:50%;background:#5E7D6E;font-style:normal}
+  footer{border-top:1px solid var(--line);padding:30px 28px 60px;color:var(--dim);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">SturdyBuddy</span>
+  <a href="/jungle">← The Canopy</a>
+  <a href="/jungle#gear">Gear</a>
+  <a href="/jarvis">Talk to Timmy</a>
+</nav>
+
+<div class="shell">
+  <aside class="toc">
+    <h4>THE ORIGIN</h4>
+    <div id="toc"></div>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Lore · Canon</div>
+      <h1>The Origin of the Sturdys</h1>
+      <p id="premise"></p>
+      <div class="canonbox">
+        <div class="k">THE GLOW</div>
+        <p id="antagonist"></p>
+        <div class="k">THE THESIS</div>
+        <p id="thesis"></p>
+        <div class="k">RULES THAT CANNOT BREAK</div>
+        <ul id="rules"></ul>
+      </div>
+    </div>
+    <div id="chapters"></div>
+  </main>
+</div>
+
+<footer>Written by Philippe Tapsoba · art in progress · panels appear here as they're drawn</footer>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+
+  fetch('/api/lore/chapters').then((r) => r.json()).then(async (d) => {
+    $('#premise').textContent = d.canon.premise;
+    $('#antagonist').textContent = d.canon.antagonist;
+    $('#thesis').textContent = d.canon.thesis;
+    $('#rules').innerHTML = d.canon.rules.map((r) => '<li>' + r + '</li>').join('');
+
+    $('#toc').innerHTML = d.chapters.map((c) =>
+      `<a href="#${c.id}" data-id="${c.id}">${String(c.n).padStart(2, '0')} · ${c.title}</a>`).join('');
+
+    // full text per chapter, panels included
+    const full = await Promise.all(d.chapters.map((c) =>
+      fetch('/api/lore/chapter?id=' + encodeURIComponent(c.id)).then((r) => r.json())));
+
+    $('#chapters').innerHTML = full.map((c, i) => `
+      <article class="chapter" id="${c.id}">
+        <div class="n">CHAPTER ${String(c.n).padStart(2, '0')}</div>
+        <h2>${c.title}</h2>
+        <p class="hook">${c.hook}</p>
+        <p class="body">${c.body}</p>
+        <div class="panels">
+          ${c.panels.map((p, j) => `
+            <div class="panel">
+              <div class="pn">PANEL ${j + 1}</div>
+              <div class="desc">${p}</div>
+              <img src="/comic/${c.id}-${j + 1}.png" alt="" onerror="this.remove()">
+            </div>`).join('')}
+        </div>
+        <div class="status ${d.chapters[i].art ? 'art' : ''}"><i></i>${d.chapters[i].art ? 'ILLUSTRATED' : 'WRITTEN — ART IN PROGRESS'}</div>
+      </article>`).join('');
+
+    // highlight the chapter you're reading
+    const links = [...document.querySelectorAll('#toc a')];
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (!en.isIntersecting) return;
+      links.forEach((a) => a.classList.toggle('on', a.dataset.id === en.target.id));
+    }), { rootMargin: '-25% 0px -65% 0px' });
+    document.querySelectorAll('.chapter').forEach((el) => io.observe(el));
+
+    if (location.hash) {
+      const el = document.querySelector(location.hash);
+      if (el) el.scrollIntoView();
+    }
+  }).catch(() => {
+    $('#chapters').innerHTML = '<p style="color:#7E9A8C">The story is offline right now.</p>';
+  });
+})();
+</script>
+</body>
+</html>

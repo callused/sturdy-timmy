@@ -33,6 +33,8 @@ Open **http://localhost:3000** — that's it.
 | Route | What you'll see |
 |:--|:--|
 | **`/`** | Timmy Lite — the focus app, with the whole living world running |
+| **`/jungle`** | **The Canopy** — the new homepage: parallax jungle, lore, gear vitrine, paths |
+| **`/comic`** | The Origin of the Sturdys — six chapters with panel scripts |
 | **`/jarvis`** | **Talk to Timmy.** Voice + text, four skill lanes, the gorilla lights up |
 | **`/hero`** | *Timmy's Sunset Study Drift* — the 12-second cinematic hero loop |
 | **`/download`** | Download page + the Timmy Buddy Chrome extension |
@@ -119,6 +121,40 @@ three-week-old build. `dev-server.js` stays dependency-free.
 Browser limits in Standard mode, handled rather than ignored: Chrome cuts utterances at
 ~15 s (speech is chunked and queued), recognition needs a network round trip, Firefox has
 it off by default (feature-detected, falls back to text), and voices differ per OS.
+
+---
+
+## 🌿 The Canopy — lore, gear, and honest scarcity
+
+`/jungle` replaces the SaaS-template homepage with a place. The colour story carries the
+story: **amber pulls you down, green is home.**
+
+**The lore** (`services/lore.js`) — six chapters with panel scripts an illustrator can
+work from. The thesis the whole product rests on:
+
+> The Canopy was never lost to an enemy. It was lost one glance at a time.
+> And it is not retaken by a hero who never looked down. It is retaken by whoever climbs back.
+
+**The gear** (`services/gear.js`) — eight items across five rarities. Two rules:
+
+1. **Gear is earned, never bought.** Money buys compute and features. It has never bought
+   a collectible here. That's the only thing keeping a hundred-day mantle worth wearing.
+2. **A claim count is a fact.** `claimed` is the length of the real ledger. Zero renders
+   as zero. Editions genuinely close — the 501st claim is refused, with a reason.
+
+| Tier | Price | Gear ceiling | Jarvis |
+|:--|:--|:--|:--|
+| **Wanderer** | Free | Uncommon | Text |
+| **Keeper** | $9/mo | Legendary | Live voice · 300 min/mo |
+| **First Generation** | $9/mo + $40 once | First Gen | Live voice · 500 min/mo · capped at 500 |
+
+The **credit meter** is the business model made visible: a subscription funds Jarvis
+compute, and the user watches the minutes they actually own. `credits()` never returns a
+negative balance or a flattering percentage.
+
+```bash
+node services/gear.test.js     # 40 assertions on scarcity, gates and honest counts
+```
 
 ---
 

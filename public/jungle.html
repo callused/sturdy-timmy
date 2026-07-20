@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SturdyBuddy — The Canopy</title>
+<meta name="description" content="The jungle counts returns, not perfect records. Meet Timmy, keeper of the Canopy.">
+<link rel="icon" href="/icons/icon.svg">
+<style>
+  :root{
+    /* the colour story IS the lore: amber pulls you down, green is home */
+    --canopy:#07130E; --canopy2:#0C1F17; --moss:#1E4034; --leaf:#2D6A4F; --fern:#52B788;
+    --glow:#FFB84D; --glow2:#FF8A3D;
+    --violet:#7C4DFF; --lilac:#B388FF; --sky:#38BDF8;
+    --ink:#E8F5EE; --dim:#7E9A8C; --line:rgba(232,245,238,.10);
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--canopy);color:var(--ink);font-family:var(--font);overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .eyebrow{font:600 11px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--fern)}
+  h2{font-size:clamp(30px,4.4vw,52px);line-height:1.06;margin:14px 0 16px;letter-spacing:-.022em}
+  .lede{font-size:17px;line-height:1.68;color:var(--dim);max-width:62ch}
+
+  /* ── nav ───────────────────────────────────────── */
+  nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:26px;
+    padding:15px 30px;backdrop-filter:blur(14px);background:rgba(7,19,14,.72);border-bottom:1px solid var(--line)}
+  nav .brand{font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+  nav .brand i{width:9px;height:9px;border-radius:50%;background:var(--fern);box-shadow:0 0 12px var(--fern);font-style:normal}
+  nav a.n{font-size:13.5px;color:var(--dim);text-decoration:none;transition:.15s}
+  nav a.n:hover{color:var(--ink)}
+  nav .sp{margin-left:auto}
+  .btn{display:inline-block;border:0;border-radius:10px;padding:10px 18px;font:600 13.5px var(--font);
+    cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .25s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.p{background:linear-gradient(135deg,var(--fern),var(--leaf));color:#04120C;box-shadow:0 6px 22px rgba(82,183,136,.32)}
+  .btn.g{background:linear-gradient(135deg,var(--glow),var(--glow2));color:#231200;box-shadow:0 6px 22px rgba(255,184,77,.28)}
+  .btn.o{background:transparent;border:1px solid var(--line);color:var(--ink)}
+
+  /* ── 1. THE CANOPY ─────────────────────────────── */
+  .canopy{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:110px 0 70px}
+  .layer{position:absolute;inset:-6%;pointer-events:none;will-change:transform}
+  .sun{position:absolute;left:50%;top:-14%;width:min(720px,90vw);aspect-ratio:1;transform:translateX(-50%);
+    background:radial-gradient(circle,rgba(82,183,136,.30) 0%,rgba(45,106,79,.12) 42%,transparent 68%)}
+  .hero{position:relative;z-index:5;text-align:center;max-width:860px;padding:0 24px}
+  .hero h1{font-size:clamp(34px,5.4vw,70px);line-height:1.03;margin:16px auto 0;letter-spacing:-.038em;
+    font-weight:800;max-width:16ch}
+  .hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--fern),var(--sky),var(--lilac));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sub{font-size:clamp(16px,2vw,20px);color:var(--dim);margin:20px auto 0;max-width:54ch;line-height:1.6}
+  #timmyMount{width:min(176px,32vw);height:min(176px,32vw);margin:0 auto;filter:drop-shadow(0 22px 54px rgba(82,183,136,.30))}
+
+  .intent{margin:34px auto 0;max-width:560px;display:flex;gap:9px}
+  .intent input{flex:1;background:rgba(12,31,23,.9);border:1px solid var(--line);border-radius:12px;
+    color:var(--ink);font:15px var(--font);padding:15px 17px;outline:none}
+  .intent input:focus{border-color:var(--fern);box-shadow:0 0 0 3px rgba(82,183,136,.15)}
+  .intent input::placeholder{color:#4E6B5D}
+  .whisper{font:12.5px var(--mono);color:var(--fern);margin-top:14px;min-height:19px;opacity:0;transition:opacity .4s}
+  .whisper.on{opacity:1}
+
+  .scrollcue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:5;
+    font:600 10.5px var(--mono);letter-spacing:.2em;color:var(--dim);text-align:center;text-decoration:none}
+  .scrollcue span{display:block;margin-top:8px;font-size:15px;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(7px)}}
+
+  .firefly{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--glow);
+    box-shadow:0 0 9px 2px rgba(255,184,77,.65);opacity:0;animation:drift linear infinite}
+  @keyframes drift{
+    0%{opacity:0;transform:translate(0,0)}
+    12%{opacity:.85}
+    88%{opacity:.6}
+    100%{opacity:0;transform:translate(var(--dx),var(--dy))}
+  }
+
+  /* ── sections ──────────────────────────────────── */
+  section{position:relative;padding:110px 0}
+  .glowsec{background:
+     radial-gradient(900px 420px at 50% 100%,rgba(255,138,61,.14),transparent 70%),
+     linear-gradient(180deg,var(--canopy),#120C08 62%,var(--canopy))}
+  .glowsec h2 em{font-style:normal;color:var(--glow)}
+  .twocol{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  @media(max-width:900px){.twocol{grid-template-columns:1fr;gap:34px}}
+
+  .quote{border-left:2px solid var(--glow);padding:6px 0 6px 22px;font-size:19px;line-height:1.6;color:var(--ink)}
+  .quote small{display:block;margin-top:11px;font:12px var(--mono);color:var(--dim);letter-spacing:.06em}
+
+  /* ── comic ─────────────────────────────────────── */
+  .rail{display:flex;gap:18px;overflow-x:auto;padding:8px 4px 22px;scroll-snap-type:x mandatory;margin-top:34px}
+  .rail::-webkit-scrollbar{height:7px}
+  .rail::-webkit-scrollbar-thumb{background:var(--moss);border-radius:4px}
+  .ch{scroll-snap-align:start;flex:0 0 316px;background:linear-gradient(170deg,var(--canopy2),#0A1912);
+    border:1px solid var(--line);border-radius:16px;padding:22px;cursor:pointer;transition:.22s;text-decoration:none;display:block}
+  .ch:hover{transform:translateY(-5px);border-color:rgba(82,183,136,.5);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  .ch .num{font:700 11px var(--mono);color:var(--fern);letter-spacing:.16em}
+  .ch h3{font-size:20px;margin:9px 0 9px;letter-spacing:-.015em}
+  .ch p{font-size:13.5px;line-height:1.6;color:var(--dim);margin:0}
+  .ch .state{margin-top:16px;font:11px var(--mono);letter-spacing:.1em;color:#5E7D6E;
+    display:flex;align-items:center;gap:7px}
+  .ch .state i{width:6px;height:6px;border-radius:50%;background:#5E7D6E;font-style:normal}
+  .ch .state.art i{background:var(--fern)}
+
+  /* ── vitrine ───────────────────────────────────── */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:16px;margin-top:34px}
+  .item{position:relative;background:linear-gradient(170deg,var(--canopy2),#091710);border:1px solid var(--line);
+    border-radius:16px;padding:20px;overflow:hidden;transition:.22s}
+  .item:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  .item .halo{position:absolute;top:-42px;right:-42px;width:130px;height:130px;border-radius:50%;
+    filter:blur(30px);opacity:.28;pointer-events:none}
+  .item .badge{font:700 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;
+    padding:4px 9px;border-radius:999px;display:inline-block}
+  .item h4{font-size:16.5px;margin:13px 0 6px;letter-spacing:-.01em}
+  .item .lore{font-size:12.5px;line-height:1.55;color:var(--dim);font-style:italic;min-height:38px}
+  .item .how{font-size:12px;line-height:1.5;color:var(--fern);margin-top:12px;
+    padding-top:12px;border-top:1px solid var(--line)}
+  .item .count{margin-top:12px;font:11.5px var(--mono);color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+  .item .bar{height:3px;background:rgba(232,245,238,.09);border-radius:2px;margin-top:7px;overflow:hidden}
+  .item .bar i{display:block;height:100%;border-radius:2px}
+  .item.locked{opacity:.62}
+  .item.locked h4,.item.locked .lore{filter:blur(3.5px);user-select:none}
+  .item .lockmsg{position:absolute;inset:auto 0 0 0;padding:10px 20px 18px;
+    font:600 11px var(--mono);letter-spacing:.08em;color:var(--lilac);
+    background:linear-gradient(transparent,rgba(9,23,16,.96) 42%)}
+
+  /* ── paths ─────────────────────────────────────── */
+  .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px;align-items:start}
+  @media(max-width:900px){.paths{grid-template-columns:1fr}}
+  .path{background:linear-gradient(170deg,var(--canopy2),#091710);border:1px solid var(--line);
+    border-radius:18px;padding:26px;position:relative}
+  .path.hero{border-color:rgba(124,77,255,.5);box-shadow:0 0 0 1px rgba(124,77,255,.18),0 22px 60px rgba(124,77,255,.14)}
+  .path .tag{font:700 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--fern)}
+  .path.hero .tag{color:var(--lilac)}
+  .path .price{font-size:38px;font-weight:800;letter-spacing:-.03em;margin:10px 0 2px}
+  .path .price small{font-size:14px;font-weight:500;color:var(--dim)}
+  .path ul{list-style:none;padding:0;margin:20px 0 22px}
+  .path li{font-size:13.5px;line-height:1.5;color:var(--dim);padding:7px 0 7px 24px;position:relative}
+  .path li::before{content:'';position:absolute;left:4px;top:14px;width:7px;height:7px;border-radius:50%;
+    background:var(--leaf)}
+  .path.hero li::before{background:var(--violet)}
+  .path .cap{font:11px var(--mono);color:var(--lilac);margin-top:14px;letter-spacing:.05em}
+  .meter{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+  .meter .lbl{font:11px var(--mono);color:var(--dim);display:flex;justify-content:space-between}
+  .meter .bar{height:5px;background:rgba(232,245,238,.09);border-radius:3px;margin-top:8px;overflow:hidden}
+  .meter .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--sky));border-radius:3px}
+
+  /* ── market door ───────────────────────────────── */
+  .door{border:1px dashed rgba(179,136,255,.42);border-radius:20px;padding:46px 34px;text-align:center;
+    background:radial-gradient(700px 260px at 50% 0%,rgba(124,77,255,.14),transparent 72%)}
+  .door .soon{font:700 10.5px var(--mono);letter-spacing:.22em;color:var(--lilac)}
+  .door h3{font-size:clamp(24px,3.4vw,36px);margin:14px 0 12px;letter-spacing:-.025em}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--dim);font-size:13px}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.9,.3,1),transform .7s cubic-bezier(.2,.9,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .firefly,.scrollcue span{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><i></i>SturdyBuddy</div>
+  <a class="n" href="#origin">Origin</a>
+  <a class="n" href="#gear">Gear</a>
+  <a class="n" href="#paths">Paths</a>
+  <a class="n" href="/jarvis">Talk to Timmy</a>
+  <div class="sp"></div>
+  <a class="btn p" href="/app">Enter the Canopy</a>
+</nav>
+
+<!-- ══ 1. THE CANOPY ══ -->
+<header class="canopy">
+  <div class="layer" id="l1"><div class="sun"></div></div>
+  <div class="layer" id="l2">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+      <path d="M0 0h1440v190c-120 44-250-16-360 26S850 300 720 262 470 178 350 214 110 250 0 196Z" fill="#0E241A"/>
+      <path d="M0 900h1440V700c-140-40-250 22-380-12S840 618 700 656 460 742 330 706 120 660 0 706Z" fill="#0E241A"/>
+    </svg>
+  </div>
+  <div class="layer" id="l3">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+      <path d="M0 0h1440v92c-150 52-260-10-400 30S880 208 740 168 470 96 330 132 130 156 0 108Z" fill="#16362A" opacity=".92"/>
+      <g fill="#1E4034" opacity=".85">
+        <ellipse cx="90"  cy="150" rx="120" ry="34" transform="rotate(-18 90 150)"/>
+        <ellipse cx="1350" cy="180" rx="130" ry="36" transform="rotate(16 1350 180)"/>
+        <ellipse cx="1390" cy="760" rx="120" ry="32" transform="rotate(-12 1390 760)"/>
+        <ellipse cx="60"  cy="800" rx="130" ry="34" transform="rotate(10 60 800)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="layer" id="flies"></div>
+
+  <div class="hero">
+    <div id="timmyMount"></div>
+    <div class="eyebrow" style="margin-top:22px">Keeper of the Canopy</div>
+    <h1>The jungle counts<br><em>returns</em>, not records.</h1>
+    <p class="sub">Timmy went down to the Glow like everyone else. He stayed longer than most.
+       What makes him the keeper is that he climbed back — and he is still at the treeline, waiting for you.</p>
+
+    <form class="intent" id="intentForm" autocomplete="off">
+      <input id="intentInput" placeholder="What are you climbing for today?" maxlength="90" aria-label="Your intention">
+      <button class="btn p" type="submit">Say it</button>
+    </form>
+    <div class="whisper" id="whisper"></div>
+  </div>
+
+  <a class="scrollcue" href="#glow">THE GLOW<span>↓</span></a>
+</header>
+
+<!-- ══ 2. THE GLOW ══ -->
+<section class="glowsec" id="glow">
+  <div class="wrap twocol">
+    <div class="reveal">
+      <div class="eyebrow" style="color:var(--glow)">Chapter Two</div>
+      <h2>It never attacked. It just kept being <em>interesting</em>.</h2>
+      <p class="lede">A light appeared between the roots and showed the Sturdys wonderful things. True things.
+         Things from far away and long ago — and not one of them was the thing they had climbed for.</p>
+      <p class="lede" style="margin-top:16px">The first Sturdy to look down did not fall. She simply stayed
+         one more moment, and then one more. The Canopy did not fall either. It emptied.</p>
+    </div>
+    <div class="reveal">
+      <div class="quote">
+        Timmy doesn't block the site.<br>Timmy blocks the spiral.
+        <small>— the only promise that matters</small>
+      </div>
+      <p class="lede" style="margin-top:26px;font-size:15px">
+        Rest is not the enemy. Nobody here will shame you for going down —
+        every Sturdy has gone down, including him. The enemy is the hour that
+        passes without anyone choosing it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 3. THE ORIGIN ══ -->
+<section id="origin">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">The Origin</div>
+      <h2>Six chapters. One climb.</h2>
+      <p class="lede">The story of how the Canopy emptied, and who went back up first.
+         Written now, illustrated as we go — nothing here pretends to be finished before it is.</p>
+    </div>
+    <div class="rail" id="chapters"></div>
+  </div>
+</section>
+
+<!-- ══ 4. THE VITRINE ══ -->
+<section id="gear" style="background:linear-gradient(180deg,var(--canopy),#0A1B13,var(--canopy))">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">The Vitrine</div>
+      <h2>Gear is earned. Never bought.</h2>
+      <p class="lede">Every piece has a condition that a machine can check. Money buys compute and features —
+         it has never bought a collectible here, and it never will. That is the only thing that keeps a
+         hundred-day mantle worth wearing.</p>
+      <p class="lede" style="margin-top:14px;color:var(--fern);font-size:14.5px">
+         Counts below are live from the ledger. When something says zero, it means zero.</p>
+    </div>
+    <div class="grid" id="vitrine"></div>
+  </div>
+</section>
+
+<!-- ══ 5. THE PATHS ══ -->
+<section id="paths">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Two Paths</div>
+      <h2>What you get, plainly.</h2>
+      <p class="lede">Timmy's live voice runs on compute that costs real money per minute.
+         A Keeper subscription funds that directly — and you can watch the meter.
+         Everything that doesn't cost us per-minute stays free.</p>
+    </div>
+    <div class="paths" id="paths"></div>
+  </div>
+</section>
+
+<!-- ══ 6. THE MARKET ══ -->
+<section>
+  <div class="wrap">
+    <div class="door reveal">
+      <div class="soon">Not built yet</div>
+      <h3>The Timmy Market</h3>
+      <p class="lede" style="margin:0 auto">A place to see what's rare, show what you've earned, and trade
+         with Sturdys who earned theirs. It opens when there is enough gear in the world to make a market
+         real — not before. Saying otherwise would be the first lie on this page.</p>
+      <a class="btn o" style="margin-top:22px" href="/app">Start earning first</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+    <strong style="color:var(--ink)">SturdyBuddy</strong>
+    <span>Built by Philippe Tapsoba</span>
+    <span class="sp" style="margin-left:auto"></span>
+    <a href="/jarvis" style="text-decoration:none">Talk to Timmy</a>
+    <a href="/blog" style="text-decoration:none">Blog</a>
+    <a href="/download" style="text-decoration:none">Extension</a>
+  </div>
+</footer>
+
+<script src="/js/timmy-avatar.js"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+
+  /* Timmy lives in the hero and watches the cursor. */
+  const timmy = TimmyAvatar.mount($('#timmyMount'));
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── parallax: three layers, three speeds ── */
+  if (!REDUCED) {
+    const layers = [[$('#l1'), 12], [$('#l2'), 26], [$('#l3'), 46]];
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    addEventListener('mousemove', (e) => {
+      tx = (e.clientX / innerWidth - .5) * 2;
+      ty = (e.clientY / innerHeight - .5) * 2;
+    });
+    (function tick() {
+      cx += (tx - cx) * .05; cy += (ty - cy) * .05;
+      layers.forEach(([el, d]) => { if (el) el.style.transform = `translate(${-cx * d}px,${-cy * d * .6}px)`; });
+      requestAnimationFrame(tick);
+    })();
+
+    /* fireflies — the Glow, drifting up through the canopy */
+    const box = $('#flies');
+    for (let i = 0; i < 26; i++) {
+      const f = document.createElement('div');
+      f.className = 'firefly';
+      f.style.left = Math.random() * 100 + '%';
+      f.style.top = (55 + Math.random() * 45) + '%';
+      f.style.setProperty('--dx', (Math.random() * 130 - 65) + 'px');
+      f.style.setProperty('--dy', -(160 + Math.random() * 320) + 'px');
+      f.style.animationDuration = (9 + Math.random() * 11) + 's';
+      f.style.animationDelay = (Math.random() * 12) + 's';
+      box.appendChild(f);
+    }
+  }
+
+  /* ── the intention: the product's whole thesis in one input ── */
+  const LINES = [
+    'Heard. The branch is yours — go take it.',
+    'Said out loud. That is the part most people skip.',
+    'Good. Now the only question is when you start.',
+    'Named it. The Glow gets harder to follow once you have.'
+  ];
+  $('#intentForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = $('#intentInput').value.trim();
+    if (!v) return;
+    timmy.setState('speaking');
+    const w = $('#whisper');
+    w.textContent = '“' + LINES[Math.floor(Math.random() * LINES.length)] + '”';
+    w.classList.add('on');
+    setTimeout(() => timmy.setState('idle'), 2400);
+    try { sessionStorage.setItem('sturdy_intent', v); } catch (err) {}
+  });
+  $('#intentInput').addEventListener('focus', () => timmy.setState('listening'));
+  $('#intentInput').addEventListener('blur', () => { if (timmy.state === 'listening') timmy.setState('idle'); });
+
+  /* ── reveal on scroll ── */
+  const io = new IntersectionObserver((es) => es.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  /* ── comic chapters ── */
+  fetch('/api/lore/chapters').then((r) => r.json()).then((d) => {
+    $('#chapters').innerHTML = d.chapters.map((c) => `
+      <a class="ch reveal" href="/comic#${c.id}">
+        <div class="num">CHAPTER ${String(c.n).padStart(2, '0')}</div>
+        <h3>${c.title}</h3>
+        <p>${c.hook}</p>
+        <div class="state ${c.art ? 'art' : ''}"><i></i>${c.art ? 'ILLUSTRATED' : 'WRITTEN · ART IN PROGRESS'}</div>
+      </a>`).join('');
+    document.querySelectorAll('#chapters .reveal').forEach((el) => io.observe(el));
+  }).catch(() => { $('#chapters').innerHTML = '<p class="lede">The story is offline right now.</p>'; });
+
+  /* ── vitrine: real counts, locked items silhouetted ── */
+  fetch('/api/gear/vitrine').then((r) => r.json()).then((d) => {
+    $('#vitrine').innerHTML = d.gear.map((g) => {
+      const locked = g.min_tier === 'pro';
+      const pct = g.edition ? Math.round((g.claimed / g.edition) * 100) : 0;
+      return `
+      <div class="item reveal ${locked ? 'locked' : ''}">
+        <div class="halo" style="background:${g.color}"></div>
+        <span class="badge" style="color:${g.color};background:${g.color}1F;border:1px solid ${g.color}44">${g.rarity_label}</span>
+        <h4>${g.name}</h4>
+        <div class="lore">${g.lore}</div>
+        <div class="how">${g.how}</div>
+        ${g.edition ? `
+          <div class="count"><span>${g.claimed} of ${g.edition} claimed</span><span>${g.sold_out ? 'CLOSED' : g.remaining + ' left'}</span></div>
+          <div class="bar"><i style="width:${pct}%;background:${g.color}"></i></div>`
+        : `<div class="count"><span>${g.claimed} earned</span><span>open</span></div>`}
+        ${locked ? '<div class="lockmsg">◆ KEEPER GEAR</div>' : ''}
+      </div>`;
+    }).join('');
+    document.querySelectorAll('#vitrine .reveal').forEach((el) => io.observe(el));
+  }).catch(() => { $('#vitrine').innerHTML = '<p class="lede">The vitrine is offline right now.</p>'; });
+
+  /* ── paths ── */
+  fetch('/api/gear/tiers').then((r) => r.json()).then((d) => {
+    const order = ['free', 'pro', 'founding'];
+    $('#paths').innerHTML = order.map((k) => {
+      const t = d.tiers[k];
+      const isHero = k === 'pro';
+      const price = t.price_month === 0 ? 'Free'
+        : '$' + t.price_month + '<small>/mo</small>' + (t.one_time ? ' <small>+ $' + t.one_time + ' once</small>' : '');
+      return `
+      <div class="path reveal ${isHero ? 'hero' : ''}">
+        <div class="tag">${t.label}</div>
+        <div class="price">${price}</div>
+        <ul>${t.perks.map((p) => '<li>' + p + '</li>').join('')}</ul>
+        ${t.jarvis_minutes ? `
+          <div class="meter">
+            <div class="lbl"><span>JARVIS COMPUTE</span><span>${t.jarvis_minutes} min / mo</span></div>
+            <div class="bar"><i style="width:100%"></i></div>
+            <div class="lbl" style="margin-top:7px;color:#5E7D6E">Your subscription pays for these minutes directly.</div>
+          </div>` : `
+          <div class="meter">
+            <div class="lbl"><span>JARVIS</span><span>text only</span></div>
+            <div class="lbl" style="margin-top:7px;color:#5E7D6E">Live voice costs compute per minute, so it lives on Keeper.</div>
+          </div>`}
+        ${t.capped ? `<div class="cap">◆ Capped at ${t.capped}. ${d.founding_remaining} remaining.</div>` : ''}
+        <a class="btn ${isHero ? 'g' : 'o'}" style="margin-top:20px;width:100%;text-align:center" href="/app">
+          ${k === 'free' ? 'Start free' : k === 'pro' ? 'Become a Keeper' : 'Claim a number'}</a>
+      </div>`;
+    }).join('');
+    document.querySelectorAll('#paths .reveal').forEach((el) => io.observe(el));
+  }).catch(() => { $('#paths').innerHTML = '<p class="lede">Pricing is offline right now.</p>'; });
+})();
+</script>
+</body>
+</html>
