@@ -1,110 +1,142 @@
+<div align="center">
+
 # 🦍 SturdyBuddy
 
-**Interrupt the impulse before it becomes regret.**
+### *Interrupt the impulse before it becomes regret.*
 
-SturdyBuddy is a local-first digital discipline system. **Timmy** is the accountable
-companion who remembers what you committed to, notices when you drift, creates a
-deliberate pause, and helps you recover before one impulse steals the next hour.
+**Timmy** is an accountability companion who remembers what you committed to,
+notices when you drift, creates a deliberate pause, and helps you recover
+before one impulse steals the next hour.
 
-Not a blocker. Not a timer. A recovery layer.
+Not a blocker. Not another timer. **A recovery layer.**
+
+`Discipline. System. Freedom.`
+
+</div>
 
 ---
 
-## Run it in 10 seconds
+## ⚡ Run it in 10 seconds
 
-**Windows:** double-click `START_STURDY.bat`
+**Windows** → double-click **`START_STURDY.bat`**
 
 **Anything else:**
 ```bash
 node dev-server.js
 ```
 
-Then open **http://localhost:3000**
+Open **http://localhost:3000** — that's it.
 
-No `npm install`. No database. No API keys required. The dev server uses Node
-built-ins only and persists to `.sturdy-local/data.json`, so your test data
-survives restarts.
+> No `npm install`. No database. No API keys. The dev server uses **only Node built-ins**
+> and saves state to `.sturdy-local/data.json`, so your test data survives restarts.
 
-| URL | What it is |
-|---|---|
-| `/` | Timmy Lite — the focus app (the living world runs here) |
-| `/hero` | "Timmy's Sunset Study Drift" — the 12-second cinematic hero loop |
-| `/download` | Download page + the Timmy Buddy Chrome extension |
-| `/account` | Profile, country, socials, Timmy SMS opt-in |
-| `/demo` | The 15-second product demo |
-| `/health` | `{"status":"healthy"}` |
-
-### Optional: give Timmy a real brain
-```bash
-set ANTHROPIC_API_KEY=sk-ant-...      # Windows
-export ANTHROPIC_API_KEY=sk-ant-...   # macOS/Linux
-```
-Without a key, `/api/timmy/checkin` returns honest fallback lines and flags
-`ai: false` — it never fakes AI (Manifesto §0.2, no phantom success).
+| Route | What you'll see |
+|:--|:--|
+| **`/`** | Timmy Lite — the focus app, with the whole living world running |
+| **`/hero`** | *Timmy's Sunset Study Drift* — the 12-second cinematic hero loop |
+| **`/download`** | Download page + the Timmy Buddy Chrome extension |
+| **`/account`** | Profile, country, socials, Timmy SMS opt-in |
+| **`/demo`** | The 15-second product demo |
+| **`/health`** | `{"status":"healthy"}` |
 
 ---
 
-## What's inside
+## 🌍 The Living World
 
-**The living world** — one script tag (`/js/sturdy-connect.js`) loads and wires
-everything below through the `SturdyWorld` event bus. Every event derives from the
-*real* session timer; nothing fires unless the user actually did it.
+One script tag — `/js/sturdy-connect.js` — loads and wires everything below through the
+`SturdyWorld` event bus. **Every event derives from the real session timer.** Nothing fires
+unless the user actually did it.
 
-- **Monkey Room** (`public/js/monkey-room.js`) — a live presence strip: one mini-Timmy
-  per real active user, each looping its own idle life. Real heartbeat counts only.
-- **Boss Battles** (`public/js/boss-battle.js`) — every focus session becomes a fight
-  with a distraction demon whose **HP bar *is* the timer**. Five-boss rotating roster.
-- **Jungle FM** (`public/js/jungle-fm.js`) — generative lo-fi focus radio synthesized
-  live in WebAudio. No audio files, no streams, works offline.
-- **Timmy 2.0** (`public/js/timmy2/`) — the reactive state machine:
-  `idle · working · distracted · celebrating`, driven by telemetry, with a React
-  hook and a vanilla adapter. **Unit-tested** (see below).
-- **Hero loop** (`public/hero/timmy-drift.html`) — 12-second seamless ambient scene,
-  pure SVG + CSS, ~34 KB, honors `prefers-reduced-motion`.
-- **Timmy Buddy extension** (`public/extension/timmy-buddy/`) — an MV3 Chrome
-  extension where Timmy lives on every page, tracks drift, and pays bananas for real
-  focus. All data stays in `chrome.storage.local`.
-
-**Server side** — `services/timmy_engine.js` (SMS drift check-ins),
-`services/claude.js` (dependency-free Anthropic client, `claude-3-5-haiku-20241022`).
-
-**Docs** — `docs/ARCHITECTURE.md`, `docs/TIMMY2_STATE_SPEC.md`,
-`docs/TIMMY_DRIFT_SPEC.md`, `docs/LIVING_MANIFESTO_2026-07-19.md`.
+| Module | What it does |
+|:--|:--|
+| 🐒 **Monkey Room**<br>`public/js/monkey-room.js` | A live presence strip along the bottom — **one mini-Timmy per real active user**, each looping its own idle life. Real heartbeats only; if the room's empty, it says so. |
+| ⚔️ **Boss Battles**<br>`public/js/boss-battle.js` | Every focus session becomes a fight with a distraction demon whose **HP bar *is* your timer** — it literally cannot fake progress. Five-boss rotating roster. |
+| 📻 **Jungle FM**<br>`public/js/jungle-fm.js` | Generative lo-fi focus radio **synthesized live in WebAudio** — rain, vinyl crackle, jazz pads, swung keys, 72 BPM boom-bap. No audio files. Works offline. |
+| 🧠 **Timmy 2.0**<br>`public/js/timmy2/` | The reactive state machine: `idle · working · distracted · celebrating`, driven by telemetry. Framework-agnostic core + React hook + vanilla adapter. **Unit-tested.** |
+| 🌅 **Hero loop**<br>`public/hero/timmy-drift.html` | A 12-second seamless ambient scene — pure SVG + CSS, ~34 KB, honors `prefers-reduced-motion`. |
+| 🧩 **Timmy Buddy**<br>`public/extension/timmy-buddy/` | MV3 Chrome extension: Timmy lives on **every** page, tracks drift, pays 🍌 for real focus. All data stays in `chrome.storage.local`. |
 
 ---
 
-## Tests
+## 🧪 Tests
 
 ```bash
-node public/js/timmy2/machine.test.js
+npm test        # or: node public/js/timmy2/machine.test.js
 ```
-7 test groups covering the canonical 15-second demo path, instant distraction
-priority, celebration timer cleanup, no out-of-session nagging, honest aborts,
-idle detection, and event guards.
+
+Seven groups covering the canonical 15-second demo path, instant distraction priority,
+celebration timer cleanup, no out-of-session nagging, honest aborts, idle detection,
+and event guards.
 
 ---
 
-## Install the Chrome extension
+## 🗂 Project structure
+
+```
+sturdybuddy/
+├─ START_STURDY.bat        ← double-click this
+├─ dev-server.js           ← local server: zero dependencies, no database
+├─ server.js               ← production server: Express + PostgreSQL
+│
+├─ public/                 ← everything the browser sees
+│  ├─ app.html                Timmy Lite (the focus app)
+│  ├─ account.html            profile + SMS opt-in
+│  ├─ download.html           downloads + extension
+│  ├─ hero/                   cinematic hero loop
+│  ├─ js/
+│  │  ├─ sturdy-connect.js    ← THE CONNECTOR: one tag loads the whole world
+│  │  ├─ monkey-room.js       live presence strip
+│  │  ├─ boss-battle.js       focus-session boss fights
+│  │  ├─ jungle-fm.js         generative lo-fi radio
+│  │  └─ timmy2/              Timmy 2.0 state machine (+ tests, React hook, adapter)
+│  ├─ extension/              Chrome extension (installable)
+│  ├─ blog/                   SEO articles
+│  └─ downloads/              packaged extension .zip
+│
+├─ routes/                 ← Express API routes (production)
+├─ db/                     ← PostgreSQL query layer (production)
+├─ services/
+│  ├─ claude.js               Anthropic client, zero dependencies
+│  └─ timmy_engine.js         SMS drift check-in engine
+├─ migrations/             ← additive schema migrations
+└─ extension-src/          ← earlier awareness-extension source
+```
+
+---
+
+## 🤖 Give Timmy a real brain (optional)
+
+```bash
+set ANTHROPIC_API_KEY=sk-ant-...        # Windows
+export ANTHROPIC_API_KEY=sk-ant-...     # macOS/Linux
+```
+
+Without a key, `/api/timmy/checkin` returns honest fallback lines and reports `ai: false`.
+**It never fakes AI.**
+
+---
+
+## 🧩 Install the Chrome extension
 
 1. Unzip `public/downloads/timmy-buddy.zip`
-2. `chrome://extensions` → enable **Developer mode**
-3. **Load unpacked** → select the unzipped folder
+2. Go to `chrome://extensions` → enable **Developer mode**
+3. **Load unpacked** → pick the unzipped folder
 
 ---
 
-## Two servers, one repo
+## 🚀 Two servers, one repo
 
-| File | Use |
-|---|---|
-| `dev-server.js` | **Local testing.** Zero dependencies, JSON storage, no database. |
-| `server.js` | **Production.** Express + PostgreSQL + sessions + auth + email. |
+| File | Purpose | Requires |
+|:--|:--|:--|
+| **`dev-server.js`** | Local testing & demos | Nothing. Just Node 18+. |
+| **`server.js`** | Production deployment | `npm install`, `DATABASE_URL`, `SESSION_SECRET` |
 
-Production needs `npm install` and these env vars: `DATABASE_URL`, `SESSION_SECRET`,
-`ANTHROPIC_API_KEY`, and optionally `SMS_BACKEND_URL` / `SMS_BACKEND_SECRET`.
+Optional production env: `ANTHROPIC_API_KEY`, `SMS_BACKEND_URL`, `SMS_BACKEND_SECRET`,
+`TIMMY_DRIFT_HOURS`.
 
 ---
 
-## Principles (non-negotiable)
+## 📐 Principles (non-negotiable)
 
 1. **Truth over theater.** No fake counts, no fake AI, no phantom "shipped."
 2. **Protection, not punishment.** Overrides are logged, never shamed.
@@ -114,4 +146,10 @@ Production needs `npm install` and these env vars: `DATABASE_URL`, `SESSION_SECR
 
 ---
 
-*Built by Philippe Tapsoba. Timmy remembers who showed up.*
+<div align="center">
+
+**Built by Philippe Tapsoba**
+
+*Timmy remembers who showed up.*
+
+</div>

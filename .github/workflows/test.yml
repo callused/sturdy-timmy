@@ -1,0 +1,42 @@
+name: tests
+
+on:
+  push:
+    branches: [ main, sturdybuddy-mvp ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Timmy 2.0 state machine tests
+        run: node public/js/timmy2/machine.test.js
+
+      - name: Syntax check every world module
+        run: |
+          node --check public/js/sturdy-connect.js
+          node --check public/js/monkey-room.js
+          node --check public/js/boss-battle.js
+          node --check public/js/jungle-fm.js
+          node --check public/js/timmy2/machine.js
+          node --check public/js/timmy2/timmy2-adapter.js
+          node --check dev-server.js
+          node --check services/claude.js
+          node --check services/timmy_engine.js
+
+      - name: Boot the dev server and hit real routes
+        run: |
+          node dev-server.js &
+          sleep 3
+          curl -sf http://localhost:3000/health
+          curl -sf -o /dev/null http://localhost:3000/
+          curl -sf -o /dev/null http://localhost:3000/hero
+          curl -sf -o /dev/null http://localhost:3000/js/sturdy-connect.js
+          curl -sf -o /dev/null http://localhost:3000/downloads/timmy-buddy.zip
+          echo "all routes responded"
