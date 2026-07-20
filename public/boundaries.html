@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boundaries — Sturdy</title>
+    <meta name="description" content="Define your limits. Protect your future. Set screen-time caps, risk zones, hard & soft rules, and a clear consequence framework.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sturdybuddy.com/boundaries">
+
+    <meta property="og:title" content="Boundaries — Sturdy">
+    <meta property="og:description" content="Define your limits. Protect your future.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sturdybuddy.com/boundaries">
+    <meta property="og:image" content="https://sturdybuddy.com/og-image.svg">
+
+    <meta name="theme-color" content="#7c3aed">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="/icons/icon-192.svg">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%230a0a0f'/><circle cx='11' cy='13' r='2.5' fill='%237c3aed'/><circle cx='21' cy='13' r='2.5' fill='%237c3aed'/><path d='M10 20 Q16 24 22 20' stroke='%237c3aed' stroke-width='2' fill='none' stroke-linecap='round'/></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/premium-dark.css">
+    <link rel="stylesheet" href="/css/bottom-nav.css">
+    <link rel="stylesheet" href="/css/design-system.css">
+
+    <style>
+        /* ── RESET & BASE ── */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Syne', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #0d1117 50%, #0a0e1a 100%);
+            background-attachment: fixed;
+            color: #f0f0f8;
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 56px;
+        }
+
+        /* Grid overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(124,58,237,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124,58,237,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Grain */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.35;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 200;
+            padding: 0 40px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(10,10,15,0.82);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 34px; height: 34px;
+            border-radius: 8px;
+            background: #0f0f19;
+            border: 1px solid rgba(124,58,237,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 12px rgba(124,58,237,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-logo-icon::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+            background: conic-gradient(from 0deg, #7c3aed, #6366f1, #a78bfa, #7c3aed);
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='12' cy='13' r='1.8' fill='%23000'/%3E%3Ccircle cx='20' cy='13' r='1.8' fill='%23000'/%3E%3Cpath d='M11 19 Q16 22 21 19' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='12' cy='13' r='1.8' fill='%23000'/%3E%3Ccircle cx='20' cy='13' r='1.8' fill='%23000'/%3E%3Cpath d='M11 19 Q16 22 21 19' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+            animation: iconRingSpin 6s linear infinite;
+        }
+
+        @keyframes iconRingSpin { to { transform: rotate(360deg); } }
+
+        .nav-logo-wordmark {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f0f0f8;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            padding: 8px 16px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #9ca3af;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #f0f0f8;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .nav-link.active {
+            color: #a78bfa;
+            background: rgba(124,58,237,0.12);
+        }
+
+        .nav-cta {
+            padding: 10px 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+            border: none;
+            border-radius: 12px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 16px rgba(124,58,237,0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 24px rgba(124,58,237,0.45);
+        }
+
+        /* ── HERO SECTION ── */
+        .hero {
+            min-height: auto;
+            padding: 120px 40px 40px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .page-indicator {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .page-indicator-logo {
+            color: #8b5cf6;
+            font-weight: 700;
+        }
+
+        .hero-headline {
+            font-size: clamp(3rem, 7vw, 5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            background: linear-gradient(135deg, #a78bfa 0%, #818cf8 50%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            color: #9ca3af;
+            max-width: 520px;
+        }
+
+        .hero-sub em {
+            font-style: italic;
+            color: #c4b5fd;
+        }
+
+        /* ── TWO-COLUMN LAYOUT ── */
+        .two-col {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 32px;
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 40px 40px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 900px) {
+            .two-col {
+                grid-template-columns: 1fr;
+                padding: 32px 20px 60px;
+            }
+        }
+
+        /* ── FEATURE PILLARS (left column) ── */
+        .pillars {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .pillar-card {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pillar-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(124, 58, 237, 0.12);
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+        }
+
+        .pillar-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #f0f0f8;
+        }
+
+        .pillar-desc {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* ── DASHBOARD MOCKUP (right column) ── */
+        .dashboard-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mockup-window {
+            background: rgba(12, 12, 24, 0.85);
+            border: 1px solid rgba(124,58,237,0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(124,58,237,0.1), 0 8px 32px rgba(0,0,0,0.5);
+        }
+
+        .mockup-titlebar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: rgba(15,15,26,0.9);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .mockup-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .dot-red { background: rgba(239,68,68,0.6); }
+        .dot-amber { background: rgba(245,158,11,0.6); }
+        .dot-green { background: rgba(34,197,94,0.6); }
+
+        .mockup-url {
+            flex: 1;
+            text-align: center;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            color: #4b5563;
+        }
+
+        .tab-bar {
+            display: flex;
+            gap: 4px;
+            padding: 12px 16px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .tab {
+            padding: 6px 14px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: #64748b;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-bottom: none;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: #c4b5fd;
+            background: rgba(124,58,237,0.1);
+            border-color: rgba(124,58,237,0.2);
+            border-bottom-color: rgba(12,12,24,0.85);
+        }
+
+        .tab-count {
+            font-weight: 700;
+            margin-left: 4px;
+        }
+
+        .mockup-body {
+            padding: 16px;
+        }
+
+        /* Boundary table rows */
+        .boundary-table {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .boundary-row {
+            display: grid;
+            grid-template-columns: auto 1fr auto auto;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 8px;
+            transition: border-color 0.2s;
+            min-height: 48px;
+        }
+
+        .boundary-row:hover {
+            border-color: rgba(124,58,237,0.2);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .boundary-type-dot {
+            width: 6px;
+            height: 36px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        .boundary-type-dot.hard { background: #ef4444; box-shadow: 0 0 6px rgba(239,68,68,0.4); }
+        .boundary-type-dot.soft { background: #f59e0b; box-shadow: 0 0 6px rgba(245,158,11,0.4); }
+
+        .boundary-name {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .boundary-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            font-weight: 600;
+            border-radius: 100px;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+
+        .badge-block {
+            color: #ef4444;
+            background: rgba(239,68,68,0.12);
+            border: 1px solid rgba(239,68,68,0.2);
+        }
+
+        .badge-warning {
+            color: #f59e0b;
+            background: rgba(245,158,11,0.1);
+            border: 1px solid rgba(245,158,11,0.2);
+        }
+
+        .boundary-limit {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: #64748b;
+            white-space: nowrap;
+        }
+
+        /* Toggle switch */
+        .toggle {
+            position: relative;
+            width: 36px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #64748b;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .toggle input:checked + .toggle-slider {
+            background: rgba(124,58,237,0.3);
+            border-color: rgba(124,58,237,0.4);
+        }
+
+        .toggle input:checked + .toggle-slider::before {
+            transform: translateX(16px);
+            background: #8b5cf6;
+            box-shadow: 0 0 6px rgba(139,92,246,0.5);
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 16px 16px 12px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .stat-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .stat-value {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .stat-value.mint { color: #22c55e; }
+
+        .enter-study-hall-btn {
+            margin-left: auto;
+            padding: 8px 18px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 12px rgba(124,58,237,0.35);
+            white-space: nowrap;
+        }
+
+        .enter-study-hall-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(124,58,237,0.5);
+        }
+
+        /* Weekly overview */
+        .weekly-overview {
+            padding: 12px 16px 16px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .weekly-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.62rem;
+            color: #4b5563;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+        }
+
+        .weekly-grid {
+            display: flex;
+            gap: 6px;
+            align-items: flex-end;
+        }
+
+        .week-day {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .week-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            font-weight: 600;
+            border: 2px solid rgba(255,255,255,0.06);
+            color: #64748b;
+        }
+
+        .week-circle.highlight {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 10px rgba(139,92,246,0.4), 0 0 0 2px rgba(139,92,246,0.15);
+            color: #c4b5fd;
+            background: rgba(124,58,237,0.1);
+        }
+
+        .week-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.55rem;
+            color: #4b5563;
+        }
+
+        .week-label.highlight { color: #8b5cf6; }
+
+        /* Timmy avatar in mockup */
+        .timmy-avatar-wrap {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            padding: 16px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .timmy-avatar-ring {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(99,102,241,0.2));
+            border: 2px solid rgba(124,58,237,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 16px rgba(124,58,237,0.3);
+            flex-shrink: 0;
+        }
+
+        .timmy-avatar-ring img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .timmy-status-text {
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+
+        .timmy-status-text strong {
+            color: #a78bfa;
+        }
+
+        /* ── BOTTOM TAGLINE SECTION ── */
+        .tagline-section {
+            padding: 60px 40px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        .tagline-left {
+            max-width: 500px;
+        }
+
+        .tagline-quote {
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-style: italic;
+            color: #c4b5fd;
+            margin-bottom: 8px;
+        }
+
+        .tagline-sub {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.4;
+        }
+
+        .brand-lockup-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(124,58,237,0.15);
+            border: 1px solid rgba(124,58,237,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-lockup-name {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: #64748b;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            padding: 32px 40px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-link {
+            font-size: 0.82rem;
+            color: #64748b;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-link:hover { color: #9ca3af; }
+
+        @media (max-width: 768px) {
+            nav { padding: 0 20px; }
+            nav .nav-links { display: none; }
+            .tagline-section { flex-direction: column; gap: 24px; padding: 40px 20px; }
+            footer { padding: 24px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── NAV ── -->
+    <nav>
+        <a href="/" class="nav-logo">
+            <div class="nav-logo-icon">
+                <svg viewBox="0 0 32 32" width="18" height="18" fill="none">
+                    <circle cx="16" cy="15" r="13" fill="#1c1832"/>
+                    <circle cx="16" cy="15" r="10" fill="url(#navGorillaGrad2)"/>
+                    <ellipse cx="12" cy="14" rx="3.5" ry="4" fill="#c4b5fd" opacity="0.9"/>
+                    <ellipse cx="20" cy="14" rx="3.5" ry="4" fill="#c4b5fd" opacity="0.9"/>
+                    <ellipse cx="11.5" cy="12.5" rx="1.2" ry="1.5" fill="#fff" opacity="0.7"/>
+                    <ellipse cx="19.5" cy="12.5" rx="1.2" ry="1.5" fill="#fff" opacity="0.7"/>
+                    <ellipse cx="16" cy="20" rx="5" ry="3" fill="#0e0c1a"/>
+                    <path d="M13 22 Q16 24.5 19 22" stroke="#c4b5fd" stroke-width="0.8" fill="none" opacity="0.3"/>
+                    <defs>
+                        <radialGradient id="navGorillaGrad2" cx="50%" cy="40%">
+                            <stop offset="0%" stop-color="#322a4d"/>
+                            <stop offset="100%" stop-color="#1c1832"/>
+                        </radialGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="nav-logo-wordmark">Sturdy</span>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/app" class="nav-link">App</a>
+            <a href="/boundaries" class="nav-link active">Boundaries</a>
+            <a href="/protocols" class="nav-link">Protocols</a>
+            <a href="/accountability" class="nav-link">Accountability</a>
+            <a href="#" class="nav-link" style="opacity: 0.5; cursor: default;">Action Log</a>
+            <a href="/mind-map" class="nav-link">Mind Map</a>
+            <a href="/demo" class="nav-link">Demo</a>
+            <a href="/blog" class="nav-link">Blog</a>
+            <a href="/download" class="nav-link">Early Access</a>
+            <a href="/app" class="nav-cta">Open Timmy Lite →</a>
+        </div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+        <div class="page-indicator reveal">
+            <span class="page-indicator-logo">STURDYBUDDY</span>
+            <span>03 / 06</span>
+        </div>
+        <h1 class="hero-headline reveal">Boundaries</h1>
+        <p class="hero-sub reveal">Define your limits. Protect your future.</p>
+    </section>
+
+    <!-- ── TWO-COLUMN SECTION ── -->
+    <div class="two-col">
+
+        <!-- Left: Feature Pillars -->
+        <div class="pillars">
+
+            <div class="card-glass pillar-card reveal">
+                <div class="pillar-icon">
+                    <i data-lucide="clock" style="width:20px;height:20px;color:#a78bfa;"></i>
+                </div>
+                <div class="pillar-title">Screen-time caps</div>
+                <div class="pillar-desc">Set daily limits that actually stick.</div>
+            </div>
+
+            <div class="card-glass pillar-card reveal">
+                <div class="pillar-icon">
+                    <i data-lucide="alert-triangle" style="width:20px;height:20px;color:#a78bfa;"></i>
+                </div>
+                <div class="pillar-title">Risk zones</div>
+                <div class="pillar-desc">Identify high-risk times and triggering patterns.</div>
+            </div>
+
+            <div class="card-glass pillar-card reveal">
+                <div class="pillar-icon">
+                    <i data-lucide="sliders" style="width:20px;height:20px;color:#a78bfa;"></i>
+                </div>
+                <div class="pillar-title">Hard &amp; soft rules</div>
+                <div class="pillar-desc">Flexible rules with the right level of control.</div>
+            </div>
+
+            <div class="card-glass pillar-card reveal">
+                <div class="pillar-icon">
+                    <i data-lucide="zap" style="width:20px;height:20px;color:#a78bfa;"></i>
+                </div>
+                <div class="pillar-title">Consequence framework</div>
+                <div class="pillar-desc">Clear outcomes that reinforce discipline.</div>
+            </div>
+
+        </div>
+
+        <!-- Right: Dashboard Mockup -->
+        <div class="dashboard-panel reveal">
+            <div class="mockup-window">
+                <!-- Title bar -->
+                <div class="mockup-titlebar">
+                    <div class="mockup-dots">
+                        <div class="dot dot-red"></div>
+                        <div class="dot dot-amber"></div>
+                        <div class="dot dot-green"></div>
+                    </div>
+                    <div class="mockup-url">sturdy.app/boundaries</div>
+                </div>
+
+                <!-- Tab bar -->
+                <div class="tab-bar">
+                    <div class="tab active">All</div>
+                    <div class="tab">Hard Boundaries<span class="tab-count">(7)</span></div>
+                    <div class="tab">Soft Boundaries<span class="tab-count">(2)</span></div>
+                </div>
+
+                <!-- Body -->
+                <div class="mockup-body">
+                    <div class="boundary-table">
+
+                        <div class="boundary-row">
+                            <div class="boundary-type-dot hard"></div>
+                            <div class="boundary-name">Daily Screen Time Cap</div>
+                            <span class="boundary-badge badge-block">Hard</span>
+                            <span class="boundary-limit">Max 6h 00m / day</span>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="boundary-row">
+                            <div class="boundary-type-dot hard"></div>
+                            <div class="boundary-name">Gaming Time</div>
+                            <span class="boundary-badge badge-block">Hard</span>
+                            <span class="boundary-limit">Max 2h 00m / day</span>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="boundary-row">
+                            <div class="boundary-type-dot hard"></div>
+                            <div class="boundary-name">Gaming Time Window</div>
+                            <span class="boundary-badge badge-block">Hard</span>
+                            <span class="boundary-limit">5:00 PM - 10:00 PM</span>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="boundary-row">
+                            <div class="boundary-type-dot hard"></div>
+                            <div class="boundary-name">Website Usage Limits</div>
+                            <span class="boundary-badge badge-block">Hard</span>
+                            <span class="boundary-limit">Max 60m per site/day</span>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="boundary-row">
+                            <div class="boundary-type-dot hard"></div>
+                            <div class="boundary-name">Class Hours - No Streaming</div>
+                            <span class="boundary-badge badge-block">Hard</span>
+                            <span class="boundary-limit">9:00 AM - 2:00 PM</span>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="boundary-row">
+                            <div class="boundary-type-dot hard"></div>
+                            <div class="boundary-name">No Discord Before 6 PM</div>
+                            <span class="boundary-badge badge-block">Hard</span>
+                            <span class="boundary-limit">Social apps blocked</span>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="boundary-row">
+                            <div class="boundary-type-dot hard"></div>
+                            <div class="boundary-name">No Phone / No Entertainment</div>
+                            <span class="boundary-badge badge-block">Hard</span>
+                            <span class="boundary-limit">Deep focus zones</span>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="boundary-row">
+                            <div class="boundary-type-dot soft"></div>
+                            <div class="boundary-name">Mandatory Break</div>
+                            <span class="boundary-badge badge-warning">Soft</span>
+                            <span class="boundary-limit">Break after 90 min</span>
+                            <label class="toggle">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <!-- Stats bar -->
+                    <div class="stats-bar">
+                        <div class="stat-item">
+                            <span class="stat-label">Day Streak</span>
+                            <span class="stat-value mint">27 days</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Studying now</span>
+                            <span class="stat-value" id="presenceCountBoundaries">—</span>
+                        </div>
+                        <button class="enter-study-hall-btn">Enter Study Hall</button>
+                    </div>
+
+                    <!-- Weekly overview -->
+                    <div class="weekly-overview">
+                        <div class="weekly-label">Weekly Overview</div>
+                        <div class="weekly-grid">
+                            <div class="week-day">
+                                <div class="week-circle">75%</div>
+                                <span class="week-label">MON</span>
+                            </div>
+                            <div class="week-day">
+                                <div class="week-circle">100%</div>
+                                <span class="week-label">TUE</span>
+                            </div>
+                            <div class="week-day">
+                                <div class="week-circle">89%</div>
+                                <span class="week-label">WED</span>
+                            </div>
+                            <div class="week-day">
+                                <div class="week-circle highlight">78%</div>
+                                <span class="week-label highlight">THU</span>
+                            </div>
+                            <div class="week-day">
+                                <div class="week-circle">—</div>
+                                <span class="week-label">FRI</span>
+                            </div>
+                            <div class="week-day">
+                                <div class="week-circle">—</div>
+                                <span class="week-label">SAT</span>
+                            </div>
+                            <div class="week-day">
+                                <div class="week-circle">—</div>
+                                <span class="week-label">SUN</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timmy avatar -->
+                    <div class="timmy-avatar-wrap">
+                        <div class="timmy-avatar-ring">
+                            <img src="/images/timmy-calm.png" alt="Timmy" onerror="this.style.display='none'">
+                        </div>
+                        <div class="timmy-status-text"><strong>Timmy</strong> — holding your boundaries</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ── BOTTOM TAGLINE ── -->
+    <div class="tagline-section">
+        <div class="tagline-left">
+            <div class="tagline-quote">"Discipline is choosing what not to do."</div>
+            <div class="tagline-sub">SturdyBuddy keeps you inside the lines.</div>
+        </div>
+        <div class="brand-lockup">
+            <div class="brand-lockup-icon">
+                <svg viewBox="0 0 32 32" width="16" height="16" fill="none">
+                    <circle cx="16" cy="16" r="13" fill="#1c1832"/>
+                    <ellipse cx="12" cy="14" rx="3" ry="3.5" fill="#7c3aed" opacity="0.8"/>
+                    <ellipse cx="20" cy="14" rx="3" ry="3.5" fill="#7c3aed" opacity="0.8"/>
+                </svg>
+            </div>
+            <span class="brand-lockup-name">SturdyBuddy</span>
+        </div>
+    </div>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <div class="footer-brand">
+            <span>Sturdy</span>
+            <span style="color: #64748b; font-family:'DM Mono',monospace; font-size:0.7rem">Discipline. System. Freedom.</span>
+        </div>
+        <div class="footer-links">
+            <a href="/" class="footer-link">Home</a>
+            <a href="/demo" class="footer-link">Demo</a>
+            <a href="/blog" class="footer-link">Blog</a>
+            <a href="/download" class="footer-link">Early Access</a>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script>
+        lucide.createIcons();
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ── LIVE PRESENCE HEARTBEAT ──
+        function getOrCreateSessionId() {
+            let sid = localStorage.getItem('sturdy_session_id');
+            if (!sid) {
+                sid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                    const r = Math.random() * 16 | 0;
+                    const v = c === 'x' ? r : (r & 0x3 | 0x8);
+                    return v.toString(16);
+                });
+                localStorage.setItem('sturdy_session_id', sid);
+            }
+            return sid;
+        }
+
+        function updatePresenceCountBoundaries(count) {
+            const el = document.getElementById('presenceCountBoundaries');
+            if (!el) return;
+            if (count === 0) {
+                el.textContent = 'Be the first';
+            } else if (count === 1) {
+                el.textContent = '1 studying now';
+            } else {
+                el.textContent = count + ' studying now';
+            }
+        }
+
+        async function fetchPresenceCount() {
+            try {
+                const res = await fetch('/api/presence/study-hall');
+                if (!res.ok) throw new Error('non-200');
+                const data = await res.json();
+                updatePresenceCountBoundaries(data.count);
+            } catch {
+                updatePresenceCountBoundaries(0);
+            }
+        }
+
+        async function sendHeartbeat() {
+            try {
+                const sessionId = getOrCreateSessionId();
+                await fetch('/api/presence/heartbeat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ page: 'study-hall', sessionId })
+                });
+            } catch {
+                // fail silently
+            }
+        }
+
+        // Initialize presence
+        fetchPresenceCount();
+        sendHeartbeat();
+        setInterval(() => { fetchPresenceCount(); sendHeartbeat(); }, 30000);
+    </script>
+</body>
+</html>

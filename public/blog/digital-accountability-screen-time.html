@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Accountability: The Missing Piece in Screen Time Management | Sturdy</title>
+    <meta name="description" content="Screen time data shows you numbers. It doesn't stop you at 1 AM when willpower is gone. Digital accountability — not more data or harder blocks — is what's actually missing from screen time management.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sturdybuddy.com/blog/digital-accountability-screen-time">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Digital Accountability: The Missing Piece in Screen Time Management">
+    <meta property="og:description" content="Screen time data shows you numbers. It doesn't stop you at 1 AM when willpower is gone. Here's what digital accountability actually means.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sturdybuddy.com/blog/digital-accountability-screen-time">
+    <meta property="og:image" content="https://sturdybuddy.com/og-image.svg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Sturdy">
+    <meta property="article:published_time" content="2026-05-15">
+    <meta property="article:author" content="Sturdy">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Digital Accountability: The Missing Piece in Screen Time Management">
+    <meta name="twitter:description" content="Screen time data shows you numbers. It doesn't stop you at 1 AM when willpower is gone.">
+    <meta name="twitter:image" content="https://sturdybuddy.com/og-image.svg">
+
+    <meta name="theme-color" content="#080810">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/design-system.css">
+
+    <!-- Schema.org Article -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Digital Accountability: The Missing Piece in Screen Time Management",
+      "description": "Screen time data shows you numbers. It doesn't stop you at 1 AM when willpower is gone. Digital accountability is what's actually missing.",
+      "url": "https://sturdybuddy.com/blog/digital-accountability-screen-time",
+      "datePublished": "2026-05-15",
+      "dateModified": "2026-05-15",
+      "author": { "@type": "Organization", "name": "Sturdy" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sturdy",
+        "logo": { "@type": "ImageObject", "url": "https://sturdybuddy.com/og-image.svg" }
+      },
+      "image": "https://sturdybuddy.com/og-image.svg",
+      "keywords": ["digital accountability", "screen time management", "impulse control apps", "screen time tools", "digital wellness"]
+    }
+    </script>
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #080810;
+            --bg-card: #0e0e1c;
+            --bg-raised: #141428;
+            --amber: #f5c842;
+            --amber-dim: rgba(245,200,66,0.12);
+            --amber-border: rgba(245,200,66,0.18);
+            --green: #3ddc84;
+            --red: #ff4f64;
+            --text: #ededf5;
+            --text-2: #9494b0;
+            --text-3: #4a4a68;
+            --border: rgba(255,255,255,0.055);
+            --border-hover: rgba(255,255,255,0.10);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Syne', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.4;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(8,8,16,0.75);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo-mark {
+            width: 32px;
+            height: 32px;
+            background: var(--amber);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .nav-wordmark {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+        .btn-ghost {
+            padding: 8px 18px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-2);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-ghost:hover { color: var(--text); border-color: var(--border-hover); }
+
+        .btn-primary {
+            padding: 10px 22px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--bg);
+            background: var(--amber);
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary:hover { background: #f7d060; }
+
+        article {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 120px 24px 80px;
+        }
+
+        .article-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            color: var(--text-3);
+            text-decoration: none;
+            margin-bottom: 40px;
+            transition: color 0.2s;
+        }
+        .article-back:hover { color: var(--text-2); }
+
+        .article-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+
+        .article-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: var(--amber-dim);
+            color: var(--amber);
+            padding: 3px 10px;
+            border-radius: 100px;
+            border: 1px solid var(--amber-border);
+        }
+
+        .article-date, .article-read-time {
+            font-size: 0.8rem;
+            color: var(--text-3);
+            font-family: 'DM Mono', monospace;
+        }
+
+        h1.article-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 400;
+            line-height: 1.2;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .article-lead {
+            font-size: 1.15rem;
+            color: var(--text-2);
+            line-height: 1.7;
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .article-body h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.65rem;
+            font-weight: 400;
+            color: var(--text);
+            margin: 48px 0 16px;
+            line-height: 1.3;
+        }
+
+        .article-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 32px 0 12px; }
+
+        .article-body p { font-size: 1.02rem; color: var(--text-2); line-height: 1.75; margin-bottom: 20px; }
+
+        .article-body strong { color: var(--text); font-weight: 600; }
+
+        .article-body ul, .article-body ol { margin: 0 0 20px 24px; }
+
+        .article-body li { font-size: 1.02rem; color: var(--text-2); line-height: 1.7; margin-bottom: 8px; }
+
+        .article-body li strong { color: var(--text); }
+
+        .callout {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--amber);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 32px 0;
+        }
+        .callout p { margin: 0; font-size: 0.97rem; color: var(--text-2); }
+        .callout strong { color: var(--amber); }
+
+        .stat-block {
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+        }
+        .stat-item { text-align: center; }
+        .stat-number { font-family: 'DM Mono', monospace; font-size: 2rem; font-weight: 500; color: var(--amber); line-height: 1; margin-bottom: 6px; }
+        .stat-label { font-size: 0.8rem; color: var(--text-3); line-height: 1.4; }
+
+        .steps-list {
+            counter-reset: step-counter;
+            list-style: none;
+            margin: 0 0 20px 0;
+            padding: 0;
+        }
+
+        .steps-list li {
+            counter-increment: step-counter;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .steps-list li::before {
+            content: counter(step-counter);
+            font-family: 'DM Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--amber);
+            background: var(--amber-dim);
+            border: 1px solid var(--amber-border);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .steps-list li .step-content { flex: 1; }
+        .steps-list li .step-title { font-weight: 600; color: var(--text); margin-bottom: 6px; font-size: 0.97rem; }
+        .steps-list li .step-desc { font-size: 0.92rem; color: var(--text-2); line-height: 1.6; }
+
+        .cta-box {
+            background: var(--bg-card);
+            border: 1px solid var(--amber-border);
+            border-radius: 16px;
+            padding: 36px;
+            margin: 56px 0 0;
+            text-align: center;
+        }
+        .cta-box .emoji { font-size: 2.5rem; margin-bottom: 12px; display: block; }
+        .cta-box h3 { font-family: 'Instrument Serif', serif; font-size: 1.6rem; font-weight: 400; margin-bottom: 10px; color: var(--text); }
+        .cta-box p { color: var(--text-2); margin-bottom: 20px; font-size: 0.97rem; }
+
+        .waitlist-form {
+            display: flex;
+            gap: 8px;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+
+        .waitlist-input {
+            flex: 1;
+            padding: 10px 16px;
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .waitlist-input:focus { border-color: var(--amber-border); }
+        .waitlist-input::placeholder { color: var(--text-3); }
+
+        .related-posts { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--border); }
+        .related-title { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); margin-bottom: 24px; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+        .related-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-decoration: none; transition: all 0.2s ease; }
+        .related-card:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+        .related-card-title { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.4; margin-bottom: 8px; }
+        .related-card-arrow { font-size: 0.82rem; color: var(--amber); }
+
+        footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; color: var(--text-3); font-size: 0.82rem; max-width: 720px; margin: 0 auto; }
+        footer a { color: var(--text-2); text-decoration: none; }
+        footer a:hover { color: var(--text); }
+
+        /* Mid-article demo CTA */
+        .mid-demo-cta {
+            background: linear-gradient(135deg, #0e0e1c 0%, #12121f 100%);
+            border: 1px solid rgba(245,200,66,0.2);
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin: 36px 0;
+            display: none;
+            align-items: center;
+            gap: 18px;
+        }
+        .mid-demo-cta.visible { display: flex; }
+        .mid-demo-cta-icon { font-size: 2rem; flex-shrink: 0; }
+        .mid-demo-cta-body { flex: 1; }
+        .mid-demo-cta-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,200,66,0.5); margin-bottom: 4px; }
+        .mid-demo-cta-title { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+        .mid-demo-cta-desc { font-size: 0.8rem; color: var(--text-2); }
+        .mid-demo-cta-link { display: inline-flex; align-items: center; gap: 4px; padding: 9px 18px; background: var(--amber); color: #080810; font-size: 0.82rem; font-weight: 700; text-decoration: none; border-radius: 8px; flex-shrink: 0; transition: opacity 0.15s; }
+        .mid-demo-cta-link:hover { opacity: 0.88; }
+        @media (max-width: 540px) { .mid-demo-cta { flex-direction: column; align-items: flex-start; gap: 12px; } }
+
+        @media (max-width: 640px) {
+            nav { padding: 16px 20px; }
+            .nav-actions .btn-ghost { display: none; }
+            article { padding: 100px 16px 60px; }
+            .waitlist-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="nav-logo">
+            <div class="nav-logo-mark"><svg viewBox="0 0 32 32" width="18" height="18" fill="none"><circle cx="16" cy="16" r="14" fill="#f59e0b"/><circle cx="11" cy="14" r="2" fill="#0a0a0f"/><circle cx="21" cy="14" r="2" fill="#0a0a0f"/><path d="M10 20 Q16 24 22 20" stroke="#0a0a0f" stroke-width="2" fill="none"/></svg></div>
+            <span class="nav-wordmark">Sturdy</span>
+        </a>
+        <div class="nav-actions">
+            <a href="/demo" class="btn-ghost">Try Demo</a>
+            <a href="/#waitlist" class="btn-primary">Join Waitlist</a>
+        </div>
+    </nav>
+
+    <article>
+        <a href="/blog" class="article-back">← All posts</a>
+
+        <div class="article-meta">
+            <span class="article-tag">Screen Time</span>
+            <span class="article-date">May 15, 2026</span>
+            <span class="article-read-time">· 9 min read</span>
+        </div>
+
+        <h1 class="article-title">Digital Accountability: The Missing Piece in Screen Time Management</h1>
+
+        <p class="article-lead">Every major platform now ships screen time reporting. You can see exactly how many hours you spent on Instagram last week. Somehow this information hasn't made any of us spend less time on Instagram. There's a gap in how we think about this problem.</p>
+
+        <div class="article-body">
+
+            <h2>The data problem</h2>
+
+            <p>We are awash in screen time data. iOS Screen Time, Android Digital Wellbeing, browser extension dashboards, Oura Ring sleep impact scores — the average person who cares about this problem has access to more behavioral data than any researcher had ten years ago. And most of them are still picking up their phone 80 times a day.</p>
+
+            <p>Information doesn't change behavior. This is one of the most robust findings in behavioral science, and it runs counter to the intuition that powered the design of every screen time dashboard ever built. <strong>The assumption behind screen time data is that if you know how much time you're wasting, you'll waste less of it.</strong> That assumption is wrong.</p>
+
+            <p>Consider: people who smoke know it causes cancer. People in debt know they're spending more than they earn. People who don't exercise know they should exercise more. Knowledge is not the bottleneck.</p>
+
+            <div class="stat-block">
+                <div class="stat-item">
+                    <div class="stat-number">4.8h</div>
+                    <div class="stat-label">Average daily smartphone screen time globally (2025)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">+9%</div>
+                    <div class="stat-label">Year-over-year increase despite widespread screen time awareness features</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">58%</div>
+                    <div class="stat-label">of people who check screen time stats report feeling concerned but make no changes</div>
+                </div>
+            </div>
+
+            <h2>What "accountability" actually means</h2>
+
+            <p>The word "accountability" gets used loosely, so let's pin it down. There are three distinct things it could mean:</p>
+
+            <h3>Accountability as measurement</h3>
+            <p>This is what screen time tools provide. You are accountable for your time in the sense that it's being tracked and reported. But measurement without consequence is just data. If the only consequence of your screen time number is that you see a bigger number next week, the accountability is hollow.</p>
+
+            <h3>Accountability as social commitment</h3>
+            <p>This is what works for fitness and weight loss. When you tell someone else your goal — or when someone else is going to check in on you — you're much more likely to follow through. A 2019 study found that people who made specific commitments to accountability partners achieved their goals at 95% rate, compared to 35% for people who kept their goals private. The difference isn't information. It's the social weight of having someone else know what you said you'd do.</p>
+
+            <h3>Accountability as real-time intervention</h3>
+            <p>This is what's missing from almost every screen time management tool. Not a weekly report. Not a social commitment. <strong>A signal at the moment you're drifting, while you can still make a different choice.</strong></p>
+
+            <p>The distinction matters because of when distraction happens. Most digital drift doesn't occur during working hours, sitting at a desk, in a clear-headed state. It happens in liminal moments — after dinner, before bed, during a break that extended past its intended length. In those moments, you don't need data. You need someone to tap you on the shoulder.</p>
+
+            <div class="callout">
+                <p><strong>The impulse control gap:</strong> Impulse control is a resource, not a trait. It depletes over the course of a day. Research on decision fatigue shows that the quality of self-regulatory decisions degrades significantly in the afternoon and evening compared to the morning. The hours when you're most likely to doomscroll are also the hours when your impulse control is at its lowest. An accountability intervention at 11 PM works precisely because it compensates for depleted self-regulation — not by adding willpower, but by inserting a moment of deliberate thinking.</p>
+            </div>
+
+            <h2>Why the gym accountability model applies to digital behavior</h2>
+
+            <p>People who work out with a partner or trainer are dramatically more consistent than people who work out alone. This isn't because the partner physically prevents them from skipping the gym. It's because the social expectation triggers a different decision-making process.</p>
+
+            <p>When you're considering skipping the gym alone, the calculation is: how do I feel right now vs. the abstract benefit of going. Your current feeling almost always wins against an abstract future benefit. When you're considering skipping with a partner waiting for you, the calculation includes: how will I explain this, what will they think, am I okay with letting them down. That's a harder calculation. The behavior changes.</p>
+
+            <p>Digital accountability works on the same principle — but the "partner" needs to be present at the moment of decision, which a human can't reliably do. <strong>The accountability mechanism needs to be automated, real-time, and contextually aware.</strong></p>
+
+            <!-- Mid-article demo CTA — shown at ~50% scroll -->
+            <div class="mid-demo-cta" id="mid-demo-cta" role="complementary" aria-label="Try the demo">
+                <div class="mid-demo-cta-icon"><svg viewBox="0 0 100 100" width="40" height="40" fill="none"><ellipse cx="50" cy="50" rx="38" ry="35" fill="#1c1832"/><ellipse cx="50" cy="38" rx="24" ry="16" fill="#2a2040" opacity="0.6"/><ellipse cx="38" cy="42" rx="6" ry="7" fill="#c4b5fd"/><ellipse cx="62" cy="42" rx="6" ry="7" fill="#c4b5fd"/><ellipse cx="38" cy="42" rx="3" ry="4" fill="#0a0a0f"/><ellipse cx="62" cy="42" rx="3" ry="4" fill="#0a0a0f"/><ellipse cx="36.5" cy="39.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.5"/><ellipse cx="60.5" cy="39.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.5"/><ellipse cx="50" cy="62" rx="14" ry="9" fill="#1c1832"/></svg></div>
+                <div class="mid-demo-cta-body">
+                    <div class="mid-demo-cta-label">30-second demo</div>
+                    <div class="mid-demo-cta-title">Want to see what this feels like?</div>
+                    <div class="mid-demo-cta-desc">Try the interactive demo — no install, no signup.</div>
+                </div>
+                <a href="/demo" class="mid-demo-cta-link" onclick="trackMidCTA()">See the demo</a>
+            </div>
+
+            <h2>What real-time digital accountability looks like</h2>
+
+            <p>An effective impulse control app for digital behavior isn't a blocker or a dashboard. It's a system that:</p>
+
+            <ol class="steps-list">
+                <li>
+                    <div class="step-content">
+                        <div class="step-title">Knows your stated intentions</div>
+                        <div class="step-desc">What do you actually want to accomplish today? Not a generic "focus" setting — your actual task, your actual deadline, your declared work period. Without this, the system can't tell the difference between intentional and unintentional behavior.</div>
+                    </div>
+                </li>
+                <li>
+                    <div class="step-content">
+                        <div class="step-title">Observes your actual behavior</div>
+                        <div class="step-desc">What apps are open, how many tabs, how much time on specific domain categories, your context-switching rate. Behavioral observation is what distinguishes a real accountability tool from a reporting tool — it sees what's happening without you having to report it.</div>
+                    </div>
+                </li>
+                <li>
+                    <div class="step-content">
+                        <div class="step-title">Detects the gap in real time</div>
+                        <div class="step-desc">When your behavior diverges from your stated intention — when you're twenty minutes into a news spiral during a declared focus period — the system recognizes the drift as it's happening, not after the fact.</div>
+                    </div>
+                </li>
+                <li>
+                    <div class="step-content">
+                        <div class="step-title">Interrupts with the right friction</div>
+                        <div class="step-desc">Not a block, not a warning, not a shame message. A neutral prompt: "You've been on this for 18 minutes. Still on track?" That question invites deliberate reflection without triggering defensiveness. It hands the decision back to you.</div>
+                    </div>
+                </li>
+                <li>
+                    <div class="step-content">
+                        <div class="step-title">Escalates if ignored</div>
+                        <div class="step-desc">One nudge, then two, then something more assertive. Most drifts resolve after the first interrupt. For the ones that don't, graduated escalation is more effective than a single hard stop that trains override behavior.</div>
+                    </div>
+                </li>
+            </ol>
+
+            <h2>The psychology of why this works</h2>
+
+            <p>This model works because of a simple neurological fact: automatic behavior and deliberate behavior use different cognitive systems. Automatic behavior — reaching for your phone, opening a second browser tab, starting a refresh cycle — bypasses the deliberate system entirely. That's the point of automatic behavior: it's fast, low-cost, and doesn't require thinking.</p>
+
+            <p>The accountability interrupt doesn't try to suppress the automatic behavior. It triggers a switch to the deliberate system. A question — "is this what you want to be doing?" — engages exactly the cognitive apparatus that generates intentions, evaluates options, and makes choices aligned with goals.</p>
+
+            <p><strong>You don't need more willpower. You need the right system to engage your existing willpower at the right moment.</strong> The moment is when you're drifting. Your deliberate self almost always has an answer to "is this what you want to be doing right now." The problem is that automatic behavior happens faster than your deliberate self can weigh in.</p>
+
+            <h2>What this means for screen time management</h2>
+
+            <p>If you're trying to reduce your screen time, the first thing to recognize is that awareness tools — dashboards, weekly reports, usage summaries — are the entry drug, not the solution. They're useful for identifying which behaviors are the problem. They're not useful for changing those behaviors in the moment they occur.</p>
+
+            <p>The missing piece is a layer that operates at the point of action. Not after the fact, not in a scheduled weekly review, but in the moment when the drift is actually happening and a different choice is still available.</p>
+
+            <p>That's the layer Sturdy builds. Timmy isn't a dashboard. He's not a blocker. He's an accountability presence — something between a trainer and a conscience — that notices when your behavior has diverged from your stated goals and interrupts before the drift compounds.</p>
+
+            <p>He doesn't lecture. He doesn't shame. He asks: <em>are you sure this is what you want?</em> And then he gets out of the way while you decide.</p>
+
+            <h2>Getting started: the minimum viable accountability system</h2>
+
+            <p>You don't need Sturdy to implement the basics of digital accountability. Here's the minimum:</p>
+
+            <ul>
+                <li><strong>State your intentions out loud (or in writing) before each work session.</strong> "My task for the next 90 minutes is X." The specificity matters. Vague intentions don't create accountability.</li>
+                <li><strong>Set a visible timer.</strong> Not a block — a timer. Something that reminds you time is passing. The act of checking the timer is a micro-interrupt that triggers deliberate thinking.</li>
+                <li><strong>Use a browser extension that requires a brief pause before loading certain sites.</strong> A 5-second countdown isn't a block — it's friction. Many people find this enough to catch impulse browsing before it starts.</li>
+                <li><strong>Do a brief audit at the end of the day.</strong> Not a screen time report — a simple question: "Did what I did today reflect what I said I wanted to do?" Over time, this builds the identity-level accountability that sustains behavior change.</li>
+            </ul>
+
+            <p>The goal isn't perfect compliance. It's raising the percentage of intentional decisions. Every impulse browse you catch and redirect is a small win. Over weeks, those small wins compound into genuinely different habits.</p>
+
+        </div>
+
+        <div class="cta-box">
+            <span class="emoji"><svg viewBox="0 0 100 100" width="48" height="48" fill="none"><ellipse cx="50" cy="50" rx="38" ry="35" fill="#1c1832"/><ellipse cx="50" cy="38" rx="24" ry="16" fill="#2a2040" opacity="0.6"/><ellipse cx="38" cy="42" rx="6" ry="7" fill="#c4b5fd"/><ellipse cx="62" cy="42" rx="6" ry="7" fill="#c4b5fd"/><ellipse cx="38" cy="42" rx="3" ry="4" fill="#0a0a0f"/><ellipse cx="62" cy="42" rx="3" ry="4" fill="#0a0a0f"/><ellipse cx="36.5" cy="39.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.5"/><ellipse cx="60.5" cy="39.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.5"/><ellipse cx="50" cy="62" rx="14" ry="9" fill="#1c1832"/></svg></span>
+            <h3>Meet Timmy</h3>
+            <p>Join the waitlist and be first to get access when Sturdy launches. Timmy's been training for this.</p>
+            <a href="/#waitlist" class="btn-primary" style="display: inline-flex; margin: 0 auto;">Join the waitlist →</a>
+        </div>
+
+        <div class="related-posts">
+            <div class="related-title">More from Sturdy</div>
+            <div class="related-grid">
+                <a href="/blog/how-to-stop-doomscrolling" class="related-card">
+                    <div class="related-card-title">How to Stop Doomscrolling: The Accountability Approach</div>
+                    <div class="related-card-arrow">Read →</div>
+                </a>
+                <a href="/blog/why-app-blockers-dont-work" class="related-card">
+                    <div class="related-card-title">Why App Blockers Don't Work (And What Does)</div>
+                    <div class="related-card-arrow">Read →</div>
+                </a>
+            </div>
+        </div>
+    </article>
+
+    <footer>
+        <p>© 2026 Sturdy · <a href="/blog">Blog</a> · <a href="/demo">Demo</a></p>
+    </footer>
+    <script src="/js/exit-intent.js"></script>
+    <script>
+    (function() {
+        var shown = false;
+        function checkScroll() {
+            if (shown) return;
+            var scrolled = window.scrollY + window.innerHeight;
+            var total = document.documentElement.scrollHeight;
+            if (scrolled / total >= 0.45) {
+                var el = document.getElementById('mid-demo-cta');
+                if (el) { el.classList.add('visible'); shown = true; }
+            }
+        }
+        window.addEventListener('scroll', checkScroll, { passive: true });
+        checkScroll();
+    })();
+    function trackMidCTA() {
+        try {
+            fetch('/api/analytics/events', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ event_name: 'blog_mid_cta_click', properties: { page: 'digital-accountability-screen-time' } })
+            }).catch(function(){});
+        } catch(e) {}
+    }
+    </script>
+</body>
+</html>

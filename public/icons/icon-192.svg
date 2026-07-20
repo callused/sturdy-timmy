@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c1832"/>
+      <stop offset="100%" stop-color="#0c0a16"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="176" height="176" rx="32" ry="32" fill="#0c0a16"/>
+  <rect x="12" y="12" width="168" height="168" rx="28" ry="28" fill="url(#bgGrad)"/>
+  <ellipse cx="96" cy="88" rx="52" ry="48" fill="#1c1832"/>
+  <ellipse cx="72" cy="80" rx="10" ry="12" fill="#c4b5fd" filter="url(#glow)"/>
+  <ellipse cx="120" cy="80" rx="10" ry="12" fill="#c4b5fd" filter="url(#glow)"/>
+  <ellipse cx="69" cy="76" rx="3" ry="4" fill="#e0d9ff" opacity="0.6"/>
+  <ellipse cx="117" cy="76" rx="3" ry="4" fill="#e0d9ff" opacity="0.6"/>
+  <path d="M75 108 Q96 122 117 108" stroke="#1c1832" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M78 107 Q96 118 114 107" stroke="#c4b5fd" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+</svg>

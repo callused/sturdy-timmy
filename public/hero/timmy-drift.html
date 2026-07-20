@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timmy's Sunset Study Drift — SturdyBuddy hero loop</title>
+<style>
+  /* ── Variation tokens (swap 6 vars = new time of day, same rig) ── */
+  :root {
+    --sky-a:#ffd9b8; --sky-b:#f7b2c4; --sky-c:#b79ae0;
+    --water-a:#8f7cc9; --water-b:#4a3a7a;
+    --lantern:#ffb75e; --glow:#a78bfa; --sparkle:#ffe9c9;
+    --haze:.55;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#0a0a0f; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; }
+  #timmy-drift { position:relative; margin:0; width:100%; height:100vh; min-height:520px; overflow:hidden; }
+  #timmy-drift svg { position:absolute; inset:0; width:100%; height:100%; }
+
+  /* Headline zone — proves the left-side negative space works */
+  .hero-copy { position:absolute; z-index:5; left:6vw; top:50%; transform:translateY(-58%); max-width:560px; color:#fff; }
+  .hero-copy h1 { font-size:clamp(30px,4.6vw,58px); font-weight:900; line-height:1.06; margin:0;
+    text-shadow:0 2px 30px rgba(40,20,80,.45); letter-spacing:-.02em; }
+  .hero-copy h1 span { color:#2d1f4d; background:linear-gradient(90deg,#fff,#ffe9c9); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero-copy p { font-size:clamp(14px,1.4vw,18px); color:rgba(255,255,255,.92); margin:16px 0 24px; line-height:1.6;
+    text-shadow:0 1px 14px rgba(40,20,80,.5); }
+  .hero-copy .cta { display:inline-block; background:#7c3aed; color:#fff; font-weight:800; font-size:15px;
+    padding:14px 26px; border-radius:14px; text-decoration:none; box-shadow:0 10px 34px rgba(124,58,237,.45); }
+  .hero-copy .cta:hover { background:#8b5cf6; }
+
+  /* ─────────── THE 12.000s MASTER TIMELINE ───────────
+     Every duration divides 12s: .6 / 2 / 3 / 4 / 6 / 12.
+     One-shot beats (blink, dip, ripple, smile) live inside
+     single 12s keyframe tracks. Frame 0 ≡ frame 12. */
+
+  .clouds     { animation: drift-clouds 12s ease-in-out infinite; }
+  @keyframes drift-clouds { 0%{transform:translateX(0)} 50%{transform:translateX(-14px)} 100%{transform:translateX(0)} }
+
+  .treewin    { animation: win-pulse 6s ease-in-out infinite; }
+  @keyframes win-pulse { 0%,100%{opacity:.75} 50%{opacity:1} }
+
+  .foliage    { transform-origin:1750px 620px; animation: sway 4s ease-in-out infinite; }
+  @keyframes sway { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(1.3deg)} }
+
+  .shimmer    { animation: shim 3s ease-in-out infinite; }
+  .shimmer.s2 { animation-delay:-1s; } .shimmer.s3 { animation-delay:-2s; }
+  @keyframes shim { 0%,100%{opacity:.25} 50%{opacity:.6} }
+
+  .spark      { animation: sparkle 12s ease-in-out infinite; opacity:0; }
+  @keyframes sparkle { 0%,88%,100%{opacity:0; transform:scale(.6)} 92%{opacity:.9; transform:scale(1)} 96%{opacity:0; transform:scale(.7)} }
+
+  .birds      { animation: fly 12s linear infinite; }
+  @keyframes fly { 0%{transform:translate(120px,6px)} 100%{transform:translate(-560px,-16px)} }
+  .bird-wing  { animation: flap 2s ease-in-out infinite; transform-origin:center; }
+  @keyframes flap { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(.55)} }
+
+  .lily       { transform-origin:center; animation: sway 4s ease-in-out infinite reverse; }
+
+  /* boat parent: bob (4s) + tiny rotation (6s) — children inherit */
+  .boat-group { animation: bob 4s ease-in-out infinite; will-change:transform; }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  .boat-rot   { transform-origin:1310px 800px; animation: rock 6s ease-in-out infinite; }
+  @keyframes rock { 0%,100%{transform:rotate(-.7deg)} 50%{transform:rotate(.7deg)} }
+
+  .lantern    { transform-origin:1476px 678px; animation: pend 3s ease-in-out infinite; animation-delay:-.4s; }
+  @keyframes pend { 0%,100%{transform:rotate(-3.5deg)} 50%{transform:rotate(3.5deg)} }
+
+  .laptop-glow{ animation: lglow 2s ease-in-out infinite; }
+  @keyframes lglow { 0%,100%{opacity:.5} 50%{opacity:.85} }
+
+  .timmy      { transform-origin:1290px 760px; animation: breathe 3s ease-in-out infinite; }
+  @keyframes breathe { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.015)} }
+
+  .timmy-head { transform-origin:1290px 700px; animation: headtilt 6s ease-in-out infinite; }
+  @keyframes headtilt { 0%,100%{transform:rotate(0)} 40%,60%{transform:rotate(-2deg)} }
+
+  /* two blinks per loop @2.8s and @7.4s (eyelids scale open→shut→open, 0.18s each) */
+  .lids { transform-origin:center 706px; transform:scaleY(0); animation: blink 12s linear infinite; }
+  @keyframes blink {
+    0%,23.2%,24.7%,61.5%,63%,100% { transform:scaleY(0); }
+    23.6%,24.3% { transform:scaleY(1); }
+    61.9%,62.6% { transform:scaleY(1); }
+  }
+
+  /* typing micro-cycle 0.6s — arms pause while tail dips (40–60% of master) */
+  .arm-l { transform-origin:1268px 748px; animation: typeL .6s ease-in-out infinite, armrest 12s linear infinite; }
+  .arm-r { transform-origin:1312px 748px; animation: typeR .6s ease-in-out infinite, armrest 12s linear infinite; }
+  @keyframes typeL { 0%,100%{transform:rotate(0)} 50%{transform:rotate(6deg)} }
+  @keyframes typeR { 0%,100%{transform:rotate(6deg)} 50%{transform:rotate(0)} }
+  @keyframes armrest { 0%,39%{opacity:1} 41%,59%{opacity:1} 61%,100%{opacity:1} } /* placeholder track keeps timelines aligned */
+
+  /* the signature beat: tail sways (6s), dips once per loop @40–58%, touch @45% */
+  .tail { transform-origin:1352px 782px;
+    animation: tailsway 6s ease-in-out infinite, taildip 12s ease-in-out infinite; }
+  @keyframes tailsway { 0%,100%{transform:rotate(0)} 50%{transform:rotate(4deg)} }
+  @keyframes taildip { 0%,38%{translate:0 0} 45%,50%{translate:0 26px} 58%,100%{translate:0 0} }
+
+  .ripple { transform-origin:1358px 856px; animation: rip 12s ease-out infinite; opacity:0; }
+  .ripple.r2 { animation-delay:.35s; }
+  @keyframes rip { 0%,44%{opacity:0; transform:scale(.2)} 47%{opacity:.7} 62%{opacity:0; transform:scale(2.6)} 63%,100%{opacity:0; transform:scale(.2)} }
+
+  /* the smile: flat mouth swaps to smile 79–92% of master (9.5s–11s) */
+  .mouth-flat  { animation: mflat 12s linear infinite; }
+  .mouth-smile { animation: msmile 12s linear infinite; opacity:0; }
+  @keyframes mflat  { 0%,78%{opacity:1} 79%,91%{opacity:0} 92%,100%{opacity:1} }
+  @keyframes msmile { 0%,78%{opacity:0} 79%,91%{opacity:1} 92%,100%{opacity:0} }
+
+  @media (prefers-reduced-motion: reduce) {
+    #timmy-drift * { animation:none !important; }
+  }
+  @media (max-width:700px) {
+    .hero-copy { left:5vw; right:5vw; top:12%; transform:none; }
+  }
+</style>
+</head>
+<body>
+<figure id="timmy-drift" aria-label="Timmy, a small monkey, works on a glowing laptop in a tiny wooden boat drifting on a sunset lake. His tail dips into the water once, making a gentle ripple.">
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--sky-a)"/><stop offset="52%" stop-color="var(--sky-b)"/><stop offset="100%" stop-color="var(--sky-c)"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--water-a)"/><stop offset="100%" stop-color="var(--water-b)"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe9c9" stop-opacity=".9"/><stop offset="100%" stop-color="#ffe9c9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fur" cx="50%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#3d3654"/><stop offset="100%" stop-color="#1c1830"/>
+    </radialGradient>
+    <radialGradient id="eye" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#e9e2ff"/><stop offset="45%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#6d28d9"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <!-- bg_sky + sun glow -->
+  <rect width="1920" height="640" fill="url(#sky)"/>
+  <ellipse cx="430" cy="330" rx="420" ry="300" fill="url(#sun)"/>
+
+  <!-- bg_clouds_far -->
+  <g class="clouds" opacity=".5" fill="#ffffff">
+    <ellipse cx="300" cy="150" rx="130" ry="26"/><ellipse cx="410" cy="132" rx="80" ry="20"/>
+    <ellipse cx="1500" cy="105" rx="150" ry="24" opacity=".7"/><ellipse cx="1620" cy="122" rx="90" ry="18" opacity=".7"/>
+  </g>
+
+  <!-- bg_treehouse (original study sanctuary, center-left — clear of the headline zone) -->
+  <g opacity=".82" transform="translate(330,-10)">
+    <ellipse cx="430" cy="600" rx="300" ry="60" fill="#7a5f9e" opacity=".55"/>
+    <path d="M400 610 L400 430 M430 610 L430 420" stroke="#5d4a80" stroke-width="26" stroke-linecap="round"/>
+    <ellipse cx="415" cy="380" rx="180" ry="105" fill="#8a6fb0"/>
+    <ellipse cx="300" cy="420" rx="95" ry="60" fill="#7d63a6"/>
+    <ellipse cx="545" cy="415" rx="100" ry="62" fill="#7d63a6"/>
+    <rect x="360" y="430" width="120" height="86" rx="12" fill="#4a3a70"/>
+    <path d="M348 436 L420 388 L492 436 Z" fill="#5d4a85"/>
+    <rect class="treewin" x="380" y="452" width="24" height="30" rx="5" fill="var(--lantern)"/>
+    <rect class="treewin" x="430" y="452" width="24" height="30" rx="5" fill="var(--lantern)" style="animation-delay:-3s"/>
+    <path d="M430 516 Q470 560 452 610" stroke="#5d4a80" stroke-width="9" fill="none" opacity=".8"/>
+  </g>
+
+  <!-- mid_trees_right (foliage frame) -->
+  <g class="foliage">
+    <ellipse cx="1810" cy="330" rx="240" ry="240" fill="#6d4d92"/>
+    <ellipse cx="1690" cy="480" rx="150" ry="130" fill="#7a58a0"/>
+    <ellipse cx="1880" cy="560" rx="170" ry="150" fill="#5d3f82"/>
+    <path d="M1795 560 L1795 700" stroke="#4a3468" stroke-width="20" stroke-linecap="round"/>
+  </g>
+
+  <!-- water -->
+  <rect y="640" width="1920" height="440" fill="url(#water)"/>
+  <ellipse cx="760" cy="650" rx="310" ry="16" fill="#ffd9b8" opacity=".28" filter="url(#soft)"/>
+
+  <!-- water_reflection streaks -->
+  <g stroke-linecap="round">
+    <path class="shimmer"    d="M240 760 h190" stroke="#ffd9b8" stroke-width="7"/>
+    <path class="shimmer s2" d="M560 830 h150" stroke="#e8d9ff" stroke-width="6"/>
+    <path class="shimmer s3" d="M340 930 h220" stroke="#ffd9b8" stroke-width="8"/>
+    <path class="shimmer s2" d="M980 720 h160" stroke="#e8d9ff" stroke-width="6"/>
+    <path class="shimmer"    d="M1660 900 h150" stroke="#c9b2f0" stroke-width="7"/>
+    <path class="shimmer s3" d="M900 990 h260" stroke="#c9b2f0" stroke-width="9"/>
+  </g>
+
+  <!-- water_sparkles -->
+  <g fill="var(--sparkle)">
+    <path class="spark" d="M300 860 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6 Z"/>
+    <path class="spark" style="animation-delay:-3.4s" d="M760 950 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5 Z"/>
+    <path class="spark" style="animation-delay:-6.2s" d="M1130 800 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5 Z"/>
+    <path class="spark" style="animation-delay:-9s"   d="M1700 1000 l6 13 13 6 -13 6 -6 13 -6 -13 -13 -6 13 -6 Z"/>
+  </g>
+
+  <!-- birds_far -->
+  <g class="birds" opacity=".55">
+    <g transform="translate(1240,240)"><path class="bird-wing" d="M0 0 Q10 -9 20 0 Q30 -9 40 0" stroke="#4a3a70" stroke-width="4" fill="none"/></g>
+    <g transform="translate(1330,270)"><path class="bird-wing" style="animation-delay:-1s" d="M0 0 Q8 -7 16 0 Q24 -7 32 0" stroke="#4a3a70" stroke-width="3.5" fill="none"/></g>
+  </g>
+
+  <!-- fg_lilypads + gold leaves -->
+  <g>
+    <ellipse cx="190" cy="1010" rx="95" ry="24" fill="#6a55a0"/>
+    <ellipse cx="330" cy="1052" rx="120" ry="28" fill="#5d4a92"/>
+    <ellipse class="lily" cx="255" cy="1000" rx="34" ry="11" fill="#e8b45e" opacity=".9"/>
+    <ellipse class="lily" cx="430" cy="1040" rx="28" ry="9"  fill="#e8b45e" opacity=".8" style="animation-delay:-2s"/>
+    <ellipse cx="1640" cy="1056" rx="150" ry="30" fill="#523f85"/>
+  </g>
+
+  <!-- ═══ boat_group (bob 4s ⊕ rock 6s; every prop is a child) ═══ -->
+  <g class="boat-group"><g class="boat-rot">
+
+    <ellipse cx="1310" cy="860" rx="210" ry="26" fill="#2c2250" opacity=".55" filter="url(#soft)"/>
+
+    <!-- lantern pole + lantern -->
+    <path d="M1440 790 Q1472 730 1470 682" stroke="#6b4a33" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <g class="lantern">
+      <line x1="1476" y1="678" x2="1476" y2="700" stroke="#3d2b1e" stroke-width="3"/>
+      <rect x="1458" y="700" width="36" height="52" rx="10" fill="var(--lantern)"/>
+      <rect x="1458" y="716" width="36" height="8" fill="#e89a3e"/>
+      <ellipse cx="1476" cy="726" rx="30" ry="22" fill="var(--lantern)" opacity=".38" filter="url(#soft)"/>
+    </g>
+
+    <!-- hull -->
+    <path d="M1130 800 Q1128 862 1200 874 L1430 874 Q1496 860 1490 798 L1452 812 Q1310 838 1168 812 Z" fill="#6b4a33"/>
+    <path d="M1130 800 Q1300 836 1490 798 L1480 816 Q1305 850 1140 816 Z" fill="#8a6242"/>
+
+    <!-- crate + laptop -->
+    <rect x="1200" y="756" width="86" height="52" rx="6" fill="#7a5639"/>
+    <path d="M1206 760 h74 M1206 774 h74" stroke="#5d3f28" stroke-width="3"/>
+    <g>
+      <ellipse class="laptop-glow" cx="1237" cy="726" rx="52" ry="30" fill="var(--glow)" opacity=".5" filter="url(#soft)"/>
+      <rect x="1204" y="716" width="66" height="42" rx="4" fill="#1c1830" transform="rotate(-8 1237 737)"/>
+      <rect x="1210" y="721" width="54" height="32" rx="2" fill="var(--glow)" opacity=".9" transform="rotate(-8 1237 737)"/>
+      <rect x="1198" y="754" width="78" height="7" rx="3" fill="#2c2540" transform="rotate(-8 1237 757)"/>
+    </g>
+
+    <!-- backpack (bow, clear of Timmy) + banana on the crate -->
+    <ellipse cx="1172" cy="794" rx="30" ry="26" fill="#7c3aed" opacity=".85"/>
+    <path d="M1150 780 Q1172 766 1194 780" stroke="#5b21b6" stroke-width="6" fill="none"/>
+    <path d="M1246 752 q14 -12 26 -2 q-14 9 -26 2 Z" fill="#f5c842"/>
+
+    <!-- ═══ timmy_group ═══ -->
+    <g class="timmy">
+      <!-- tail (sways 6s, dips once @45% master, sits over the gunwale) -->
+      <g class="tail">
+        <path d="M1352 782 Q1392 800 1386 842 Q1382 862 1368 866" stroke="#2a2442" stroke-width="13" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- body -->
+      <ellipse cx="1290" cy="778" rx="46" ry="38" fill="url(#fur)"/>
+      <!-- arms → laptop -->
+      <path class="arm-l" d="M1268 748 Q1252 758 1246 742" stroke="#2a2442" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path class="arm-r" d="M1312 748 Q1290 762 1266 750" stroke="#2a2442" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <!-- head -->
+      <g class="timmy-head">
+        <ellipse cx="1290" cy="706" rx="38" ry="35" fill="url(#fur)"/>
+        <ellipse cx="1252" cy="702" rx="9" ry="10" fill="url(#fur)"/>
+        <ellipse cx="1328" cy="702" rx="9" ry="10" fill="url(#fur)"/>
+        <ellipse cx="1290" cy="711" rx="27" ry="24" fill="#4a4368"/>
+        <rect x="1266" y="688" width="18" height="5.5" rx="2.7" fill="#161225"/>
+        <rect x="1296" y="688" width="18" height="5.5" rx="2.7" fill="#161225"/>
+        <g>
+          <circle cx="1276" cy="704" r="6.5" fill="url(#eye)"/>
+          <circle cx="1304" cy="704" r="6.5" fill="url(#eye)"/>
+          <circle cx="1274" cy="702" r="2" fill="#fff" opacity=".9"/>
+          <circle cx="1302" cy="702" r="2" fill="#fff" opacity=".9"/>
+        </g>
+        <rect class="lids" x="1266" y="698" width="21" height="13" rx="6" fill="#4a4368"/>
+        <rect class="lids" x="1294" y="698" width="21" height="13" rx="6" fill="#4a4368"/>
+        <ellipse cx="1284" cy="718" rx="2.4" ry="1.7" fill="#161225"/>
+        <ellipse cx="1296" cy="718" rx="2.4" ry="1.7" fill="#161225"/>
+        <path class="mouth-flat"  d="M1280 727 Q1290 729 1300 727" stroke="#161225" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path class="mouth-smile" d="M1279 725 Q1290 733 1301 725" stroke="#161225" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g></g>
+
+  <!-- ripple_fx (world-space, born at tail-touch point, once per loop) -->
+  <ellipse class="ripple"    cx="1358" cy="856" rx="26" ry="8" fill="none" stroke="#e8d9ff" stroke-width="3"/>
+  <ellipse class="ripple r2" cx="1358" cy="856" rx="16" ry="5" fill="none" stroke="#e8d9ff" stroke-width="2"/>
+
+  <!-- atmospheric haze -->
+  <rect y="560" width="1920" height="180" fill="var(--sky-c)" opacity="calc(var(--haze) * .3)" filter="url(#soft)"/>
+</svg>
+
+<div class="hero-copy">
+  <h1>Meet <span>Timmy</span>.<br>He remembers what<br>you promised yourself.</h1>
+  <p>Your AI focus companion — he protects your sessions, notices your drift, and celebrates every real win beside you.</p>
+  <a class="cta" href="/app">Start with Timmy — free</a>
+</div>
+</figure>
+
+<script>
+  // battery kindness: pause the world when the tab is hidden (JS-optional enhancement)
+  document.addEventListener('visibilitychange', function () {
+    document.getElementById('timmy-drift').style.animationPlayState = '';
+    document.querySelectorAll('#timmy-drift *').forEach(function (el) {
+      el.style.animationPlayState = document.hidden ? 'paused' : '';
+    });
+  });
+</script>
+</body>
+</html>

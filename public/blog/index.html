@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sturdy Blog — Digital Focus &amp; Distraction-Free Living</title>
+    <meta name="description" content="Practical writing on doomscrolling, digital minimalism, and why most productivity tools fail — and what actually works.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sturdybuddy.com/blog">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Sturdy Blog — Digital Focus &amp; Distraction-Free Living">
+    <meta property="og:description" content="Practical writing on doomscrolling, digital minimalism, and why most productivity tools fail.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sturdybuddy.com/blog">
+    <meta property="og:image" content="https://sturdybuddy.com/og-image.svg">
+    <meta property="og:site_name" content="Sturdy">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sturdy Blog — Digital Focus &amp; Distraction-Free Living">
+    <meta name="twitter:description" content="Practical writing on doomscrolling, digital minimalism, and why most productivity tools fail.">
+    <meta name="twitter:image" content="https://sturdybuddy.com/og-image.svg">
+
+    <meta name="theme-color" content="#080810">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/design-system.css">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #080810;
+            --bg-card: #0e0e1c;
+            --bg-raised: #141428;
+            --amber: #f5c842;
+            --amber-dim: rgba(245,200,66,0.12);
+            --amber-border: rgba(245,200,66,0.18);
+            --green: #3ddc84;
+            --text: #ededf5;
+            --text-2: #9494b0;
+            --text-3: #4a4a68;
+            --border: rgba(255,255,255,0.055);
+            --border-hover: rgba(255,255,255,0.10);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Syne', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.4;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(8,8,16,0.75);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo-mark {
+            width: 32px;
+            height: 32px;
+            background: var(--amber);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .nav-wordmark {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-ghost {
+            padding: 8px 18px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-2);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-ghost:hover { color: var(--text); border-color: var(--border-hover); }
+
+        .btn-primary {
+            padding: 10px 22px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--bg);
+            background: var(--amber);
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary:hover { background: #f7d060; }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 120px 24px 80px;
+        }
+
+        .blog-header {
+            margin-bottom: 64px;
+        }
+
+        .blog-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 16px;
+        }
+
+        .blog-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+
+        .blog-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-2);
+            max-width: 560px;
+            line-height: 1.7;
+        }
+
+        .posts-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .post-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            text-decoration: none;
+            display: block;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .post-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--amber), transparent);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .post-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .post-card:hover::before { opacity: 1; }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .post-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: var(--amber-dim);
+            color: var(--amber);
+            padding: 3px 10px;
+            border-radius: 100px;
+            border: 1px solid var(--amber-border);
+        }
+
+        .post-date {
+            font-size: 0.8rem;
+            color: var(--text-3);
+            font-family: 'DM Mono', monospace;
+        }
+
+        .post-read-time {
+            font-size: 0.8rem;
+            color: var(--text-3);
+            font-family: 'DM Mono', monospace;
+        }
+
+        .post-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.55rem;
+            font-weight: 400;
+            line-height: 1.3;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .post-excerpt {
+            font-size: 0.95rem;
+            color: var(--text-2);
+            line-height: 1.65;
+            margin-bottom: 20px;
+        }
+
+        .post-read-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--amber);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 64px 0;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 48px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        .cta-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .cta-sub {
+            color: var(--text-2);
+            margin-bottom: 24px;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 24px;
+            text-align: center;
+            color: var(--text-3);
+            font-size: 0.82rem;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        footer a { color: var(--text-2); text-decoration: none; }
+        footer a:hover { color: var(--text); }
+
+        @media (max-width: 640px) {
+            nav { padding: 16px 20px; }
+            .nav-actions .btn-ghost { display: none; }
+            main { padding: 100px 16px 60px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="nav-logo">
+            <div class="nav-logo-mark"><svg viewBox="0 0 32 32" width="18" height="18" fill="none"><circle cx="16" cy="16" r="14" fill="#f59e0b"/><circle cx="11" cy="14" r="2" fill="#0a0a0f"/><circle cx="21" cy="14" r="2" fill="#0a0a0f"/><path d="M10 20 Q16 24 22 20" stroke="#0a0a0f" stroke-width="2" fill="none"/></svg></div>
+            <span class="nav-wordmark">Sturdy</span>
+        </a>
+        <div class="nav-actions">
+            <a href="/demo" class="btn-ghost">Try Demo</a>
+            <a href="/#waitlist" class="btn-primary">Join Waitlist</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="blog-header">
+            <div class="blog-eyebrow">Sturdy Blog</div>
+            <h1 class="blog-title">Digital focus,<br><em>without the pretense.</em></h1>
+            <p class="blog-subtitle">Honest writing about doomscrolling, why productivity tools keep failing you, and what Timmy the gorilla does differently.</p>
+        </div>
+
+        <div class="posts-grid">
+
+            <a href="/blog/how-to-stop-doomscrolling" class="post-card">
+                <div class="post-meta">
+                    <span class="post-tag">Focus</span>
+                    <span class="post-date">May 2026</span>
+                    <span class="post-read-time">· 8 min read</span>
+                </div>
+                <h2 class="post-title">How to Stop Doomscrolling: The Accountability Approach</h2>
+                <p class="post-excerpt">You know the pattern. One click to check the news becomes forty minutes of global catastrophe and outrage. Blockers don't fix it — they just move the problem. Here's what actually works.</p>
+                <span class="post-read-link">Read article →</span>
+            </a>
+
+            <a href="/blog/why-app-blockers-dont-work" class="post-card">
+                <div class="post-meta">
+                    <span class="post-tag">Digital Minimalism</span>
+                    <span class="post-date">May 2026</span>
+                    <span class="post-read-time">· 7 min read</span>
+                </div>
+                <h2 class="post-title">Why App Blockers Don't Work (And What Does)</h2>
+                <p class="post-excerpt">Cold turkey blocking creates override fatigue within days. Understanding why blockers fail — and what the research on behavior change actually says — changes everything about how you approach screen time.</p>
+                <span class="post-read-link">Read article →</span>
+            </a>
+
+            <a href="/blog/digital-accountability-screen-time" class="post-card">
+                <div class="post-meta">
+                    <span class="post-tag">Screen Time</span>
+                    <span class="post-date">May 2026</span>
+                    <span class="post-read-time">· 9 min read</span>
+                </div>
+                <h2 class="post-title">Digital Accountability: The Missing Piece in Screen Time Management</h2>
+                <p class="post-excerpt">Screen time stats show you the numbers. They don't stop you at 1 AM when your willpower is depleted. Accountability is what's missing — not more data, not harder blocks.</p>
+                <span class="post-read-link">Read article →</span>
+            </a>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="cta-section">
+            <p style="font-size: 2rem; margin-bottom: 12px;"><svg viewBox="0 0 100 100" width="64" height="64" fill="none"><ellipse cx="50" cy="50" rx="38" ry="35" fill="#1c1832"/><ellipse cx="50" cy="38" rx="24" ry="16" fill="#2a2040" opacity="0.6"/><ellipse cx="38" cy="42" rx="6" ry="7" fill="#c4b5fd"/><ellipse cx="62" cy="42" rx="6" ry="7" fill="#c4b5fd"/><ellipse cx="38" cy="42" rx="3" ry="4" fill="#0a0a0f"/><ellipse cx="62" cy="42" rx="3" ry="4" fill="#0a0a0f"/><ellipse cx="36.5" cy="39.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.5"/><ellipse cx="60.5" cy="39.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.5"/><ellipse cx="50" cy="62" rx="14" ry="9" fill="#1c1832"/></svg></p>
+            <h2 class="cta-title">See Timmy in action</h2>
+            <p class="cta-sub">The interactive demo shows exactly how intervention works — no install required.</p>
+            <a href="/demo" class="btn-primary" style="margin: 0 auto; display: inline-flex;">Try the 2-minute demo →</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Sturdy · <a href="/blog">Blog</a> · <a href="/demo">Demo</a></p>
+    </footer>
+</body>
+</html>

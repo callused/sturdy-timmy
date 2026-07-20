@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sturdy — Focus &amp; Accountability</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="timmy-logo">
+      <!-- Timmy gorilla face SVG -->
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#tg)"/>
+        <circle cx="9" cy="10" r="2" fill="#1a1a2e"/>
+        <circle cx="15" cy="10" r="2" fill="#1a1a2e"/>
+        <circle cx="9.5" cy="9.5" r="0.7" fill="#fff"/>
+        <circle cx="15.5" cy="9.5" r="0.7" fill="#fff"/>
+        <ellipse cx="12" cy="14" rx="3" ry="2" fill="#1a1a2e"/>
+        <ellipse cx="12" cy="13.5" rx="1.5" ry="1" fill="#4a1a6b"/>
+        <path d="M9 17 Q12 19 15 17" stroke="#1a1a2e" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="tg" x1="2" y1="2" x2="22" y2="22">
+            <stop offset="0%" stop-color="#8b5cf6"/>
+            <stop offset="100%" stop-color="#6366f1"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="header-text">
+      <div class="title">Sturdy</div>
+      <div class="subtitle">Focus &amp; Accountability</div>
+    </div>
+  </div>
+
+  <!-- Points + Streak -->
+  <div class="stats-row">
+    <div class="stat-pill points">
+      <span class="icon">🪙</span>
+      <span id="points-value">0</span> pts
+    </div>
+    <div class="stat-pill streak">
+      <span class="icon">🔥</span>
+      <span id="streak-value">0</span> day streak
+    </div>
+  </div>
+
+  <!-- ── IDLE state ─────────────────────────────────────────────── -->
+  <div id="view-idle">
+    <div class="session-types">
+      <button class="type-pill selected" data-type="pomodoro">
+        <span class="type-label">Pomodoro</span>
+        <span class="type-duration">25 min</span>
+      </button>
+      <button class="type-pill" data-type="deepWork">
+        <span class="type-label">Deep Work</span>
+        <span class="type-duration">90 min</span>
+      </button>
+      <button class="type-pill" data-type="focusSprint">
+        <span class="type-label">Focus Sprint</span>
+        <span class="type-duration">50 min</span>
+      </button>
+    </div>
+    <button class="btn btn-primary" id="btn-start">Start Focus Session</button>
+  </div>
+
+  <!-- ── ACTIVE state ────────────────────────────────────────────── -->
+  <div id="view-active" class="hidden">
+    <div class="status-card">
+      <div class="status-label" id="active-session-type">Pomodoro</div>
+      <div class="timer-display" id="timer-display">25:00</div>
+      <div style="text-align: center;">
+        <span class="distracting-badge" id="distracting-badge">
+          <span class="icon">⚠️</span>
+          <span id="distracting-time">0m</span> on distractors
+        </span>
+      </div>
+    </div>
+    <button class="btn btn-ghost" id="btn-end">End Session</button>
+  </div>
+
+  <!-- ── ENDED state ─────────────────────────────────────────────── -->
+  <div id="view-ended" class="hidden">
+    <div class="summary-card">
+      <div class="summary-title">Session Complete</div>
+      <div class="summary-row">
+        <span class="key">Focus time</span>
+        <span class="val neutral" id="summary-total">25 min</span>
+      </div>
+      <div class="summary-row">
+        <span class="key">Distracting</span>
+        <span class="val negative" id="summary-distracting">—</span>
+      </div>
+      <div class="summary-row">
+        <span class="key">Avoided</span>
+        <span class="val positive" id="summary-avoided">—</span>
+      </div>
+      <hr class="summary-divider" />
+      <div class="summary-row">
+        <span class="key">Session bonus</span>
+        <span class="val positive" id="summary-bonus">+10</span>
+      </div>
+      <div class="summary-row">
+        <span class="key">Avoid rewards</span>
+        <span class="val positive" id="summary-avoid-reward">—</span>
+      </div>
+      <div class="summary-row">
+        <span class="key">Distraction deduct</span>
+        <span class="val negative" id="summary-deduct">—</span>
+      </div>
+      <hr class="summary-divider" />
+      <div class="summary-net">
+        <span class="key">Net</span>
+        <span class="val" id="summary-net">—</span>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="btn-another">Start Another</button>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <a href="/app" target="_blank" class="footer-link">Open Sturdy App</a>
+    <button class="settings-btn" id="btn-settings">⚙️ Settings</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Sturdy</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0a0f'/><ellipse cx='16' cy='15' rx='9' ry='8' fill='%231c1832'/><ellipse cx='12' cy='13' rx='2' ry='2.5' fill='%23c4b5fd'/><ellipse cx='20' cy='13' rx='2' ry='2.5' fill='%23c4b5fd'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/design-system.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+
+    body {
+      background: #080810;
+      font-family: 'Inter', sans-serif;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .login-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, #a78bfa 0%, #818cf8 50%, #6366f1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .login-subtitle {
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+
+    .card-glass {
+      background: rgba(15, 15, 26, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      border-radius: 20px;
+      box-shadow:
+        0 0 0 1px rgba(139, 92, 246, 0.08) inset,
+        0 4px 24px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(124, 58, 237, 0.1);
+      padding: 32px;
+    }
+
+    .auth-error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      color: #fca5a5;
+      margin-bottom: 20px;
+      display: none;
+      text-align: center;
+    }
+
+    .auth-error.visible { display: block; }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .form-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      color: #f1f5f9;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: rgba(139, 92, 246, 0.6);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    }
+
+    .form-input::placeholder { color: #475569; }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap .form-input {
+      padding-right: 44px;
+    }
+
+    .eye-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #64748b;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s;
+    }
+
+    .eye-toggle:hover { color: #94a3b8; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 32px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #7c3aed 0%, #6366f1 50%, #818cf8 100%);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 24px rgba(124, 58, 237, 0.4);
+      margin-top: 4px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(124, 58, 237, 0.55);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .auth-toggle {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    .auth-toggle button {
+      background: none;
+      border: none;
+      color: #a78bfa;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-family: 'Inter', sans-serif;
+      padding: 0;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .auth-toggle button:hover { color: #c4b5fd; }
+
+    .forgot-link {
+      text-align: right;
+      margin-top: -10px;
+      margin-bottom: 16px;
+    }
+    .forgot-link button {
+      background: none; border: none; color: #a78bfa;
+      cursor: pointer; font-size: 0.78rem; font-family: 'Inter', sans-serif;
+      padding: 0; text-decoration: underline; text-underline-offset: 2px;
+    }
+    .forgot-link button:hover { color: #c4b5fd; }
+
+    .auth-success {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      color: #86efac;
+      margin-bottom: 20px;
+      display: none;
+      text-align: center;
+    }
+    .auth-success.visible { display: block; }
+
+    .view-hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-header">
+      <div class="login-logo">Sturdy</div>
+      <div class="login-subtitle" id="view-title">Create your account</div>
+    </div>
+
+    <div class="card-glass">
+      <div class="auth-error" id="auth-error" role="alert"></div>
+      <div class="auth-success" id="auth-success" role="status"></div>
+
+      <!-- Sign Up View -->
+      <div id="signup-view">
+        <form id="signup-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="signup-name">Full name</label>
+            <input type="text" id="signup-name" name="fullName" class="form-input" placeholder="Alex Chen" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signup-email">Email</label>
+            <input type="email" id="signup-email" name="email" class="form-input" placeholder="alex@example.com" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signup-password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="signup-password" name="password" class="form-input" placeholder="At least 8 characters" autocomplete="new-password" required minlength="8">
+              <button type="button" class="eye-toggle" data-target="signup-password" aria-label="Show password">
+                <svg id="eye-icon-signup-password" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signup-confirm">Confirm password</label>
+            <div class="password-wrap">
+              <input type="password" id="signup-confirm" name="confirmPassword" class="form-input" placeholder="Repeat your password" autocomplete="new-password" required>
+              <button type="button" class="eye-toggle" data-target="signup-confirm" aria-label="Show password">
+                <svg id="eye-icon-signup-confirm" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" id="signup-btn">Create Account</button>
+        </form>
+      </div>
+
+      <!-- Sign In View -->
+      <div id="signin-view" class="view-hidden">
+        <form id="signin-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="signin-email">Email</label>
+            <input type="email" id="signin-email" name="email" class="form-input" placeholder="alex@example.com" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signin-password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="signin-password" name="password" class="form-input" placeholder="Your password" autocomplete="current-password" required>
+              <button type="button" class="eye-toggle" data-target="signin-password" aria-label="Show password">
+                <svg id="eye-icon-signin-password" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+          </div>
+          <div class="forgot-link">
+            <button type="button" id="forgot-link-btn" onclick="showForgotView()">Forgot password?</button>
+          </div>
+          <button type="submit" class="btn-primary" id="signin-btn">Sign In</button>
+        </form>
+      </div>
+
+      <!-- Forgot Password View -->
+      <div id="forgot-view" class="view-hidden">
+        <div class="auth-success" id="forgot-success"></div>
+        <div id="forgot-form-wrap">
+          <form id="forgot-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="forgot-email">Email</label>
+              <input type="email" id="forgot-email" name="email" class="form-input"
+                     placeholder="alex@example.com" autocomplete="email" required>
+            </div>
+            <button type="submit" class="btn-primary" id="forgot-btn">Send Reset Link</button>
+          </form>
+          <div class="auth-toggle" style="margin-top:20px;">
+            <button type="button" onclick="showSignInView()">← Back to sign in</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-toggle">
+        <span id="toggle-text">Already have an account?</span>
+        <button type="button" id="toggle-btn" onclick="toggleView()">Sign in</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var currentView = 'signup';
+
+    var eyeOpenSVG = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+    var eyeClosedSVG = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+
+    // Eye toggle
+    document.querySelectorAll('.eye-toggle').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var targetId = btn.getAttribute('data-target');
+        var input = document.getElementById(targetId);
+        if (!input) return;
+        var isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        var iconEl = btn.querySelector('svg');
+        if (iconEl) {
+          iconEl.outerHTML = isPassword ? eyeClosedSVG : eyeOpenSVG;
+        }
+      });
+    });
+
+    function showError(msg) {
+      var el = document.getElementById('auth-error');
+      if (el) {
+        el.textContent = msg;
+        el.classList.add('visible');
+      }
+    }
+
+    function clearError() {
+      var el = document.getElementById('auth-error');
+      if (el) {
+        el.textContent = '';
+        el.classList.remove('visible');
+      }
+    }
+
+    function toggleView() {
+      clearError();
+      document.getElementById('forgot-view').classList.add('view-hidden');
+      if (currentView === 'signup') {
+        currentView = 'signin';
+        document.getElementById('signup-view').classList.add('view-hidden');
+        document.getElementById('signin-view').classList.remove('view-hidden');
+        document.getElementById('view-title').textContent = 'Welcome back';
+        document.getElementById('toggle-text').textContent = "Don't have an account?";
+        document.getElementById('toggle-btn').textContent = 'Create one';
+        document.getElementById('auth-toggle').classList.remove('view-hidden');
+      } else {
+        currentView = 'signup';
+        document.getElementById('signin-view').classList.add('view-hidden');
+        document.getElementById('signup-view').classList.remove('view-hidden');
+        document.getElementById('view-title').textContent = 'Create your account';
+        document.getElementById('toggle-text').textContent = 'Already have an account?';
+        document.getElementById('toggle-btn').textContent = 'Sign in';
+        document.getElementById('auth-toggle').classList.remove('view-hidden');
+      }
+    }
+
+    function showForgotView() {
+      clearError();
+      document.getElementById('signin-view').classList.add('view-hidden');
+      document.getElementById('forgot-view').classList.remove('view-hidden');
+      document.getElementById('view-title').textContent = 'Reset password';
+      document.getElementById('auth-toggle').classList.add('view-hidden');
+    }
+
+    function showSignInView() {
+      clearError();
+      document.getElementById('forgot-view').classList.add('view-hidden');
+      document.getElementById('signin-view').classList.remove('view-hidden');
+      document.getElementById('view-title').textContent = 'Welcome back';
+      document.getElementById('auth-toggle').classList.remove('view-hidden');
+      currentView = 'signin';
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'signin') {
+      toggleView();
+    } else if (params.get('mode') === 'forgot') {
+      toggleView();
+      showForgotView();
+    }
+    if (params.get('reset') === '1') {
+      var s = document.getElementById('auth-success');
+      if (s) {
+        s.textContent = 'Password updated — sign in with your new password.';
+        s.classList.add('visible');
+      }
+      if (currentView !== 'signin') toggleView();
+    }
+
+    // Sign Up form
+    document.getElementById('signup-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      clearError();
+
+      var fullName = document.getElementById('signup-name').value.trim();
+      var email = document.getElementById('signup-email').value.trim();
+      var password = document.getElementById('signup-password').value;
+      var confirm = document.getElementById('signup-confirm').value;
+
+      if (!fullName) {
+        showError('Please enter your full name');
+        return;
+      }
+      if (!email || !email.includes('@')) {
+        showError('Please enter a valid email address');
+        return;
+      }
+      if (password.length < 8) {
+        showError('Password must be at least 8 characters');
+        return;
+      }
+      if (password !== confirm) {
+        showError('Passwords do not match');
+        return;
+      }
+
+      var formData = new FormData();
+      formData.append('fullName', fullName);
+      formData.append('email', email);
+      formData.append('password', password);
+
+      fetch('/auth/signup', { method: 'POST', body: new URLSearchParams(formData) })
+        .then(function(r) {
+          if (r.redirected) {
+            window.location.href = r.url;
+          } else {
+            return r.json().then(function(d) {
+              throw new Error(d.error || 'Something went wrong');
+            });
+          }
+        })
+        .catch(function(err) {
+          showError(err.message || 'Something went wrong');
+        });
+    });
+
+    // Sign In form
+    document.getElementById('signin-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      clearError();
+
+      var email = document.getElementById('signin-email').value.trim();
+      var password = document.getElementById('signin-password').value;
+
+      if (!email || !password) {
+        showError('Invalid email or password');
+        return;
+      }
+
+      var formData = new FormData();
+      formData.append('email', email);
+      formData.append('password', password);
+
+      fetch('/auth/signin', { method: 'POST', body: new URLSearchParams(formData) })
+        .then(function(r) {
+          if (r.redirected) {
+            if (r.url.includes('/login')) {
+              throw new Error('Sign-in failed. Please try again.');
+            }
+            window.location.href = r.url;
+          } else {
+            return r.json().then(function(d) {
+              throw new Error(d.error || 'Invalid email or password');
+            });
+          }
+        })
+        .catch(function(err) {
+          showError(err.message || 'Invalid email or password');
+        });
+    });
+
+    // Forgot Password form
+    document.getElementById('forgot-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      clearError();
+      var email = document.getElementById('forgot-email').value.trim();
+      if (!email || !email.includes('@')) { showError('Please enter a valid email address'); return; }
+      var btn = document.getElementById('forgot-btn');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      fetch('/auth/forgot-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ email: email })
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          document.getElementById('forgot-form-wrap').style.display = 'none';
+          var s = document.getElementById('forgot-success');
+          s.textContent = d.message || 'If that email exists, we sent a reset link.';
+          s.classList.add('visible');
+        })
+        .catch(function() {
+          showError('Something went wrong. Please try again.');
+          btn.disabled = false;
+          btn.textContent = 'Send Reset Link';
+        });
+    });
+
+    // If already authenticated, redirect to /app
+    fetch('/auth/me')
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (d.user) {
+          window.location.href = '/app';
+        }
+      })
+      .catch(function() {});
+  </script>
+</body>
+</html>

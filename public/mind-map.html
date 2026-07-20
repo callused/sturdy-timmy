@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Map — Sturdy</title>
+    <meta name="description" content="The complete Timmy Discipline System — an interactive node map of your behavioral management categories.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sturdybuddy.com/mind-map">
+
+    <meta property="og:title" content="Mind Map — Sturdy">
+    <meta property="og:description" content="The complete Timmy Discipline System visualized as an interactive node graph.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sturdybuddy.com/mind-map">
+    <meta property="og:image" content="https://sturdybuddy.com/og-image.svg">
+
+    <meta name="theme-color" content="#7c3aed">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%230a0a0f'/><circle cx='11' cy='13' r='2.5' fill='%237c3aed'/><circle cx='21' cy='13' r='2.5' fill='%237c3aed'/><path d='M10 20 Q16 24 22 20' stroke='%237c3aed' stroke-width='2' fill='none' stroke-linecap='round'/></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/premium-dark.css">
+    <link rel="stylesheet" href="/css/bottom-nav.css">
+    <link rel="stylesheet" href="/css/design-system.css">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── BACKGROUND GLOW ── */
+        .mindmap-bg {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 60% at 50% 50%, rgba(124,58,237,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 80% 80% at 50% 50%, rgba(99,102,241,0.06) 0%, transparent 60%),
+                var(--color-bg);
+            z-index: 0;
+        }
+
+        /* Grid overlay */
+        .mindmap-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(124,58,237,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124,58,237,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        /* ── TOP BAR ── */
+        .mindmap-topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(124, 58, 237, 0.15);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 16px;
+            z-index: 100;
+        }
+
+        .topbar-back {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+
+        .topbar-back:hover {
+            color: var(--color-text);
+            background: rgba(255,255,255,0.06);
+        }
+
+        .topbar-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--color-text-muted);
+            flex: 1;
+        }
+
+        .topbar-search {
+            background: rgba(15, 15, 26, 0.7);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            color: var(--color-text);
+            width: 260px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .topbar-search::placeholder {
+            color: var(--color-text-dim);
+        }
+
+        .topbar-search:focus {
+            border-color: rgba(124, 58, 237, 0.5);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        /* ── MIND MAP CANVAS ── */
+        .mindmap-canvas {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            padding-top: 60px;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* SVG lines */
+        .mindmap-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .connection-line {
+            stroke: rgba(124, 58, 237, 0.35);
+            stroke-width: 1.5;
+            stroke-dasharray: 5 5;
+            fill: none;
+            opacity: 0.7;
+            transition: opacity 0.25s, stroke-width 0.25s;
+        }
+
+        .connection-line.highlighted {
+            opacity: 1;
+            stroke-width: 2.5;
+            stroke: rgba(139, 92, 246, 0.7);
+        }
+
+        .connection-line.dimmed {
+            opacity: 0.25;
+        }
+
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -20; }
+        }
+
+        .connection-line {
+            animation: dashFlow 1.5s linear infinite;
+        }
+
+        /* ── CENTER NODE ── */
+        .center-node {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: rgba(15, 15, 26, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            z-index: 10;
+            box-shadow:
+                0 0 0 1px rgba(139, 92, 246, 0.1) inset,
+                0 0 60px rgba(124, 58, 237, 0.4),
+                0 0 120px rgba(99, 102, 241, 0.15),
+                0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .center-node::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 2px solid rgba(124, 58, 237, 0.2);
+            animation: pulseRing 2.5s ease-in-out infinite;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.08); opacity: 0.3; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+
+        .center-node img.timmy-avatar {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.5));
+        }
+
+        .center-node .timmy-name {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            background: var(--gradient-headline);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .center-node .timmy-sub {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--color-text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        .center-node .core-badge {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--color-violet-bright);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        .core-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--color-violet);
+            box-shadow: 0 0 6px rgba(124, 58, 237, 0.6);
+        }
+
+        /* ── BRANCH NODES ── */
+        .branch-node {
+            position: absolute;
+            width: 140px;
+            background: rgba(15, 15, 26, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+            padding: 14px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            z-index: 5;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+        }
+
+        .branch-node:hover {
+            transform: translate(-50%, -50%) scale(1.06) !important;
+            border-color: var(--node-color, rgba(124, 58, 237, 0.5));
+            box-shadow: 0 0 0 1px var(--node-color, rgba(124, 58, 237, 0.3)) inset, 0 8px 40px rgba(0,0,0,0.4), 0 0 30px var(--node-color, rgba(124, 58, 237, 0.2));
+            z-index: 20;
+        }
+
+        .branch-node.dimmed {
+            opacity: 0.5;
+            filter: grayscale(0.3);
+        }
+
+        .branch-node .node-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(var(--node-color-rgb, 124, 58, 237), 0.15);
+            border: 1px solid rgba(var(--node-color-rgb, 124, 58, 237), 0.3);
+        }
+
+        .branch-node .node-icon svg {
+            stroke: var(--node-color, #8b5cf6);
+        }
+
+        .branch-node .node-title {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--color-text);
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .branch-node .node-count {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--color-text-dim);
+        }
+
+        /* ── SUB-BRANCH LABELS ── */
+        .subbranch-label {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            color: rgba(148, 163, 184, 0.6);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 4;
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .branch-node:hover ~ .subbranch-label,
+        .subbranch-label.visible {
+            opacity: 1;
+        }
+
+        .subbranch-label .subdot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(124, 58, 237, 0.5);
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            flex-shrink: 0;
+        }
+
+        /* ── MOBILE LIST ── */
+        .mobile-list {
+            display: none;
+            padding: 80px 16px 32px;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .mobile-list .branch-node {
+            position: static;
+            width: 100%;
+            transform: none !important;
+            flex-direction: row;
+            gap: 14px;
+            padding: 14px 16px;
+        }
+
+        .mobile-list .branch-node:hover {
+            transform: none !important;
+        }
+
+        .mobile-list .subbranches {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .mindmap-canvas { display: none; }
+            .mobile-list { display: flex; }
+            .topbar-search { width: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background -->
+    <div class="mindmap-bg"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="mindmap-topbar">
+        <a href="/app" class="topbar-back">
+            <svg data-lucide="arrow-left" width="16" height="16" stroke="currentColor" fill="none"></svg>
+            Back
+        </a>
+        <span class="topbar-title">Mind Map</span>
+        <input type="search" class="topbar-search" placeholder="Search notes, nodes, or tags...">
+    </header>
+
+    <!-- Desktop Mind Map Canvas -->
+    <div class="mindmap-canvas" id="mindmapCanvas">
+        <!-- SVG connection lines -->
+        <svg class="mindmap-svg" id="mindmapSvg" aria-hidden="true"></svg>
+
+        <!-- Center Timmy node -->
+        <div class="center-node" id="centerNode">
+            <img src="/images/timmy-calm.png" alt="Timmy" class="timmy-avatar" onerror="this.style.display='none'">
+            <div class="timmy-name">Timmy</div>
+            <div class="timmy-sub">Discipline System</div>
+            <div class="core-badge"><span class="dot"></span>Core System</div>
+        </div>
+
+        <!-- Branch nodes injected by JS -->
+    </div>
+
+    <!-- Mobile list view -->
+    <div class="mobile-list" id="mobileList"></div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script>
+        // ── NODE DATA ────────────────────────────────────────────────────────────
+        const nodes = [
+            // TOP arc (flanking center)
+            { id: 'work-blocks', title: 'Work Blocks', icon: 'clock', count: '12 notes', color: '#6366f1', angle: -90, subbranches: ['Deep Work Protocol', 'Pomodoro Flow', 'Distraction Killers'] },
+            { id: 'study-hall', title: 'Study Hall', icon: 'zap', count: '9 notes', color: '#7c3aed', angle: -70, subbranches: ['Activation Protocol', 'Lockdown Rules', 'Emergency Exit'] },
+            // LEFT arc (3 nodes)
+            { id: 'rewards', title: 'Rewards', icon: 'gift', count: '8 notes', color: '#ec4899', angle: 150, subbranches: ['Earn Rules', 'Reward Menu', 'Dopamine Control'] },
+            { id: 'classes', title: 'Classes', icon: 'graduation-cap', count: '7 notes', color: '#6366f1', angle: 180, subbranches: ['Schedule', 'Assignments', 'Exams & Preparation'] },
+            { id: 'calisthenics', title: 'Calisthenics', icon: 'activity', count: '11 notes', color: '#22c55e', angle: 210, subbranches: ['Training Plan', 'Progression', 'Mobility'] },
+            // RIGHT arc (2 nodes)
+            { id: 'music', title: 'Music', icon: 'headphones', count: '10 notes', color: '#8b5cf6', angle: -30, subbranches: ['Focus Mix', 'Workout Mix', 'Recover Mix'] },
+            { id: 'games', title: 'Games', icon: 'gamepad-2', count: '6 notes', color: '#a855f7', angle: -50, subbranches: ['Leisure Rules', 'Time Limits', 'Game Queue'] },
+            // BOTTOM arc (4 nodes)
+            { id: 'sleep', title: 'Sleep', icon: 'moon', count: '9 notes', color: '#3b82f6', angle: 30, subbranches: ['Sleep Schedule', 'Wind Down', 'Sleep Hygiene'] },
+            { id: 'website-blocks', title: 'Website Blocks', icon: 'globe', count: '15 notes', color: '#ef4444', angle: 50, subbranches: ['Block Lists', 'Focus Modes'] },
+            { id: 'app-locks', title: 'App Locks', icon: 'lock', count: '7 notes', color: '#f59e0b', angle: 70, subbranches: ['App Limits', 'Lock Rules', 'Bypass Protocol'] },
+            { id: 'sturdy-points', title: 'Sturdy Points', icon: 'diamond', count: '6 notes', color: '#c4b5fd', angle: 90, subbranches: ['Action Rules', 'Leaderboard'] },
+        ];
+
+        const CENTER_X_PCT = 50;
+        const CENTER_Y_PCT = 50;
+        const OUTER_RADIUS_PCT = 28;   // % of viewport min dimension
+        const SUB_RADIUS_PCT = 38;     // % of viewport min dimension
+
+        // ── DOM SETUP ────────────────────────────────────────────────────────────
+        const canvas = document.getElementById('mindmapCanvas');
+        const svg = document.getElementById('mindmapSvg');
+        const mobileList = document.getElementById('mobileList');
+
+        function getMinDim() {
+            return Math.min(window.innerWidth, window.innerHeight - 60);
+        }
+
+        function hexToRgb(hex) {
+            const r = parseInt(hex.slice(1,3),16);
+            const g = parseInt(hex.slice(3,5),16);
+            const b = parseInt(hex.slice(5,7),16);
+            return `${r},${g},${b}`;
+        }
+
+        // Build branch node DOM
+        nodes.forEach(node => {
+            // Desktop card
+            const card = document.createElement('div');
+            card.className = 'branch-node';
+            card.id = `node-${node.id}`;
+            card.dataset.nodeId = node.id;
+            card.style.setProperty('--node-color', node.color);
+            card.style.setProperty('--node-color-rgb', hexToRgb(node.color));
+            card.innerHTML = `
+                <div class="node-icon">
+                    <svg data-lucide="${node.icon}" width="20" height="20" stroke="currentColor" fill="none" stroke-width="1.5"></svg>
+                </div>
+                <div class="node-title">${node.title}</div>
+                <div class="node-count">${node.count}</div>
+            `;
+            canvas.appendChild(card);
+
+            // Mobile list item
+            const mobileCard = card.cloneNode(true);
+            mobileCard.id = `mobile-${node.id}`;
+            mobileList.appendChild(mobileCard);
+        });
+
+        lucide.createIcons();
+
+        // ── POSITIONING ──────────────────────────────────────────────────────────
+        function positionNodes() {
+            const minDim = getMinDim();
+            const cx = window.innerWidth * (CENTER_X_PCT / 100);
+            const cy = (window.innerHeight - 60) * (CENTER_Y_PCT / 100);
+            const outerR = minDim * (OUTER_RADIUS_PCT / 100);
+            const subR = minDim * (SUB_RADIUS_PCT / 100);
+
+            // Position branch nodes
+            svg.innerHTML = '';
+            nodes.forEach(node => {
+                const card = document.getElementById(`node-${node.id}`);
+                if (!card) return;
+
+                const rad = (node.angle * Math.PI) / 180;
+                const x = cx + outerR * Math.cos(rad);
+                const y = cy + outerR * Math.sin(rad);
+
+                card.style.left = `${x}px`;
+                card.style.top = `${y}px`;
+                card.style.transform = 'translate(-50%, -50%)';
+
+                // Draw SVG line from center to node
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', cx);
+                line.setAttribute('y1', cy);
+                line.setAttribute('x2', x);
+                line.setAttribute('y2', y);
+                line.classList.add('connection-line');
+                line.id = `line-${node.id}`;
+                line.dataset.nodeId = node.id;
+                svg.appendChild(line);
+
+                // Sub-branch labels
+                node.subbranches.forEach((sub, i) => {
+                    const totalSubs = node.subbranches.length;
+                    const subOffset = ((i - (totalSubs - 1) / 2) * 28); // spread evenly
+                    const subRad = rad;
+                    const subX = x + subR * Math.cos(rad) * 0.3 + subOffset * Math.cos(rad + Math.PI/2);
+                    const subY = y + subR * Math.sin(rad) * 0.3 + subOffset * Math.sin(rad + Math.PI/2);
+
+                    const label = document.createElement('div');
+                    label.className = 'subbranch-label';
+                    label.id = `sublabel-${node.id}-${i}`;
+                    label.innerHTML = `<span class="subdot"></span>${sub}`;
+                    label.style.left = `${subX}px`;
+                    label.style.top = `${subY}px`;
+                    label.style.transform = 'translate(-50%, -50%)';
+                    canvas.appendChild(label);
+                });
+            });
+
+            // Re-init Lucide icons after DOM insertion
+            lucide.createIcons();
+        }
+
+        // ── HOVER INTERACTION ────────────────────────────────────────────────────
+        document.querySelectorAll('.branch-node').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const nodeId = card.dataset.nodeId;
+
+                // Highlight this node's line, dim others
+                document.querySelectorAll('.connection-line').forEach(line => {
+                    if (line.dataset.nodeId === nodeId) {
+                        line.classList.add('highlighted');
+                        line.classList.remove('dimmed');
+                    } else {
+                        line.classList.add('dimmed');
+                        line.classList.remove('highlighted');
+                    }
+                });
+
+                // Dim other nodes
+                document.querySelectorAll('.branch-node').forEach(n => {
+                    if (n.dataset.nodeId === nodeId) {
+                        n.classList.remove('dimmed');
+                    } else {
+                        n.classList.add('dimmed');
+                    }
+                });
+
+                // Show sub-branch labels for this node
+                const node = nodes.find(n => n.id === nodeId);
+                if (node) {
+                    node.subbranches.forEach((_, i) => {
+                        const label = document.getElementById(`sublabel-${nodeId}-${i}`);
+                        if (label) label.classList.add('visible');
+                    });
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                document.querySelectorAll('.connection-line').forEach(line => {
+                    line.classList.remove('highlighted', 'dimmed');
+                });
+                document.querySelectorAll('.branch-node').forEach(n => {
+                    n.classList.remove('dimmed');
+                });
+                document.querySelectorAll('.subbranch-label').forEach(label => {
+                    label.classList.remove('visible');
+                });
+            });
+        });
+
+        // ── RESIZE ───────────────────────────────────────────────────────────────
+        window.addEventListener('resize', () => {
+            positionNodes();
+        });
+
+        // ── INIT ────────────────────────────────────────────────────────────────
+        positionNodes();
+    </script>
+</body>
+</html>

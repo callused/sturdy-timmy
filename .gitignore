@@ -1,0 +1,27 @@
+# local dev state (contains test users — never commit)
+.sturdy-local/
+
+# dependencies
+node_modules/
+package-lock.json
+
+# env / secrets
+.env
+.env.*
+*.pem
+*.key
+
+# uploads created at runtime
+public/uploads/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# logs
+*.log
+npm-debug.log*

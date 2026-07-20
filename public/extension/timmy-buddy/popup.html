@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 300px; margin: 0; background: #0a0a0f; color: #f5f7ff; font-family: -apple-system,'Segoe UI',Roboto,sans-serif; }
+  .top { display: flex; align-items: center; gap: 10px; padding: 14px 14px 10px; border-bottom: 1px solid rgba(139,92,246,0.2); }
+  .top img { width: 40px; height: 40px; }
+  .top h1 { font-size: 15px; margin: 0; }
+  .top .stage { font-size: 11px; color: #a78bfa; }
+  .bananas { margin-left: auto; font-size: 15px; font-weight: 800; color: #fbbf24; }
+  section { padding: 10px 14px; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #8b87a8; margin: 4px 0 8px; }
+  .row { display: flex; gap: 8px; }
+  .stat { flex: 1; background: rgba(255,255,255,0.04); border: 1px solid rgba(139,92,246,0.18); border-radius: 10px; padding: 9px; text-align: center; }
+  .stat b { display: block; font-size: 17px; }
+  .stat span { font-size: 10px; color: #8b87a8; }
+  .bar { height: 6px; background: rgba(255,255,255,0.07); border-radius: 4px; margin-top: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg,#7c3aed,#a78bfa); border-radius: 4px; }
+  .evo-label { font-size: 10.5px; color: #8b87a8; margin-top: 4px; }
+  .site { display: flex; justify-content: space-between; font-size: 12px; padding: 5px 2px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .site .t { color: #8b87a8; }
+  .toggles label { display: flex; align-items: center; gap: 8px; font-size: 12.5px; padding: 6px 0; cursor: pointer; }
+  .foot { padding: 10px 14px 14px; }
+  .foot a { display: block; text-align: center; font-size: 12px; color: #a78bfa; text-decoration: none; padding: 8px; border: 1px solid rgba(139,92,246,0.3); border-radius: 9px; }
+  .foot a:hover { background: rgba(124,58,237,0.12); }
+  #focusBtn { width: 100%; border: none; border-radius: 10px; padding: 10px; font-size: 13px; font-weight: 800; cursor: pointer; background: #7c3aed; color: #fff; margin-top: 4px; }
+  #focusBtn.active { background: #1f1a35; color: #a78bfa; border: 1px solid rgba(139,92,246,0.4); }
+</style>
+</head>
+<body>
+  <div class="top">
+    <img src="icons/icon48.png" alt="Timmy">
+    <div><h1>Timmy Buddy</h1><div class="stage" id="stage">—</div></div>
+    <div class="bananas" id="bananas">🍌 0</div>
+  </div>
+
+  <section>
+    <button id="focusBtn">🎯 Start 25-min focus</button>
+  </section>
+
+  <section>
+    <h2>Today</h2>
+    <div class="row">
+      <div class="stat"><b id="focusMin">0m</b><span>focused</span></div>
+      <div class="stat"><b id="driftMin">0m</b><span>drifting</span></div>
+      <div class="stat"><b id="recov">0</b><span>recoveries</span></div>
+    </div>
+    <div class="bar"><i id="evoBar" style="width:0%"></i></div>
+    <div class="evo-label" id="evoLabel"></div>
+  </section>
+
+  <section>
+    <h2>Top sites today</h2>
+    <div id="sites"></div>
+  </section>
+
+  <section class="toggles">
+    <h2>Settings</h2>
+    <label><input type="checkbox" id="muted"> Mute Timmy's quips</label>
+    <label><input type="checkbox" id="hideHere"> Hide Timmy on this site</label>
+  </section>
+
+  <div class="foot"><a href="https://sturdybuddy.com" target="_blank">sturdybuddy.com — get the full system</a></div>
+  <script src="popup.js"></script>
+</body>
+</html>

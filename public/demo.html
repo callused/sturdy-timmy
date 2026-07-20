@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Try Timmy — Sturdy Interactive Demo</title>
+    <meta name="description" content="Experience Timmy's intervention firsthand. No install. See what happens when your digital gorilla catches a spiral.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sturdybuddy.com/demo">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Try Timmy — Sturdy Interactive Demo">
+    <meta property="og:description" content="Experience Timmy's intervention firsthand. No install required.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sturdybuddy.com/demo">
+    <meta property="og:image" content="https://sturdybuddy.com/og-image.svg">
+
+    <meta name="theme-color" content="#080810">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/premium-dark.css">
+    <link rel="stylesheet" href="/css/design-system.css">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0a0a0f;
+            --bg-card: rgba(15,15,25,0.65);
+            --bg-card-solid: #0f0f19;
+            --bg-raised: rgba(22,22,40,0.7);
+            --bg-raised-solid: #161628;
+            --amber: #7c3aed;
+            --amber-dim: rgba(124,58,237,0.12);
+            --amber-border: rgba(124,58,237,0.22);
+            --green: #22c55e;
+            --red: #ef4444;
+            --orange: #f59e0b;
+            --text: #f0f0f8;
+            --text-2: #9ca3af;
+            --text-3: #6b7280;
+            --border: rgba(255,255,255,0.06);
+            --border-hover: rgba(255,255,255,0.12);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Syne', system-ui, sans-serif;
+            background: var(--bg);
+            background-image: linear-gradient(135deg, #0a0a0f 0%, #0d1117 50%, #0a0e1a 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Grain overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.4;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 18px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 200;
+            background: rgba(10,10,15,0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none;
+        }
+        .nav-logo-mark {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, #7c3aed, #6366f1); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px;
+            position: relative;
+        }
+        .nav-logo-mark::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(124,58,237,0.4);
+        }
+        .nav-wordmark { font-size: 1.1rem; font-weight: 700; color: var(--text); letter-spacing: -0.5px; }
+
+        .nav-back {
+            font-size: 0.85rem; font-weight: 600; color: var(--text-2);
+            text-decoration: none; display: flex; align-items: center; gap: 6px;
+            transition: color 0.2s;
+        }
+        .nav-back:hover { color: var(--text); }
+
+        /* ── DEMO SHELL ── */
+        .demo-shell {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 24px 60px;
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 48px;
+            max-width: 600px;
+        }
+
+        .demo-eyebrow {
+            display: inline-flex;
+            align-items: center; gap: 8px;
+            padding: 5px 14px 5px 8px;
+            background: var(--amber-dim);
+            border: 1px solid var(--amber-border);
+            border-radius: 100px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem; font-weight: 500;
+            color: var(--amber);
+            letter-spacing: 1px; text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .eyebrow-dot {
+            width: 6px; height: 6px;
+            background: var(--amber); border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .demo-header h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 400; line-height: 1.1;
+            letter-spacing: -0.5px;
+            margin-bottom: 14px;
+        }
+        .demo-header h1 .accent { color: var(--amber); font-style: italic; }
+        .demo-header p {
+            font-size: 1rem; color: var(--text-2); line-height: 1.7;
+        }
+
+        /* ── PHASE INDICATOR ── */
+        .phase-bar {
+            display: flex; align-items: center; gap: 0;
+            margin-bottom: 36px;
+            max-width: 480px; width: 100%;
+        }
+        .phase-step {
+            flex: 1;
+            display: flex; flex-direction: column; align-items: center; gap: 6px;
+            position: relative;
+        }
+        .phase-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 14px; left: calc(50% + 14px);
+            width: calc(100% - 28px); height: 1px;
+            background: var(--border);
+            transition: background 0.4s ease;
+        }
+        .phase-step.done:not(:last-child)::after { background: var(--amber); }
+
+        .phase-dot {
+            width: 28px; height: 28px; border-radius: 50%;
+            background: var(--bg-card); border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem;
+            font-family: 'DM Mono', monospace;
+            color: var(--text-3);
+            transition: all 0.35s ease;
+            position: relative; z-index: 1;
+        }
+        .phase-step.active .phase-dot {
+            background: var(--amber-dim);
+            border-color: var(--amber);
+            color: var(--amber);
+            box-shadow: 0 0 12px rgba(124,58,237,0.3);
+        }
+        .phase-step.done .phase-dot {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: var(--bg);
+            font-size: 0.65rem;
+        }
+        .phase-label {
+            font-size: 0.68rem; font-weight: 600;
+            font-family: 'DM Mono', monospace;
+            text-transform: uppercase; letter-spacing: 1px;
+            color: var(--text-3);
+            transition: color 0.35s ease;
+        }
+        .phase-step.active .phase-label { color: var(--amber); }
+        .phase-step.done .phase-label { color: var(--text-2); }
+
+        /* ── DEMO STAGE ── */
+        .demo-stage {
+            width: 100%; max-width: 480px;
+            background: rgba(15,15,25,0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            min-height: 520px;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+        }
+
+        /* fake window chrome */
+        .stage-chrome {
+            background: var(--bg-raised);
+            padding: 12px 16px;
+            display: flex; align-items: center; gap: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .chrome-dots { display: flex; gap: 5px; }
+        .chrome-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+        }
+        .chrome-dot.r { background: #ff4f64; }
+        .chrome-dot.y { background: #f5c842; }
+        .chrome-dot.g { background: #3ddc84; }
+        .chrome-url {
+            flex: 1;
+            background: var(--bg-card); border-radius: 6px;
+            padding: 4px 12px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem; color: var(--text-3);
+        }
+
+        /* ── PHASE 1: DRIFT ── */
+        #phase-drift {
+            display: flex; flex-direction: column;
+            height: 460px; overflow: hidden;
+            position: relative;
+        }
+
+        .feed-scroll {
+            flex: 1; overflow: hidden; position: relative;
+        }
+        .feed-track {
+            display: flex; flex-direction: column; gap: 0;
+            animation: scrollFeed 8s linear infinite;
+        }
+        @keyframes scrollFeed {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        .feed-card {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        .feed-user {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 10px;
+        }
+        .feed-avatar {
+            width: 36px; height: 36px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; flex-shrink: 0;
+        }
+        .feed-name { font-size: 0.85rem; font-weight: 600; }
+        .feed-handle { font-size: 0.75rem; color: var(--text-3); font-family: 'DM Mono', monospace; }
+        .feed-text { font-size: 0.9rem; color: var(--text-2); line-height: 1.5; }
+        .feed-likes {
+            margin-top: 10px;
+            font-size: 0.78rem; color: var(--text-3);
+            font-family: 'DM Mono', monospace;
+        }
+
+        .drift-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, transparent 60%, rgba(10,10,15,0.95) 100%);
+            pointer-events: none;
+        }
+
+        .drift-status {
+            padding: 14px 20px;
+            display: flex; align-items: center; gap: 10px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-raised);
+        }
+        .drift-timer {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.78rem; color: var(--text-3);
+        }
+        .drift-indicator {
+            display: flex; gap: 4px; margin-left: auto;
+        }
+        .drift-bar {
+            width: 4px; height: 16px;
+            background: var(--border); border-radius: 2px;
+            transition: background 0.3s ease;
+        }
+        .drift-bar.lit { background: var(--orange); }
+
+        /* ── PHASE 2: INTERVENTION ── */
+        #phase-intervention {
+            display: none;
+            flex-direction: column;
+            height: 460px;
+            position: relative;
+        }
+
+        .blur-bg {
+            flex: 1;
+            filter: blur(3px);
+            overflow: hidden;
+            position: relative;
+        }
+        .blur-bg .feed-track {
+            animation-play-state: paused;
+        }
+
+        .intervention-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10,10,15,0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 24px;
+            gap: 0;
+            z-index: 10;
+        }
+
+        /* Timmy in intervention */
+        .timmy-intervention {
+            position: relative;
+            width: 90px; height: 90px;
+            margin-bottom: 20px;
+            flex-shrink: 0;
+        }
+        .timmy-int-body {
+            width: 80px; height: 78px;
+            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 60%, #3b82f6 100%);
+            border-radius: 55% 55% 48% 48% / 58% 58% 42% 42%;
+            margin: 0 auto;
+            position: relative;
+            box-shadow:
+                0 0 0 1px rgba(255,255,255,0.08),
+                0 0 30px rgba(124,58,237,0.4),
+                0 0 60px rgba(124,58,237,0.15);
+            transition: all 0.5s ease;
+        }
+        .timmy-int-body.warning {
+            box-shadow:
+                0 0 0 1px rgba(255,255,255,0.08),
+                0 0 30px rgba(245,158,11,0.5),
+                0 0 60px rgba(245,158,11,0.2);
+        }
+        .timmy-int-body.blocking {
+            box-shadow:
+                0 0 0 1px rgba(255,255,255,0.08),
+                0 0 30px rgba(239,68,68,0.6),
+                0 0 60px rgba(239,68,68,0.25);
+        }
+
+        .timmy-int-eyes {
+            position: absolute; top: 34%; left: 50%;
+            transform: translateX(-50%);
+            display: flex; gap: 14px;
+        }
+        .timmy-int-eye {
+            width: 11px; height: 14px;
+            background: #0a0a12; border-radius: 50%;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        .timmy-int-eye.warning { transform: scaleY(0.7); }
+        .timmy-int-eye.blocking { transform: scaleY(0.5) rotate(5deg); }
+        .timmy-int-eye::after {
+            content: '';
+            position: absolute; top: 2px; left: 2px;
+            width: 3px; height: 3px;
+            background: rgba(255,255,255,0.5); border-radius: 50%;
+        }
+
+        .timmy-int-brows {
+            position: absolute; top: 22%; left: 50%;
+            transform: translateX(-50%);
+            display: flex; gap: 10px;
+        }
+        .timmy-int-brow {
+            width: 14px; height: 2px;
+            background: #0a0a12; border-radius: 2px;
+            transition: all 0.4s ease;
+        }
+        .timmy-int-brow.left { transform: rotate(0deg); }
+        .timmy-int-brow.right { transform: rotate(0deg); }
+        .timmy-int-brow.left.warning { transform: rotate(-12deg) translateY(-2px); }
+        .timmy-int-brow.right.warning { transform: rotate(12deg) translateY(-2px); }
+        .timmy-int-brow.left.blocking { transform: rotate(-20deg) translateY(-3px); }
+        .timmy-int-brow.right.blocking { transform: rotate(20deg) translateY(-3px); }
+
+        .timmy-int-cheeks {
+            position: absolute; top: 48%; width: 100%;
+            display: flex; justify-content: space-between; padding: 0 10px;
+        }
+        .timmy-int-cheek {
+            width: 12px; height: 7px;
+            background: rgba(255,130,80,0.45); border-radius: 50%;
+        }
+        .timmy-int-mouth {
+            position: absolute; top: 58%; left: 50%;
+            transform: translateX(-50%);
+            width: 10px; height: 5px;
+            border-bottom: 2.5px solid #0a0a12;
+            border-radius: 0 0 50% 50%;
+            transition: all 0.4s ease;
+        }
+        .timmy-int-mouth.warning {
+            border-bottom: none;
+            border-top: 2.5px solid #0a0a12;
+            border-radius: 50% 50% 0 0;
+        }
+        .timmy-int-mouth.blocking {
+            border-bottom: none;
+            border-top: 2.5px solid #0a0a12;
+            border-radius: 50% 50% 0 0;
+            width: 14px;
+        }
+
+        .intervention-state-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem; font-weight: 500;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            color: var(--amber);
+            margin-bottom: 10px;
+            transition: color 0.4s ease;
+        }
+        .intervention-state-label.warning { color: var(--orange); }
+        .intervention-state-label.blocking { color: var(--red); }
+
+        .intervention-message {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            font-weight: 400;
+            text-align: center;
+            line-height: 1.4;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .intervention-sub {
+            font-size: 0.82rem; color: var(--text-3);
+            text-align: center; line-height: 1.5;
+            margin-bottom: 28px;
+        }
+
+        .intervention-actions {
+            display: flex; gap: 10px;
+        }
+
+        .btn-recover {
+            padding: 12px 24px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.88rem; font-weight: 700;
+            color: #fff; background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+            border: none; border-radius: 10px; cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 16px rgba(124,58,237,0.35);
+        }
+        .btn-recover:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(124,58,237,0.5); }
+        .btn-recover:active { transform: translateY(0); }
+
+        .btn-override {
+            padding: 12px 20px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.88rem; font-weight: 600;
+            color: var(--text-3); background: transparent;
+            border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-override:hover { color: var(--text); border-color: var(--border-hover); background: rgba(255,255,255,0.03); }
+
+        /* ── PHASE 3: RESOLUTION ── */
+        #phase-resolution {
+            display: none;
+            flex-direction: column;
+            align-items: center; justify-content: center;
+            height: 460px; padding: 40px 32px;
+            text-align: center; gap: 0;
+        }
+
+        .resolution-timmy {
+            width: 80px; height: 78px;
+            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 60%, #3b82f6 100%);
+            border-radius: 55% 55% 48% 48% / 58% 58% 42% 42%;
+            margin: 0 auto 20px;
+            position: relative;
+            box-shadow: 0 0 40px rgba(124,58,237,0.45), 0 0 80px rgba(124,58,237,0.15);
+            animation: float 3s ease-in-out infinite;
+        }
+        .resolution-timmy .timmy-int-eyes {
+            top: 34%; left: 50%; transform: translateX(-50%);
+        }
+        .resolution-timmy .timmy-int-mouth {
+            top: 58%; left: 50%; transform: translateX(-50%);
+            width: 20px; height: 10px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(1deg); }
+        }
+
+        .resolution-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 14px;
+            background: rgba(61,220,132,0.12);
+            border: 1px solid rgba(61,220,132,0.25);
+            border-radius: 100px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem; color: var(--green);
+            text-transform: uppercase; letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .resolution-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.6rem; font-weight: 400;
+            line-height: 1.2; margin-bottom: 8px;
+        }
+        .resolution-title .accent { color: var(--amber); font-style: italic; }
+
+        .resolution-sub {
+            font-size: 0.88rem; color: var(--text-2);
+            margin-bottom: 28px; line-height: 1.6;
+        }
+
+        /* Stats summary card */
+        .summary-card {
+            background: rgba(22,22,40,0.7);
+            border: 1px solid rgba(124,58,237,0.22);
+            border-radius: 14px;
+            padding: 20px 24px;
+            width: 100%;
+            display: flex; justify-content: space-around; gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-item { text-align: center; }
+        .stat-value {
+            font-family: 'DM Mono', monospace;
+            font-size: 1.6rem; font-weight: 700;
+            color: var(--amber); display: block;
+        }
+        .stat-label {
+            font-size: 0.7rem; color: var(--text-3);
+            text-transform: uppercase; letter-spacing: 1px;
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* ── WAITLIST CTA ── */
+        .demo-cta {
+            /* Full-width card — highest-intent moment */
+            max-width: 560px; width: 100%;
+            margin-top: 36px;
+            background: rgba(15,15,25,0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(124,58,237,0.22);
+            border-radius: 18px;
+            padding: 32px 32px 26px;
+            text-align: center;
+            box-shadow: 0 8px 48px rgba(124,58,237,0.10), 0 0 0 1px rgba(124,58,237,0.06) inset;
+        }
+        .demo-cta-icon { font-size: 2rem; margin-bottom: 14px; }
+        .demo-cta h3 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.55rem; font-weight: 400;
+            margin-bottom: 8px; letter-spacing: -0.01em;
+        }
+        .demo-cta-sub { font-size: 0.88rem; color: var(--text-2); margin-bottom: 8px; line-height: 1.6; }
+
+        /* Social proof line */
+        .demo-cta-social {
+            font-size: 0.78rem;
+            color: var(--amber);
+            opacity: 0.8;
+            margin-bottom: 22px;
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 0.02em;
+        }
+
+        .demo-cta-form {
+            display: flex; gap: 8px;
+        }
+        .demo-cta-input {
+            flex: 1;
+            padding: 13px 16px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem; font-weight: 500;
+            color: var(--text); background: rgba(22,22,40,0.7);
+            border: 1px solid var(--border); border-radius: 10px;
+            outline: none; transition: all 0.2s ease; min-width: 0;
+        }
+        .demo-cta-input::placeholder { color: var(--text-3); }
+        .demo-cta-input:focus {
+            border-color: rgba(124,58,237,0.3);
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+        }
+        .demo-cta-submit {
+            padding: 13px 24px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.88rem; font-weight: 700;
+            color: #fff; background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+            border: none; border-radius: 10px; cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 12px rgba(124,58,237,0.35);
+            white-space: nowrap; flex-shrink: 0;
+        }
+        .demo-cta-submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(124,58,237,0.5); }
+        .demo-cta-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+        .demo-cta-msg {
+            margin-top: 12px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.78rem;
+            min-height: 20px;
+        }
+        .demo-cta-msg.success { color: var(--green); }
+        .demo-cta-msg.error { color: var(--red); }
+
+        .demo-cta-skip {
+            margin-top: 12px;
+            font-size: 0.78rem; color: var(--text-3);
+        }
+        .demo-cta-skip a {
+            color: var(--text-3); text-decoration: underline;
+            text-underline-offset: 3px; transition: color 0.2s;
+        }
+        .demo-cta-skip a:hover { color: var(--text-2); }
+
+        /* Already-signed-up state */
+        .demo-cta-already {
+            display: none;
+        }
+        .demo-cta-already-inner {
+            background: rgba(61,220,132,0.07);
+            border: 1px solid rgba(61,220,132,0.18);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            color: var(--green);
+            font-weight: 600;
+        }
+        .demo-cta-already-desc {
+            font-size: 0.82rem;
+            color: var(--text-2);
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        /* ── REPLAY ── */
+        .demo-replay {
+            margin-top: 16px;
+            display: flex; align-items: center; gap: 8px;
+            font-size: 0.82rem; color: var(--text-3);
+            cursor: pointer; background: none; border: none;
+            font-family: 'Syne', sans-serif;
+            transition: color 0.2s; padding: 8px;
+        }
+        .demo-replay:hover { color: var(--text-2); }
+
+        /* ── TIMER PULSE ── */
+        @keyframes timer-countdown {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 640px) {
+            nav { padding: 16px 20px; }
+            .demo-shell { padding: 88px 16px 48px; }
+            .demo-stage { max-width: 100%; min-height: 460px; }
+            .demo-cta { padding: 20px; }
+            .demo-cta-form { flex-direction: column; }
+            .demo-cta-submit { width: 100%; }
+            .summary-card { padding: 16px; }
+        }
+
+        @media (max-width: 400px) {
+            .intervention-actions { flex-direction: column; width: 100%; }
+            .btn-recover, .btn-override { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <a class="nav-logo" href="/">
+        <div class="nav-logo-mark">🛡️</div>
+        <span class="nav-wordmark">Sturdy</span>
+    </a>
+    <a class="nav-back" href="/">← Back to home</a>
+</nav>
+
+<!-- DEMO SHELL -->
+<div class="demo-shell">
+
+    <!-- Header -->
+    <div class="demo-header">
+        <div class="demo-eyebrow">
+            <span class="eyebrow-dot"></span>
+            Interactive Demo
+        </div>
+        <h1>Feel the <span class="accent">intervention.</span></h1>
+        <p>Timmy's watching. You're about to drift. This is what happens next — no install required.</p>
+    </div>
+
+    <!-- Phase indicator -->
+    <div class="phase-bar" id="phase-bar">
+        <div class="phase-step active" id="step-1">
+            <div class="phase-dot">1</div>
+            <div class="phase-label">Drift</div>
+        </div>
+        <div class="phase-step" id="step-2">
+            <div class="phase-dot">2</div>
+            <div class="phase-label">Timmy Steps In</div>
+        </div>
+        <div class="phase-step" id="step-3">
+            <div class="phase-dot">3</div>
+            <div class="phase-label">Resolution</div>
+        </div>
+    </div>
+
+    <!-- Demo stage -->
+    <div class="demo-stage">
+
+        <!-- Fake browser chrome -->
+        <div class="stage-chrome">
+            <div class="chrome-dots">
+                <div class="chrome-dot r"></div>
+                <div class="chrome-dot y"></div>
+                <div class="chrome-dot g"></div>
+            </div>
+            <div class="chrome-url" id="chrome-url">feedscroll.com/home</div>
+        </div>
+
+        <!-- PHASE 1: DRIFT — fake social feed -->
+        <div id="phase-drift">
+            <div class="feed-scroll">
+                <div class="feed-track" id="feed-track">
+                    <!-- Cards duplicated for seamless loop -->
+                    <div class="feed-card">
+                        <div class="feed-user">
+                            <div class="feed-avatar" style="background:#1e1e2e;">🎮</div>
+                            <div>
+                                <div class="feed-name">zach_tilts</div>
+                                <div class="feed-handle">@zach_tilts</div>
+                            </div>
+                        </div>
+                        <div class="feed-text">just went 2-14. chat said I was inting. I was not inting. I was experimenting. there's a difference</div>
+                        <div class="feed-likes">❤️ 1.2k · 💬 284</div>
+                    </div>
+                    <div class="feed-card">
+                        <div class="feed-user">
+                            <div class="feed-avatar" style="background:#2a1a2e;">✨</div>
+                            <div>
+                                <div class="feed-name">productivitypill</div>
+                                <div class="feed-handle">@productivitypill</div>
+                            </div>
+                        </div>
+                        <div class="feed-text">i woke up at 5am for 30 days. here's what i learned: 1) i am tired 2) 5am is really early 3) same problems just earlier</div>
+                        <div class="feed-likes">❤️ 47k · 💬 2.1k</div>
+                    </div>
+                    <div class="feed-card">
+                        <div class="feed-user">
+                            <div class="feed-avatar" style="background:#1a2e1a;">🛒</div>
+                            <div>
+                                <div class="feed-name">DEAL ALERT</div>
+                                <div class="feed-handle">@deals_always</div>
+                            </div>
+                        </div>
+                        <div class="feed-text">🚨 LAST CHANCE: Mechanical keyboard only $189 (was $340). This deal ends in 23 minutes. Just saying.</div>
+                        <div class="feed-likes">❤️ 892 · 💬 67</div>
+                    </div>
+                    <div class="feed-card">
+                        <div class="feed-user">
+                            <div class="feed-avatar" style="background:#2e1a1a;">😤</div>
+                            <div>
+                                <div class="feed-name">corey_rages</div>
+                                <div class="feed-handle">@corey_rages</div>
+                            </div>
+                        </div>
+                        <div class="feed-text">uninstalling this game. [1 minute later] reinstalling this game. [2 hours later] why is it 3am</div>
+                        <div class="feed-likes">❤️ 34k · 💬 8.9k</div>
+                    </div>
+                    <div class="feed-card">
+                        <div class="feed-user">
+                            <div class="feed-avatar" style="background:#1e2a2e;">📱</div>
+                            <div>
+                                <div class="feed-name">midnight.memes</div>
+                                <div class="feed-handle">@midnight.memes</div>
+                            </div>
+                        </div>
+                        <div class="feed-text">the tabs open at 1am: 1) work thing 2) work thing 3) that meme 4) shoes you can't afford 5) why do dogs dream</div>
+                        <div class="feed-likes">❤️ 61k · 💬 4.3k</div>
+                    </div>
+                    <div class="feed-card">
+                        <div class="feed-user">
+                            <div class="feed-avatar" style="background:#2e2a1a;">📊</div>
+                            <div>
+                                <div class="feed-name">hustle.manifesto</div>
+                                <div class="feed-handle">@hustle.manifesto</div>
+                            </div>
+                        </div>
+                        <div class="feed-text">if you're watching this reel it means you could be working. i know you know. you know you know.</div>
+                        <div class="feed-likes">❤️ 18k · 💬 1.1k</div>
+                    </div>
+                    <!-- duplicated for seamless loop -->
+                    <div class="feed-card">
+                        <div class="feed-user">
+                            <div class="feed-avatar" style="background:#1e1e2e;">🎮</div>
+                            <div>
+                                <div class="feed-name">zach_tilts</div>
+                                <div class="feed-handle">@zach_tilts</div>
+                            </div>
+                        </div>
+                        <div class="feed-text">just went 2-14. chat said I was inting. I was not inting. I was experimenting. there's a difference</div>
+                        <div class="feed-likes">❤️ 1.2k · 💬 284</div>
+                    </div>
+                    <div class="feed-card">
+                        <div class="feed-user">
+                            <div class="feed-avatar" style="background:#2a1a2e;">✨</div>
+                            <div>
+                                <div class="feed-name">productivitypill</div>
+                                <div class="feed-handle">@productivitypill</div>
+                            </div>
+                        </div>
+                        <div class="feed-text">i woke up at 5am for 30 days. here's what i learned: 1) i am tired 2) 5am is really early 3) same problems just earlier</div>
+                        <div class="feed-likes">❤️ 47k · 💬 2.1k</div>
+                    </div>
+                    <div class="feed-card">
+                        <div class="feed-user">
+                            <div class="feed-avatar" style="background:#1a2e1a;">🛒</div>
+                            <div>
+                                <div class="feed-name">DEAL ALERT</div>
+                                <div class="feed-handle">@deals_always</div>
+                            </div>
+                        </div>
+                        <div class="feed-text">🚨 LAST CHANCE: Mechanical keyboard only $189 (was $340). This deal ends in 23 minutes. Just saying.</div>
+                        <div class="feed-likes">❤️ 892 · 💬 67</div>
+                    </div>
+                    <div class="feed-card">
+                        <div class="feed-user">
+                            <div class="feed-avatar" style="background:#2e1a1a;">😤</div>
+                            <div>
+                                <div class="feed-name">corey_rages</div>
+                                <div class="feed-handle">@corey_rages</div>
+                            </div>
+                        </div>
+                        <div class="feed-text">uninstalling this game. [1 minute later] reinstalling this game. [2 hours later] why is it 3am</div>
+                        <div class="feed-likes">❤️ 34k · 💬 8.9k</div>
+                    </div>
+                    <div class="feed-card">
+                        <div class="feed-user">
+                            <div class="feed-avatar" style="background:#1e2a2e;">📱</div>
+                            <div>
+                                <div class="feed-name">midnight.memes</div>
+                                <div class="feed-handle">@midnight.memes</div>
+                            </div>
+                        </div>
+                        <div class="feed-text">the tabs open at 1am: 1) work thing 2) work thing 3) that meme 4) shoes you can't afford 5) why do dogs dream</div>
+                        <div class="feed-likes">❤️ 61k · 💬 4.3k</div>
+                    </div>
+                    <div class="feed-card">
+                        <div class="feed-user">
+                            <div class="feed-avatar" style="background:#2e2a1a;">📊</div>
+                            <div>
+                                <div class="feed-name">hustle.manifesto</div>
+                                <div class="feed-handle">@hustle.manifesto</div>
+                            </div>
+                        </div>
+                        <div class="feed-text">if you're watching this reel it means you could be working. i know you know. you know you know.</div>
+                        <div class="feed-likes">❤️ 18k · 💬 1.1k</div>
+                    </div>
+                </div>
+                <div class="drift-overlay"></div>
+            </div>
+            <div class="drift-status">
+                <span class="drift-timer" id="drift-timer">Timmy watching... <span id="drift-countdown">7</span>s</span>
+                <div class="drift-indicator" id="drift-bars">
+                    <div class="drift-bar"></div>
+                    <div class="drift-bar"></div>
+                    <div class="drift-bar"></div>
+                    <div class="drift-bar"></div>
+                    <div class="drift-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 2: INTERVENTION -->
+        <div id="phase-intervention">
+            <div class="blur-bg">
+                <!-- same feed, frozen blur -->
+                <div class="feed-track">
+                    <div class="feed-card">
+                        <div class="feed-user">
+                            <div class="feed-avatar" style="background:#2e1a1a;">😤</div>
+                            <div>
+                                <div class="feed-name">corey_rages</div>
+                                <div class="feed-handle">@corey_rages</div>
+                            </div>
+                        </div>
+                        <div class="feed-text">uninstalling this game. [1 minute later] reinstalling this game.</div>
+                        <div class="feed-likes">❤️ 34k · 💬 8.9k</div>
+                    </div>
+                    <div class="feed-card">
+                        <div class="feed-user">
+                            <div class="feed-avatar" style="background:#1e2a2e;">📱</div>
+                            <div>
+                                <div class="feed-name">midnight.memes</div>
+                                <div class="feed-handle">@midnight.memes</div>
+                            </div>
+                        </div>
+                        <div class="feed-text">the tabs open at 1am: 1) work thing 2) work thing 3) shoes you can't afford</div>
+                        <div class="feed-likes">❤️ 61k · 💬 4.3k</div>
+                    </div>
+                </div>
+            </div>
+            <div class="intervention-overlay">
+                <div class="timmy-intervention">
+                    <div class="timmy-int-body" id="timmy-body">
+                        <div class="timmy-int-brows">
+                            <div class="timmy-int-brow left" id="brow-left"></div>
+                            <div class="timmy-int-brow right" id="brow-right"></div>
+                        </div>
+                        <div class="timmy-int-eyes">
+                            <div class="timmy-int-eye" id="eye-left"></div>
+                            <div class="timmy-int-eye" id="eye-right"></div>
+                        </div>
+                        <div class="timmy-int-cheeks">
+                            <div class="timmy-int-cheek"></div>
+                            <div class="timmy-int-cheek"></div>
+                        </div>
+                        <div class="timmy-int-mouth" id="timmy-mouth"></div>
+                    </div>
+                </div>
+                <div class="intervention-state-label" id="int-label">TIMMY SAYS</div>
+                <div class="intervention-message" id="int-message">"Hey... you've been scrolling for 23 minutes."</div>
+                <div class="intervention-sub" id="int-sub">What were you supposed to be doing?</div>
+                <div class="intervention-actions">
+                    <button class="btn-recover" onclick="resolveIntervention('recover')">✓ Walk Away</button>
+                    <button class="btn-override" onclick="resolveIntervention('override')">Push Through</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 3: RESOLUTION -->
+        <div id="phase-resolution">
+            <div class="resolution-timmy" id="resolution-timmy">
+                <div class="timmy-int-eyes">
+                    <div class="timmy-int-eye"></div>
+                    <div class="timmy-int-eye"></div>
+                </div>
+                <div class="timmy-int-cheeks">
+                    <div class="timmy-int-cheek"></div>
+                    <div class="timmy-int-cheek"></div>
+                </div>
+                <div class="timmy-int-mouth" id="resolution-mouth" style="width:20px;height:0;border-bottom:2.5px solid #0a0a12;border-radius:0 0 50% 50%;top:58%;left:50%;transform:translateX(-50%);position:absolute;"></div>
+            </div>
+            <div class="resolution-badge" id="resolution-badge">✓ Impulse Blocked</div>
+            <h3 class="resolution-title" id="resolution-title">Timmy caught<br>the <span class="accent">spiral.</span></h3>
+            <p class="resolution-sub" id="resolution-sub">You stepped back. That's the whole point.</p>
+            <div class="summary-card">
+                <div class="stat-item">
+                    <span class="stat-value">1</span>
+                    <span class="stat-label">Impulse Caught</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value stat-value-points" id="points-stat">+15</span>
+                    <span class="stat-label">Sturdy Points</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">🔥1</span>
+                    <span class="stat-label">Streak</span>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /demo-stage -->
+
+    <!-- Waitlist CTA — shown after phase 3 -->
+    <div class="demo-cta" id="demo-cta" style="display:none;">
+
+        <!-- Already signed up state (shown when localStorage flag present) -->
+        <div class="demo-cta-already" id="demo-cta-already">
+            <div class="demo-cta-already-inner">
+                ✓ You're already on the list.
+                <div class="demo-cta-already-desc">Timmy hasn't forgotten. We'll email when the desktop app launches.</div>
+            </div>
+            <p style="font-size:0.82rem;color:var(--text-3);">Know someone who needs Timmy? <a href="#" id="demo-share-link" style="color:var(--amber);text-decoration:none;" onclick="openShare(event)">Share Sturdy →</a></p>
+        </div>
+
+        <!-- Sign-up form state -->
+        <div id="demo-cta-form-wrap">
+            <div class="demo-cta-icon"><svg viewBox="0 0 100 100" width="48" height="48" fill="none"><ellipse cx="50" cy="50" rx="38" ry="35" fill="#1c1832"/><ellipse cx="50" cy="38" rx="24" ry="16" fill="#2a2040" opacity="0.6"/><ellipse cx="38" cy="42" rx="6" ry="7" fill="#c4b5fd"/><ellipse cx="62" cy="42" rx="6" ry="7" fill="#c4b5fd"/><ellipse cx="38" cy="42" rx="3" ry="4" fill="#0a0a0f"/><ellipse cx="62" cy="42" rx="3" ry="4" fill="#0a0a0f"/><ellipse cx="36.5" cy="39.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.5"/><ellipse cx="60.5" cy="39.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.5"/><ellipse cx="50" cy="62" rx="14" ry="9" fill="#1c1832"/></svg></div>
+            <h3>Want Timmy in your corner?</h3>
+            <p class="demo-cta-sub" id="demo-cta-desc">The desktop app is coming. Join the waitlist — be first to know when Timmy can catch your real spirals.</p>
+            <p class="demo-cta-social" id="demo-cta-social">Loading…</p>
+            <form class="demo-cta-form" id="demo-waitlist-form" onsubmit="submitDemoWaitlist(event)">
+                <input
+                    class="demo-cta-input"
+                    type="email"
+                    id="demo-email"
+                    placeholder="your@email.com"
+                    required autocomplete="email"
+                />
+                <button class="demo-cta-submit" type="submit" id="demo-btn">Get Early Access</button>
+            </form>
+            <p class="demo-cta-msg" id="demo-msg"></p>
+            <p class="demo-cta-skip">Already on it? <a href="/blog">Back to home</a></p>
+        </div>
+
+    </div>
+
+    <!-- Replay -->
+    <button class="demo-replay" id="replay-btn" style="display:none;" onclick="replayDemo()">
+        ↺ Replay Demo
+    </button>
+
+</div><!-- /demo-shell -->
+
+<script>
+// ── DEMO ANALYTICS ──
+// Generates a per-page-load UUID; links all events from the same visitor session.
+var demoSessionId = (function() {
+  function uuid() {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+      var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+  }
+  return uuid();
+})();
+
+function fireEvent(eventType, choice) {
+  var payload = JSON.stringify({
+    session_id: demoSessionId,
+    event_type: eventType,
+    choice: choice || undefined
+  });
+  // sendBeacon for abandon (page unload); fetch for everything else
+  if (eventType === 'demo_abandoned') {
+    navigator.sendBeacon('/api/analytics/demo', new Blob([payload], { type: 'application/json' }));
+  } else {
+    fetch('/api/analytics/demo', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload
+    }).catch(function() {}); // fire-and-forget; never blocks the demo
+  }
+}
+
+// Abandon on tab hide — only fires if demo not yet completed
+var demoCompleted = false;
+document.addEventListener('visibilitychange', function() {
+  if (document.visibilityState === 'hidden' && !demoCompleted) {
+    fireEvent('demo_abandoned');
+  }
+});
+
+// ── DEMO STATE MACHINE ──
+
+var currentPhase = 1;
+var driftCountdown = 7;
+var driftTimer = null;
+var barsLit = 0;
+
+// State per resolution choice
+var recoveryChosen = true;
+
+function setPhase(n) {
+    currentPhase = n;
+
+    // Update phase indicators
+    ['step-1','step-2','step-3'].forEach(function(id, i) {
+        var el = document.getElementById(id);
+        el.classList.remove('active', 'done');
+        if (i + 1 < n) el.classList.add('done');
+        if (i + 1 === n) el.classList.add('active');
+    });
+
+    // Show/hide phase divs
+    document.getElementById('phase-drift').style.display = (n === 1) ? 'flex' : 'none';
+    document.getElementById('phase-intervention').style.display = (n === 2) ? 'flex' : 'none';
+    document.getElementById('phase-resolution').style.display = (n === 3) ? 'flex' : 'none';
+}
+
+// ── PHASE 1: DRIFT countdown ──
+function startDrift() {
+    driftCountdown = 7;
+    barsLit = 0;
+    document.getElementById('drift-countdown').textContent = driftCountdown;
+    updateDriftBars(0);
+    setPhase(1);
+    fireEvent('demo_started');
+
+    driftTimer = setInterval(function() {
+        driftCountdown--;
+        document.getElementById('drift-countdown').textContent = Math.max(0, driftCountdown);
+
+        // Light up drift bars progressively
+        var bars = document.querySelectorAll('.drift-bar');
+        var targetBars = Math.ceil((7 - driftCountdown) / 7 * 5);
+        bars.forEach(function(b, i) {
+            b.classList.toggle('lit', i < targetBars);
+        });
+
+        if (driftCountdown <= 0) {
+            clearInterval(driftTimer);
+            triggerIntervention();
+        }
+    }, 1000);
+}
+
+function updateDriftBars(n) {
+    var bars = document.querySelectorAll('.drift-bar');
+    bars.forEach(function(b, i) { b.classList.toggle('lit', i < n); });
+}
+
+// ── PHASE 2: INTERVENTION escalation ──
+function triggerIntervention() {
+    setPhase(2);
+    fireEvent('demo_phase_2');
+    document.getElementById('chrome-url').textContent = 'feedscroll.com/home';
+
+    // State 1: Concerned
+    setInterventionState('concerned');
+
+    // State 2: Warning after 3s
+    setTimeout(function() {
+        setInterventionState('warning');
+    }, 3000);
+
+    // State 3: Blocking after 6s — if no user action yet
+    setTimeout(function() {
+        if (currentPhase === 2) {
+            setInterventionState('blocking');
+        }
+    }, 6000);
+}
+
+function setInterventionState(state) {
+    var body = document.getElementById('timmy-body');
+    var label = document.getElementById('int-label');
+    var msg = document.getElementById('int-message');
+    var sub = document.getElementById('int-sub');
+    var browL = document.getElementById('brow-left');
+    var browR = document.getElementById('brow-right');
+    var eyeL = document.getElementById('eye-left');
+    var eyeR = document.getElementById('eye-right');
+    var mouth = document.getElementById('timmy-mouth');
+
+    body.classList.remove('warning','blocking');
+    label.classList.remove('warning','blocking');
+    browL.classList.remove('warning','blocking');
+    browR.classList.remove('warning','blocking');
+    eyeL.classList.remove('warning','blocking');
+    eyeR.classList.remove('warning','blocking');
+    mouth.classList.remove('warning','blocking');
+
+    if (state === 'concerned') {
+        label.textContent = 'TIMMY SAYS';
+        msg.textContent = '"Hey… you\'ve been scrolling for 23 minutes."';
+        sub.textContent = 'What were you supposed to be doing?';
+    } else if (state === 'warning') {
+        body.classList.add('warning');
+        label.classList.add('warning');
+        browL.classList.add('warning');
+        browR.classList.add('warning');
+        eyeL.classList.add('warning');
+        eyeR.classList.add('warning');
+        mouth.classList.add('warning');
+        label.textContent = 'TIMMY IS CONCERNED';
+        msg.textContent = '"This is how the spiral starts. You know this."';
+        sub.textContent = 'Walk away while it\'s easy.';
+    } else if (state === 'blocking') {
+        body.classList.add('blocking');
+        label.classList.add('blocking');
+        browL.classList.add('blocking');
+        browR.classList.add('blocking');
+        eyeL.classList.add('blocking');
+        eyeR.classList.add('blocking');
+        mouth.classList.add('blocking');
+        label.textContent = 'TIMMY IS NOT HAPPY';
+        msg.textContent = '"Queue dodge your crashout. Right now."';
+        sub.textContent = 'You set this rule when you were thinking clearly.';
+    }
+}
+
+// ── PHASE 3: RESOLUTION ──
+function resolveIntervention(choice) {
+    recoveryChosen = (choice === 'recover');
+    var choiceValue = recoveryChosen ? 'walk_away' : 'push_through';
+    demoCompleted = true; // suppress abandon event after completion
+    fireEvent('demo_completed', choiceValue);
+
+    if (recoveryChosen) {
+        document.getElementById('resolution-badge').textContent = '✓ Impulse Blocked';
+        document.getElementById('resolution-badge').style.background = 'rgba(61,220,132,0.12)';
+        document.getElementById('resolution-badge').style.borderColor = 'rgba(61,220,132,0.25)';
+        document.getElementById('resolution-badge').style.color = 'var(--green)';
+        document.getElementById('resolution-title').innerHTML = 'Timmy caught<br>the <span class="accent">spiral.</span>';
+        document.getElementById('resolution-sub').textContent = 'You stepped back. That\'s the whole point.';
+        document.getElementById('points-stat').textContent = '+15';
+        // Timmy proud — happy mouth
+        document.getElementById('resolution-mouth').style.cssText = 'width:22px;height:0;border-bottom:2.5px solid #0a0a12;border-radius:0 0 50% 50%;top:58%;left:50%;transform:translateX(-50%);position:absolute;';
+    } else {
+        document.getElementById('resolution-badge').textContent = '→ Override Logged';
+        document.getElementById('resolution-badge').style.background = 'rgba(245,200,66,0.08)';
+        document.getElementById('resolution-badge').style.borderColor = 'rgba(245,200,66,0.2)';
+        document.getElementById('resolution-badge').style.color = 'var(--amber)';
+        document.getElementById('resolution-title').innerHTML = 'Timmy let you<br><span class="accent">through.</span>';
+        document.getElementById('resolution-sub').textContent = 'He logged it. No shame — just data.';
+        document.getElementById('points-stat').textContent = '+0';
+        // Timmy neutral — flat mouth
+        document.getElementById('resolution-mouth').style.cssText = 'width:14px;height:0;border-bottom:2.5px solid #0a0a12;border-radius:0;top:62%;left:50%;transform:translateX(-50%);position:absolute;';
+    }
+
+    fireEvent('demo_phase_3');
+    setPhase(3);
+
+    
+    // Show the inline waitlist CTA after resolution animation completes
+    var choiceValue = recoveryChosen ? 'walk_away' : 'push_through';
+    setTimeout(function() {
+        initDemoCTA();
+        var cta = document.getElementById('demo-cta');
+        if (cta) {
+            cta.style.display = 'block';
+            cta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        document.getElementById('replay-btn').style.display = 'flex';
+        document.getElementById('step-3').classList.add('done');
+        document.getElementById('step-3').classList.remove('active');
+    }, 1400);
+}
+
+// ── REPLAY ──
+function replayDemo() {
+    document.getElementById('demo-cta').style.display = 'none';
+    document.getElementById('replay-btn').style.display = 'none';
+    document.getElementById('chrome-url').textContent = 'feedscroll.com/home';
+    clearInterval(driftTimer);
+    startDrift();
+}
+
+// ── CTA VARIANTS (A/B) ──
+// Three button-text variants tracked via analytics
+var ctaVariants = ['Get Early Access', 'Join the Waitlist', "Timmy's Watching — Join"];
+var ctaVariant = ctaVariants[Math.floor(Math.random() * ctaVariants.length)];
+
+// ── CTA INIT — called when Phase 3 CTA becomes visible ──
+function initDemoCTA() {
+    // Set A/B variant on button
+    var btn = document.getElementById('demo-btn');
+    if (btn) btn.textContent = ctaVariant;
+
+    // Check already-signed-up (localStorage flag)
+    var signedUp = localStorage.getItem('sturdy:signed_up');
+    if (signedUp) {
+        document.getElementById('demo-cta-form-wrap').style.display = 'none';
+        document.getElementById('demo-cta-already').style.display = 'block';
+    }
+
+    // Load public stats for social proof line
+    fetch('/api/stats/public').then(function(r) { return r.json(); }).then(function(stats) {
+        var el = document.getElementById('demo-cta-social');
+        if (!el) return;
+        var count = stats && stats.waitlist_count;
+        if (count && count > 10) {
+            el.textContent = 'Join ' + count.toLocaleString() + ' others who chose accountability';
+        } else {
+            el.textContent = 'Early access — desktop app launching soon';
+        }
+    }).catch(function() {
+        var el = document.getElementById('demo-cta-social');
+        if (el) el.textContent = 'Early access — desktop app launching soon';
+    });
+
+    // Personalize description based on choice
+    var desc = document.getElementById('demo-cta-desc');
+    if (desc) {
+        if (!recoveryChosen) {
+            desc.textContent = 'Timmy logged it. Next time he can catch it for real — join the waitlist to be first when the desktop app ships.';
+        } else {
+            desc.textContent = 'Good call. The desktop app lets Timmy watch your actual patterns — not a demo. Join to be first when it launches.';
+        }
+    }
+
+    // Track CTA impression with variant
+    fireEvent('demo_cta_shown');
+}
+
+// ── WAITLIST SUBMIT ──
+async function submitDemoWaitlist(e) {
+    e.preventDefault();
+    var email = document.getElementById('demo-email').value.trim();
+    var btn = document.getElementById('demo-btn');
+    var msg = document.getElementById('demo-msg');
+    var choiceValue = recoveryChosen ? 'walk_away' : 'push_through';
+
+    if (!email) return;
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    msg.className = 'demo-cta-msg';
+    msg.textContent = '';
+
+    try {
+        var res = await fetch('/api/waitlist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                email: email,
+                source: 'demo_completion',
+                demo_choice: choiceValue,
+                cta_variant: ctaVariant
+            })
+        });
+        var data = await res.json();
+
+        if (res.ok && data.success) {
+            fireEvent('demo_email_captured');
+            // Store context for /welcome page
+            try {
+                localStorage.setItem('sturdy:welcome:ctx', JSON.stringify({
+                    email: email,
+                    choice: choiceValue,
+                    is_new: data.is_new,
+                    share_url: data.share_url || null
+                }));
+                localStorage.setItem('sturdy:signed_up', '1');
+            } catch(ex) {}
+            // Redirect to /welcome instead of inline message
+            window.location.href = '/welcome';
+        } else {
+            msg.className = 'demo-cta-msg error';
+            msg.textContent = data.error || 'Something went wrong.';
+            btn.disabled = false;
+            btn.textContent = ctaVariant;
+        }
+    } catch (err) {
+        msg.className = 'demo-cta-msg error';
+        msg.textContent = 'Network error. Try again.';
+        btn.disabled = false;
+        btn.textContent = ctaVariant;
+    }
+}
+
+// ── SHARE LINK (for already-signed-up state) ──
+function openShare(e) {
+    e.preventDefault();
+    window.location.href = '/welcome';
+}
+
+// ── START ──
+startDrift();
+</script>
+
+</body>
+</html>

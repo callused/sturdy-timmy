@@ -1,0 +1,345 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 320px;
+  background: #0a0a0f;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: #f0f0f8;
+  padding: 16px;
+  user-select: none;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.timmy-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.5);
+}
+
+.timmy-logo svg {
+  width: 22px;
+  height: 22px;
+}
+
+.header-text .title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f4f4f8;
+  letter-spacing: -0.01em;
+}
+
+.header-text .subtitle {
+  font-size: 11px;
+  color: #8080a0;
+  margin-top: 1px;
+}
+
+/* ── Points / Streak row ─────────────────────────────────────────────── */
+
+.stats-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.stat-pill .icon {
+  font-size: 13px;
+}
+
+.stat-pill.points {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.2);
+  background: rgba(251, 191, 36, 0.06);
+}
+
+.stat-pill.streak {
+  color: #f97316;
+  border-color: rgba(249, 115, 22, 0.2);
+  background: rgba(249, 115, 22, 0.06);
+}
+
+/* ── Session type selector ────────────────────────────────────────────── */
+
+.session-types {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.type-pill {
+  flex: 1;
+  padding: 6px 4px;
+  border-radius: 100px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: #9090a8;
+  transition: all 0.15s ease;
+  line-height: 1.2;
+}
+
+.type-pill:hover {
+  border-color: rgba(124, 58, 237, 0.5);
+  color: #c4b5fd;
+}
+
+.type-pill.selected {
+  background: linear-gradient(135deg, #7c3aed, #6366f1);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.4);
+}
+
+.type-pill .type-label {
+  display: block;
+}
+
+.type-pill .type-duration {
+  display: block;
+  font-size: 10px;
+  opacity: 0.7;
+  font-weight: 400;
+  margin-top: 1px;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+
+.btn {
+  width: 100%;
+  padding: 11px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s ease;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #7c3aed, #6366f1);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #a78bfa;
+  border: 1.5px solid rgba(124, 58, 237, 0.4);
+}
+
+.btn-ghost:hover {
+  background: rgba(124, 58, 237, 0.08);
+  border-color: rgba(124, 58, 237, 0.7);
+}
+
+.btn-danger-ghost {
+  background: transparent;
+  color: #f87171;
+  border: 1.5px solid rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger-ghost:hover {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.6);
+}
+
+/* ── Status card ──────────────────────────────────────────────────────── */
+
+.status-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.status-label {
+  font-size: 11px;
+  color: #6b6b7a;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.timer-display {
+  font-size: 40px;
+  font-weight: 700;
+  font-family: 'SF Mono', 'Fira Code', 'Fira Mono', ui-monospace, monospace;
+  color: #f4f4f8;
+  text-align: center;
+  letter-spacing: 0.05em;
+  margin: 8px 0;
+}
+
+.timer-display.ended {
+  color: #a78bfa;
+}
+
+.distracting-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #f87171;
+  margin-top: 6px;
+}
+
+.distracting-badge .icon {
+  font-size: 12px;
+}
+
+/* ── Summary card ─────────────────────────────────────────────────────── */
+
+.summary-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.summary-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #a78bfa;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 12px;
+}
+
+.summary-row .key {
+  color: #8080a0;
+}
+
+.summary-row .val {
+  font-weight: 600;
+}
+
+.summary-row .val.positive { color: #4ade80; }
+.summary-row .val.negative { color: #f87171; }
+.summary-row .val.neutral  { color: #f4f4f8; }
+
+.summary-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin: 8px 0;
+}
+
+.summary-net {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.summary-net .key { color: #c4b5fd; }
+.summary-net .val.positive { color: #4ade80; }
+.summary-net .val.negative { color: #f87171; }
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footer-link {
+  font-size: 11px;
+  color: #6b6b7a;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.footer-link:hover {
+  color: #a78bfa;
+}
+
+.settings-btn {
+  font-size: 11px;
+  color: #6b6b7a;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s;
+  text-decoration: none;
+}
+
+.settings-btn:hover {
+  color: #a78bfa;
+}
+
+/* ── Animations ───────────────────────────────────────────────────────── */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.2s ease;
+}
+
+.hidden {
+  display: none !important;
+}

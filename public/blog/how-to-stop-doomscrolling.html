@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Stop Doomscrolling: The Accountability Approach | Sturdy</title>
+    <meta name="description" content="Blockers and timers don't stop doomscrolling because they fight the wrong battle. Here's the accountability approach that actually works — and what Timmy the gorilla does to interrupt the spiral.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sturdybuddy.com/blog/how-to-stop-doomscrolling">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="How to Stop Doomscrolling: The Accountability Approach">
+    <meta property="og:description" content="Blockers and timers don't stop doomscrolling because they fight the wrong battle. Here's the accountability approach that actually works.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sturdybuddy.com/blog/how-to-stop-doomscrolling">
+    <meta property="og:image" content="https://sturdybuddy.com/og-image.svg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Sturdy">
+    <meta property="article:published_time" content="2026-05-15">
+    <meta property="article:author" content="Sturdy">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Stop Doomscrolling: The Accountability Approach">
+    <meta name="twitter:description" content="Blockers and timers don't stop doomscrolling because they fight the wrong battle.">
+    <meta name="twitter:image" content="https://sturdybuddy.com/og-image.svg">
+
+    <meta name="theme-color" content="#080810">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/design-system.css">
+
+    <!-- Schema.org Article -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "How to Stop Doomscrolling: The Accountability Approach",
+      "description": "Blockers and timers don't stop doomscrolling because they fight the wrong battle. Here's the accountability approach that actually works.",
+      "url": "https://sturdybuddy.com/blog/how-to-stop-doomscrolling",
+      "datePublished": "2026-05-15",
+      "dateModified": "2026-05-15",
+      "author": { "@type": "Organization", "name": "Sturdy" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sturdy",
+        "logo": { "@type": "ImageObject", "url": "https://sturdybuddy.com/og-image.svg" }
+      },
+      "image": "https://sturdybuddy.com/og-image.svg",
+      "keywords": ["doomscrolling", "how to stop doomscrolling", "stop impulse browsing", "doomscrolling help", "digital accountability"]
+    }
+    </script>
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #080810;
+            --bg-card: #0e0e1c;
+            --bg-raised: #141428;
+            --amber: #f5c842;
+            --amber-dim: rgba(245,200,66,0.12);
+            --amber-border: rgba(245,200,66,0.18);
+            --green: #3ddc84;
+            --text: #ededf5;
+            --text-2: #9494b0;
+            --text-3: #4a4a68;
+            --border: rgba(255,255,255,0.055);
+            --border-hover: rgba(255,255,255,0.10);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Syne', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.4;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(8,8,16,0.75);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo-mark {
+            width: 32px;
+            height: 32px;
+            background: var(--amber);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .nav-wordmark {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-ghost {
+            padding: 8px 18px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-2);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-ghost:hover { color: var(--text); border-color: var(--border-hover); }
+
+        .btn-primary {
+            padding: 10px 22px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--bg);
+            background: var(--amber);
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary:hover { background: #f7d060; }
+
+        article {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 120px 24px 80px;
+        }
+
+        .article-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            color: var(--text-3);
+            text-decoration: none;
+            margin-bottom: 40px;
+            transition: color 0.2s;
+        }
+        .article-back:hover { color: var(--text-2); }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .article-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: var(--amber-dim);
+            color: var(--amber);
+            padding: 3px 10px;
+            border-radius: 100px;
+            border: 1px solid var(--amber-border);
+        }
+
+        .article-date {
+            font-size: 0.8rem;
+            color: var(--text-3);
+            font-family: 'DM Mono', monospace;
+        }
+
+        .article-read-time {
+            font-size: 0.8rem;
+            color: var(--text-3);
+            font-family: 'DM Mono', monospace;
+        }
+
+        h1.article-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 400;
+            line-height: 1.2;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .article-lead {
+            font-size: 1.15rem;
+            color: var(--text-2);
+            line-height: 1.7;
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .article-body h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.65rem;
+            font-weight: 400;
+            color: var(--text);
+            margin: 48px 0 16px;
+            line-height: 1.3;
+        }
+
+        .article-body h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin: 32px 0 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .article-body p {
+            font-size: 1.02rem;
+            color: var(--text-2);
+            line-height: 1.75;
+            margin-bottom: 20px;
+        }
+
+        .article-body strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .article-body ul, .article-body ol {
+            margin: 0 0 20px 24px;
+        }
+
+        .article-body li {
+            font-size: 1.02rem;
+            color: var(--text-2);
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .article-body li strong { color: var(--text); }
+
+        .callout {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--amber);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 32px 0;
+        }
+
+        .callout p {
+            margin: 0;
+            font-size: 0.97rem;
+            color: var(--text-2);
+        }
+
+        .callout strong { color: var(--amber); }
+
+        .stat-block {
+            background: var(--bg-raised);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-family: 'DM Mono', monospace;
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--amber);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-3);
+            line-height: 1.4;
+        }
+
+        .cta-box {
+            background: var(--bg-card);
+            border: 1px solid var(--amber-border);
+            border-radius: 16px;
+            padding: 36px;
+            margin: 56px 0 0;
+            text-align: center;
+        }
+
+        .cta-box .emoji { font-size: 2.5rem; margin-bottom: 12px; display: block; }
+
+        .cta-box h3 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .cta-box p {
+            color: var(--text-2);
+            margin-bottom: 20px;
+            font-size: 0.97rem;
+        }
+
+        .related-posts {
+            margin-top: 64px;
+            padding-top: 48px;
+            border-top: 1px solid var(--border);
+        }
+
+        .related-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 24px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .related-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .related-card:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+
+        .related-card-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .related-card-arrow {
+            font-size: 0.82rem;
+            color: var(--amber);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 24px;
+            text-align: center;
+            color: var(--text-3);
+            font-size: 0.82rem;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        footer a { color: var(--text-2); text-decoration: none; }
+        footer a:hover { color: var(--text); }
+
+        /* Mid-article demo CTA */
+        .mid-demo-cta {
+            background: linear-gradient(135deg, #0e0e1c 0%, #12121f 100%);
+            border: 1px solid rgba(245,200,66,0.2);
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin: 36px 0;
+            display: none;
+            align-items: center;
+            gap: 18px;
+        }
+        .mid-demo-cta.visible { display: flex; }
+        .mid-demo-cta-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        .mid-demo-cta-body { flex: 1; }
+        .mid-demo-cta-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(245,200,66,0.5);
+            margin-bottom: 4px;
+        }
+        .mid-demo-cta-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+        .mid-demo-cta-desc {
+            font-size: 0.8rem;
+            color: var(--text-2);
+        }
+        .mid-demo-cta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 9px 18px;
+            background: var(--amber);
+            color: #080810;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 8px;
+            flex-shrink: 0;
+            transition: opacity 0.15s;
+        }
+        .mid-demo-cta-link:hover { opacity: 0.88; }
+        @media (max-width: 540px) {
+            .mid-demo-cta { flex-direction: column; align-items: flex-start; gap: 12px; }
+        }
+
+        @media (max-width: 640px) {
+            nav { padding: 16px 20px; }
+            .nav-actions .btn-ghost { display: none; }
+            article { padding: 100px 16px 60px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="nav-logo">
+            <div class="nav-logo-mark"><svg viewBox="0 0 32 32" width="18" height="18" fill="none"><circle cx="16" cy="16" r="14" fill="#f59e0b"/><circle cx="11" cy="14" r="2" fill="#0a0a0f"/><circle cx="21" cy="14" r="2" fill="#0a0a0f"/><path d="M10 20 Q16 24 22 20" stroke="#0a0a0f" stroke-width="2" fill="none"/></svg></div>
+            <span class="nav-wordmark">Sturdy</span>
+        </a>
+        <div class="nav-actions">
+            <a href="/demo" class="btn-ghost">Try Demo</a>
+            <a href="/#waitlist" class="btn-primary">Join Waitlist</a>
+        </div>
+    </nav>
+
+    <article>
+        <a href="/blog" class="article-back">← All posts</a>
+
+        <div class="article-meta">
+            <span class="article-tag">Focus</span>
+            <span class="article-date">May 15, 2026</span>
+            <span class="article-read-time">· 8 min read</span>
+        </div>
+
+        <h1 class="article-title">How to Stop Doomscrolling: The Accountability Approach</h1>
+
+        <p class="article-lead">You already know doomscrolling is bad for you. You've known it for years. The problem isn't information — it's that knowing hasn't changed the behavior. Here's what actually does.</p>
+
+        <div class="article-body">
+
+            <h2>The anatomy of a doomscroll</h2>
+
+            <p>It starts the same way every time. You pick up your phone for a "quick check" of the news. One headline leads to another, then a Reddit thread, then a Twitter pile-on, then forty minutes later you set the phone down feeling vaguely anxious and slightly disgusted with yourself. You didn't decide to do any of that. It just happened.</p>
+
+            <p>That phrase — "it just happened" — is the key to understanding why standard advice fails. <strong>Doomscrolling isn't a decision. It's what happens when your autopilot takes over before your deliberate self has a chance to weigh in.</strong></p>
+
+            <p>The neuroscience is pretty clear on this. Variable reward — the same mechanism behind slot machines — is what keeps your thumb moving. Each refresh might bring something interesting, alarming, or emotionally charged. Your brain learned early in human evolution to track potential threats in the environment. Modern news and social feeds exploit that instinct with precision. You're not weak for falling into it. You're running on hardware that wasn't built for 2026.</p>
+
+            <div class="stat-block">
+                <div class="stat-item">
+                    <div class="stat-number">2.7h</div>
+                    <div class="stat-label">Average daily social media time per adult</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">73%</div>
+                    <div class="stat-label">of heavy news consumers report feeling worse after scrolling</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">11pm</div>
+                    <div class="stat-label">Peak doomscrolling hour — when willpower is most depleted</div>
+                </div>
+            </div>
+
+            <h2>Why the standard solutions fail</h2>
+
+            <p>The conventional advice for how to stop doomscrolling breaks down into three buckets, and all three have the same fundamental flaw.</p>
+
+            <h3>App timers and screen time limits</h3>
+
+            <p>Built-in screen time tools show you how much time you're spending and let you set daily limits. The problem: when you hit the limit, they ask permission to extend it. You're the one granting permission. When the part of you that wants to keep scrolling is also the part that approves the extension request, the feature is theater, not protection.</p>
+
+            <p>There's also the problem of <strong>overspill</strong>. Block Reddit, and you'll find yourself on Twitter instead. Block Twitter, and it's YouTube comment sections. The underlying impulse doesn't go away — it just navigates around obstacles.</p>
+
+            <h3>Cold-turkey blocking</h3>
+
+            <p>Hard blockers like browser extensions or router-level DNS filtering are more serious interventions. They can work — especially for the first few days, when novelty gives them psychological weight. But the override muscle builds fast. Every time you find a workaround, you're training yourself to bypass the system. After a week, most people have developed a reliable method for bypassing their own blocks and use them automatically when the impulse hits.</p>
+
+            <h3>Willpower and discipline</h3>
+
+            <p>The motivational approach — just decide to be stronger — is the most popular and the least effective. Willpower is a finite resource that depletes over the day. By the time most people doomscroll (evening, late night, after a cognitively demanding day), the deliberate part of the brain is running on empty. Telling someone to "just use more discipline" at 11pm is like telling someone to sprint a mile when they've already run a marathon.</p>
+
+            <div class="callout">
+                <p><strong>The core problem:</strong> All three approaches treat doomscrolling as a decision-making failure. It isn't. It's an attention hijacking. The gap between "I should stop" and "I actually stop" isn't a lack of knowledge — it's a lack of interruption at the right moment.</p>
+            </div>
+
+            <!-- Mid-article demo CTA — shown at ~50% scroll -->
+            <div class="mid-demo-cta" id="mid-demo-cta" role="complementary" aria-label="Try the demo">
+                <div class="mid-demo-cta-icon"><svg viewBox="0 0 100 100" width="40" height="40" fill="none"><ellipse cx="50" cy="50" rx="38" ry="35" fill="#1c1832"/><ellipse cx="50" cy="38" rx="24" ry="16" fill="#2a2040" opacity="0.6"/><ellipse cx="38" cy="42" rx="6" ry="7" fill="#c4b5fd"/><ellipse cx="62" cy="42" rx="6" ry="7" fill="#c4b5fd"/><ellipse cx="38" cy="42" rx="3" ry="4" fill="#0a0a0f"/><ellipse cx="62" cy="42" rx="3" ry="4" fill="#0a0a0f"/><ellipse cx="36.5" cy="39.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.5"/><ellipse cx="60.5" cy="39.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.5"/><ellipse cx="50" cy="62" rx="14" ry="9" fill="#1c1832"/></svg></div>
+                <div class="mid-demo-cta-body">
+                    <div class="mid-demo-cta-label">30-second demo</div>
+                    <div class="mid-demo-cta-title">Want to see what this feels like?</div>
+                    <div class="mid-demo-cta-desc">Try the interactive demo — no install, no signup.</div>
+                </div>
+                <a href="/demo" class="mid-demo-cta-link" onclick="trackMidCTA()">See the demo</a>
+            </div>
+
+            <h2>What actually works: the accountability interrupt</h2>
+
+            <p>The most effective doomscrolling help doesn't try to block the behavior or increase your willpower. It inserts a moment of deliberate awareness between the impulse and the action. That moment — just a few seconds — is enough to let the part of you that has goals weigh in.</p>
+
+            <p>This is what behavioral researchers call a <em>friction intervention</em>. Not a wall, not a lock — just enough friction to trigger a conscious choice. Studies on behavior change consistently show that interrupting automatic behavior with a brief pause is far more effective than blocking it entirely, because it doesn't trigger the psychological reactance that makes hard rules backfire.</p>
+
+            <h3>What an effective interrupt looks like</h3>
+
+            <p>An effective interrupt has three components:</p>
+
+            <ol>
+                <li><strong>Detection.</strong> The system knows you've drifted. Not based on you reporting it — based on observable behavior. Open tabs, time spent on non-work domains, activity patterns.</li>
+                <li><strong>Interruption at the right moment.</strong> Not after two minutes, not based on a schedule — when the drift is actually happening. The moment matters.</li>
+                <li><strong>A simple, neutral prompt.</strong> Not "you're failing, stop it." Something like: "Hey — this looks like a drift. Still on track?" That question alone triggers a switch from autopilot to deliberate thinking.</li>
+            </ol>
+
+            <p>The prompt doesn't make the decision for you. It just invites you to make the decision consciously. Most of the time, that's enough. <strong>The problem was never that you didn't want to stop — it was that you didn't realize you'd started.</strong></p>
+
+            <h2>Impulse browsing vs. purposeful browsing</h2>
+
+            <p>One distinction that gets lost in "stop doomscrolling" advice: not all news browsing is doomscrolling. Reading a single article you sought out is fine. Going down a news rabbit hole for 45 minutes when you have a deadline is the problem.</p>
+
+            <p>The difference isn't the content — it's whether the browsing was initiated by you or by the feed. <strong>Stop impulse browsing, not intentional browsing.</strong></p>
+
+            <p>This is why blanket blocking backfires: it doesn't distinguish between the two. An accountability-based approach does. It watches for the pattern — multiple tabs, escalating time on the same domain cluster, no break in the browsing chain — and only fires when the pattern matches impulse browsing, not when you deliberately open the news to read something specific.</p>
+
+            <h2>The practical approach</h2>
+
+            <p>Here's what a sustainable approach to doomscrolling help actually looks like, based on the research and on what we've built into Sturdy:</p>
+
+            <ul>
+                <li><strong>Track behavioral patterns, not just time.</strong> Tab switching rate, domain clusters, time of day, prior focus context. Doomscrolling has a signature that's different from other browsing.</li>
+                <li><strong>Fire interventions during the drift, not after.</strong> A "you spent 40 minutes on Twitter today" end-of-day summary is useless. A gentle interrupt at minute 8 isn't.</li>
+                <li><strong>Make the intervention a question, not an accusation.</strong> "Still on track?" beats "You're failing your goals." One invites reflection. The other triggers defensiveness.</li>
+                <li><strong>Don't make the block absolute.</strong> If the intervention fires and you decide to keep reading, that should be allowed — but it should be a conscious decision, not an automatic continuation.</li>
+                <li><strong>Escalate if ignored.</strong> One gentle nudge is often enough. Two is usually more than enough. If the behavior continues after three interrupts, something stronger is warranted — but that's rare.</li>
+            </ul>
+
+            <h2>The gorilla approach</h2>
+
+            <p>Timmy isn't a productivity tool. He's an accountability presence. He notices when your behavior has drifted from your stated goals — not based on what you told him, but based on what your computer can actually observe — and interrupts with enough friction to bring your deliberate self back online.</p>
+
+            <p>He's not judging you. He's not reporting to anyone. He's just a gorilla who cares whether you end the day having done what you said you wanted to do. When you're thirty minutes deep into a news spiral at 10pm, Timmy taps you on the shoulder and asks if this is actually what you want to be doing.</p>
+
+            <p>Usually, the answer is no. And that's the whole mechanism — not a wall, not a lecture, just: <em>are you sure?</em></p>
+
+        </div>
+
+        <div class="cta-box">
+            <span class="emoji"><svg viewBox="0 0 100 100" width="48" height="48" fill="none"><ellipse cx="50" cy="50" rx="38" ry="35" fill="#1c1832"/><ellipse cx="50" cy="38" rx="24" ry="16" fill="#2a2040" opacity="0.6"/><ellipse cx="38" cy="42" rx="6" ry="7" fill="#c4b5fd"/><ellipse cx="62" cy="42" rx="6" ry="7" fill="#c4b5fd"/><ellipse cx="38" cy="42" rx="3" ry="4" fill="#0a0a0f"/><ellipse cx="62" cy="42" rx="3" ry="4" fill="#0a0a0f"/><ellipse cx="36.5" cy="39.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.5"/><ellipse cx="60.5" cy="39.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.5"/><ellipse cx="50" cy="62" rx="14" ry="9" fill="#1c1832"/></svg></span>
+            <h3>See Timmy interrupt a doomscroll</h3>
+            <p>The interactive demo puts you through a 3-phase drift → intervention → resolution sequence. Two minutes, no install.</p>
+            <a href="/demo" class="btn-primary" style="display: inline-flex; margin: 0 auto;">Try the demo →</a>
+        </div>
+
+        <div class="related-posts">
+            <div class="related-title">More from Sturdy</div>
+            <div class="related-grid">
+                <a href="/blog/why-app-blockers-dont-work" class="related-card">
+                    <div class="related-card-title">Why App Blockers Don't Work (And What Does)</div>
+                    <div class="related-card-arrow">Read →</div>
+                </a>
+                <a href="/blog/digital-accountability-screen-time" class="related-card">
+                    <div class="related-card-title">Digital Accountability: The Missing Piece in Screen Time Management</div>
+                    <div class="related-card-arrow">Read →</div>
+                </a>
+            </div>
+        </div>
+    </article>
+
+    <footer>
+        <p>© 2026 Sturdy · <a href="/blog">Blog</a> · <a href="/demo">Demo</a></p>
+    </footer>
+    <script src="/js/exit-intent.js"></script>
+    <script>
+    // Mid-article CTA: show when user scrolls past 50% of article
+    (function() {
+        var shown = false;
+        var tracked = false;
+        function checkScroll() {
+            if (shown) return;
+            var scrolled = window.scrollY + window.innerHeight;
+            var total = document.documentElement.scrollHeight;
+            if (scrolled / total >= 0.45) {
+                var el = document.getElementById('mid-demo-cta');
+                if (el) { el.classList.add('visible'); shown = true; }
+            }
+        }
+        window.addEventListener('scroll', checkScroll, { passive: true });
+        checkScroll();
+    })();
+    function trackMidCTA() {
+        try {
+            fetch('/api/analytics/events', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ event_name: 'blog_mid_cta_click', properties: { page: 'how-to-stop-doomscrolling' } })
+            }).catch(function(){});
+        } catch(e) {}
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sturdy — Emotional accountability for your digital life</title>
+    <meta name="description" content="Timmy gives you opt-in accountability check-ins — not to judge, but to interrupt the version of you that acts before the real you can think.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sturdybuddy.com/">
+
+    <meta property="og:title" content="Sturdy — Emotional accountability for your digital life">
+    <meta property="og:description" content="Timmy gives you opt-in accountability check-ins — not to judge, but to interrupt the version of you that acts before the real you can think.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sturdybuddy.com/">
+    <meta property="og:image" content="https://sturdybuddy.com/og-image.svg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sturdy — Timmy keeps you sturdy.">
+    <meta property="og:site_name" content="Sturdy">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sturdy — Emotional accountability for your digital life">
+    <meta name="twitter:description" content="Timmy gives you opt-in accountability check-ins — not to judge, but to interrupt the version of you that acts before the real you can think.">
+    <meta name="twitter:image" content="https://sturdybuddy.com/og-image.svg">
+
+    <meta name="theme-color" content="#7c3aed">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="/icons/icon-192.svg">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%230a0a0f'/><circle cx='11' cy='13' r='2.5' fill='%237c3aed'/><circle cx='21' cy='13' r='2.5' fill='%237c3aed'/><path d='M10 20 Q16 24 22 20' stroke='%237c3aed' stroke-width='2' fill='none' stroke-linecap='round'/></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/premium-dark.css">
+    <link rel="stylesheet" href="/css/bottom-nav.css">
+    <link rel="stylesheet" href="/css/design-system.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Sturdy",
+      "description": "Timmy gives you opt-in accountability check-ins — not to judge, but to interrupt the version of you that acts before the real you can think.",
+      "url": "https://sturdybuddy.com/",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Web",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+    </script>
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0a0a0f;
+            --bg-card: rgba(15,15,25,0.7);
+            --bg-card-solid: #0f0f19;
+            --primary: #7c3aed;
+            --primary-lt: #a78bfa;
+            --secondary: #6366f1;
+            --secondary-lt: #818cf8;
+            --green: #22c55e;
+            --red: #ef4444;
+            --text: #f0f0f8;
+            --text-2: #9ca3af;
+            --text-3: #6b7280;
+            --border: rgba(255,255,255,0.07);
+            --border-hover: rgba(255,255,255,0.14);
+            --glass-border: rgba(255,255,255,0.07);
+            --radius-card: 18px;
+            --radius-btn: 12px;
+            --radius-lg: 28px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Syne', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #0d1117 50%, #0a0e1a 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Subtle grid overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(124,58,237,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124,58,237,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Grain */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.35;
+        }
+
+        /* ── MAINTENANCE BANNER ── */
+        .maint-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(124, 58, 237, 0.12);
+            border-bottom: 1px solid rgba(124, 58, 237, 0.25);
+            font-family: 'Syne', sans-serif;
+            font-size: 13px;
+            color: #c4b5fd;
+            text-align: center;
+        }
+        .maint-banner-icon {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .maint-banner-dismiss {
+            position: absolute;
+            right: 16px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #c4b5fd;
+            display: flex;
+            align-items: center;
+            padding: 4px;
+            border-radius: 4px;
+            transition: color 0.2s;
+        }
+        .maint-banner-dismiss:hover { color: #fff; }
+        .maint-banner.hidden { display: none; }
+
+        /* Gradient text */
+        .grad {
+            background: linear-gradient(135deg, #fff 0%, #c4b5fd 38%, #7c3aed 70%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            padding: 0 40px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(10,10,15,0.82);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #0f0f19;
+            border: 1px solid rgba(124,58,237,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 12px rgba(124,58,237,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-logo-icon::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+            background: conic-gradient(from 0deg, #7c3aed, #6366f1, #a78bfa, #7c3aed);
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='12' cy='13' r='1.8' fill='%23000'/%3E%3Ccircle cx='20' cy='13' r='1.8' fill='%23000'/%3E%3Cpath d='M11 19 Q16 22 21 19' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='12' cy='13' r='1.8' fill='%23000'/%3E%3Ccircle cx='20' cy='13' r='1.8' fill='%23000'/%3E%3Cpath d='M11 19 Q16 22 21 19' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+            animation: iconRingSpin 6s linear infinite;
+        }
+
+        @keyframes iconRingSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .nav-logo-wordmark {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            padding: 8px 16px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-2);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+            background: rgba(255,255,255,0.06);
+        }
+
+        .nav-cta {
+            padding: 10px 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border: none;
+            border-radius: var(--radius-btn);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 16px rgba(124,58,237,0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 24px rgba(124,58,237,0.45);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 40px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── TRUST STRIP ── */
+        .trust-strip {
+            background: rgba(15,15,25,0.8);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            z-index: 1;
+            position: relative;
+        }
+
+        .trust-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-3);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .trust-link {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-2);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .trust-link:hover { color: var(--primary-lt); }
+
+        /* ── SECTION BASE ── */
+        .section {
+            padding: 100px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 12px;
+        }
+
+        .section-heading {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 60px;
+        }
+
+        /* ── HOW IT WORKS ── */
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .how-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-card);
+            padding: 36px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .how-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(124,58,237,0.5), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .how-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(124,58,237,0.25);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 20px rgba(124,58,237,0.08);
+        }
+
+        .how-card:hover::before { opacity: 1; }
+
+        .how-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .how-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .how-card p {
+            font-size: 0.88rem;
+            color: var(--text-2);
+            line-height: 1.65;
+        }
+
+        /* ── FEATURES 2x2 ── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-card);
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(124,58,237,0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.25), 0 0 16px rgba(124,58,237,0.06);
+        }
+
+        .feature-tag {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--primary-lt);
+            border: 1px solid rgba(124,58,237,0.25);
+            border-radius: 100px;
+            padding: 3px 12px;
+            margin-bottom: 16px;
+            letter-spacing: 0.05em;
+            transition: all 0.2s;
+        }
+
+        .feature-card:hover .feature-tag {
+            border-color: rgba(124,58,237,0.5);
+            box-shadow: 0 0 12px rgba(124,58,237,0.15);
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 0.85rem;
+            color: var(--text-2);
+            line-height: 1.6;
+        }
+
+        /* ── FOUNDING SUPPORTER ── */
+        .founder-section {
+            padding: 80px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .founder-card {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(124,58,237,0.15);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(124,58,237,0.08), 0 24px 80px rgba(0,0,0,0.3);
+        }
+
+        .founder-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(124,58,237,0.6), transparent);
+        }
+
+        .founder-badges {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 100px;
+            letter-spacing: 0.04em;
+        }
+
+        .badge-violet {
+            background: rgba(124,58,237,0.15);
+            color: var(--primary-lt);
+            border: 1px solid rgba(124,58,237,0.25);
+        }
+
+        .badge-gold {
+            background: rgba(245,158,11,0.1);
+            color: #fbbf24;
+            border: 1px solid rgba(245,158,11,0.2);
+        }
+
+        .founder-card h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 400;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .founder-card > p {
+            font-size: 0.9rem;
+            color: var(--text-2);
+            line-height: 1.7;
+            margin-bottom: 32px;
+            max-width: 600px;
+        }
+
+        /* Progress bar */
+        .progress-wrap {
+            margin-bottom: 12px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-2);
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-track {
+            height: 8px;
+            background: rgba(124,58,237,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            position: relative;
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Badge preview */
+        .badge-preview {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(234,88,12,0.15));
+            border: 1px solid rgba(245,158,11,0.25);
+            border-radius: 100px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 32px;
+            box-shadow: 0 0 16px rgba(245,158,11,0.1);
+        }
+
+        /* Perks grid */
+        .perks-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .perk-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            transition: all 0.2s;
+        }
+
+        .perk-card:hover {
+            border-color: rgba(124,58,237,0.2);
+            background: rgba(124,58,237,0.04);
+        }
+
+        .perk-icon {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .perk-card h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .perk-card p {
+            font-size: 0.78rem;
+            color: var(--text-2);
+        }
+
+        .founder-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: var(--radius-btn);
+            text-decoration: none;
+            transition: all 0.2s;
+            box-shadow: 0 4px 24px rgba(124,58,237,0.35);
+        }
+
+        .founder-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(124,58,237,0.5);
+        }
+
+        .founder-disclaimer {
+            margin-top: 16px;
+            font-size: 0.72rem;
+            color: var(--text-3);
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* ── CHROME EXTENSION ── */
+        .chrome-section {
+            padding: 80px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chrome-card {
+            max-width: 780px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(124,58,237,0.12);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 16px 60px rgba(0,0,0,0.25);
+        }
+
+        .chrome-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(99,102,241,0.5), transparent);
+        }
+
+        .chrome-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 32px;
+            height: 32px;
+        }
+
+        .chrome-icon-wrap {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: 0 0 24px rgba(99,102,241,0.3);
+        }
+
+        .chrome-tag {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: #fbbf24;
+            background: rgba(245,158,11,0.1);
+            border: 1px solid rgba(245,158,11,0.2);
+            border-radius: 100px;
+            padding: 3px 12px;
+            margin-bottom: 16px;
+        }
+
+        .chrome-card h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+            font-weight: 400;
+            margin-bottom: 28px;
+            line-height: 1.25;
+        }
+
+        .chrome-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .chrome-spec {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.88rem;
+            color: var(--text-2);
+        }
+
+        .chrome-spec-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(124,58,237,0.1);
+            border: 1px solid rgba(124,58,237,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .chrome-download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: none;
+            border-radius: var(--radius-btn);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            box-shadow: 0 4px 24px rgba(124,58,237,0.3);
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 4px 24px rgba(124,58,237,0.3); }
+            50% { box-shadow: 0 4px 40px rgba(124,58,237,0.55); }
+        }
+
+        .chrome-download-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .chrome-trust-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-3);
+            margin-left: 16px;
+        }
+
+        .chrome-install {
+            margin-top: 28px;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .chrome-install-toggle {
+            font-size: 0.78rem;
+            color: var(--text-3);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chrome-install-toggle:hover { color: var(--text-2); }
+
+        .chrome-install-steps {
+            display: none;
+            margin-top: 16px;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+        }
+
+        .chrome-install-steps.open { display: block; }
+
+        .chrome-install-steps ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .chrome-install-steps li {
+            font-size: 0.82rem;
+            color: var(--text-2);
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        /* ── DEMO VIDEO ── */
+        .demo-section {
+            padding: 80px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .demo-section h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .demo-layout {
+            display: flex;
+            justify-content: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .demo-video-frame {
+            aspect-ratio: 16/10;
+            background: #0a0a12;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-video-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(124,58,237,0.1) 0%, transparent 70%);
+        }
+
+        .play-btn {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: rgba(124,58,237,0.15);
+            border: 1.5px solid rgba(124,58,237,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            transition: all 0.2s;
+        }
+
+        .play-btn:hover {
+            background: rgba(124,58,237,0.25);
+            border-color: rgba(124,58,237,0.6);
+            transform: scale(1.05);
+        }
+
+        .play-btn::before {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 20px solid var(--primary-lt);
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            margin-left: 4px;
+        }
+
+        /* ── VISION SLIDESHOW ── */
+        .vision-section {
+            padding: 80px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .slideshow-wrap {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .slideshow {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slideshow-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide {
+            min-width: 100%;
+            padding: 48px;
+            text-align: center;
+        }
+
+        .slide-img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #0d0d18;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .slide-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .slide-caption {
+            font-size: 0.9rem;
+            color: var(--text-2);
+            line-height: 1.65;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .slide-caption strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .slideshow-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .slideshow-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            color: var(--text-2);
+        }
+
+        .slideshow-arrow:hover {
+            background: rgba(124,58,237,0.15);
+            border-color: rgba(124,58,237,0.3);
+            color: var(--text);
+        }
+
+        .slideshow-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .slideshow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .slideshow-dot.active {
+            background: var(--primary);
+            box-shadow: 0 0 8px rgba(124,58,237,0.5);
+        }
+
+        /* ── QUOTE STRIP ── */
+        .quote-strip {
+            padding: 80px 40px;
+            position: relative;
+            z-index: 1;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .quote-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .quote-item {
+            padding: 24px 28px;
+            border-left: 3px solid transparent;
+            border-radius: 0 12px 12px 0;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .quote-item:hover {
+            border-left-color: var(--primary);
+            background: rgba(124,58,237,0.04);
+        }
+
+        .quote-item p {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.05rem;
+            font-style: italic;
+            color: var(--text-2);
+            line-height: 1.5;
+        }
+
+        .quote-item:hover p { color: var(--text); }
+
+        /* ── WAITLIST ── */
+        .waitlist-section {
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .waitlist-gorilla {
+            width: 80px;
+            margin-bottom: 24px;
+            animation: floatGorilla 4s ease-in-out infinite;
+        }
+
+        .waitlist-section h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .waitlist-section > p {
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 32px;
+        }
+
+        .waitlist-form {
+            display: flex;
+            gap: 12px;
+            max-width: 480px;
+            margin: 0 auto 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .waitlist-form input {
+            flex: 1;
+            min-width: 240px;
+            padding: 14px 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-btn);
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .waitlist-form input::placeholder { color: var(--text-3); }
+
+        .waitlist-form input:focus {
+            border-color: rgba(124,58,237,0.4);
+            background: rgba(124,58,237,0.05);
+        }
+
+        .waitlist-form button {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #fff;
+            font-size: 0.88rem;
+            font-weight: 700;
+            border: none;
+            border-radius: var(--radius-btn);
+            cursor: pointer;
+            font-family: 'Syne', sans-serif;
+            transition: all 0.2s;
+            box-shadow: 0 4px 20px rgba(124,58,237,0.3);
+        }
+
+        .waitlist-form button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 28px rgba(124,58,237,0.45);
+        }
+
+        .waitlist-success {
+            display: none;
+            font-size: 0.9rem;
+            color: var(--green);
+            margin-top: 8px;
+        }
+
+        /* ── EXIT-INTENT OVERLAY ── */
+        .exit-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .exit-overlay.open { display: flex; }
+
+        .exit-card {
+            background: #0f0f19;
+            border: 1px solid rgba(124,58,237,0.25);
+            border-radius: 28px;
+            padding: 48px;
+            max-width: 480px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 40px rgba(124,58,237,0.1);
+        }
+
+        .exit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(124,58,237,0.5), transparent);
+        }
+
+        .exit-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            color: var(--text-2);
+            transition: all 0.2s;
+        }
+
+        .exit-close:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .exit-gorilla {
+            width: 100px;
+            margin-bottom: 24px;
+        }
+
+        .exit-card h3 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .exit-card > p {
+            font-size: 0.85rem;
+            color: var(--text-2);
+            margin-bottom: 28px;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            padding: 32px 40px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--text-2);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-link {
+            font-size: 0.82rem;
+            color: var(--text-3);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-link:hover { color: var(--text-2); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .how-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .demo-layout { grid-template-columns: 1fr; }
+            nav { padding: 0 20px; }
+            nav .nav-links { display: none; }
+            .section { padding: 60px 20px; }
+            .founder-section, .chrome-section { padding: 60px 20px; }
+            .founder-card, .chrome-card { padding: 32px 24px; }
+        }
+
+        @media (max-width: 640px) {
+            .hero { padding: 80px 20px 60px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-gorilla { width: 100px; }
+            .waitlist-form { flex-direction: column; }
+            .waitlist-form input { min-width: unset; }
+            footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
+            .hero-timmy-wrap { width: 240px; height: 240px; }
+            .hero-timmy-img { width: 220px; height: 220px; }
+        }
+
+        /* ── PERKS GRID MOBILE ── */
+        @media (max-width: 600px) {
+            .perks-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ── SLIDE CAPTION OVERFLOW ── */
+        .slide-caption {
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-gorilla { animation: none; }
+            .hero-eyebrow-dot { animation: none; }
+            .scroll-arrow { animation: none; }
+            .nav-logo-icon::after { animation: none; }
+            .hero-timmy-wrap { animation: none; }
+            .hero-timmy-wrap::before { animation: none; }
+        }
+
+        /* ── GORILLA SVG COMPONENTS ── */
+        .gorilla-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ── ACCOUNT DROPDOWN ── */
+        .account-dropdown { position: relative; }
+        .account-trigger {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(139,92,246,0.22);
+            color: #f5f7ff; border-radius: 999px; padding: 7px 10px; cursor: pointer;
+        }
+        .account-avatar { width: 22px; height: 22px; border-radius: 999px; object-fit: cover; }
+        .account-menu {
+            position: absolute; right: 0; top: calc(100% + 8px); width: 170px;
+            background: rgba(10,15,28,0.96); border: 1px solid rgba(139,92,246,0.28);
+            border-radius: 14px; padding: 8px; box-shadow: 0 16px 50px rgba(0,0,0,0.4); z-index: 100;
+        }
+        .account-menu a { display: block; padding: 10px 11px; border-radius: 10px; color: #f5f7ff; text-decoration: none; font-size: 14px; }
+        .account-menu a:hover { background: rgba(139,92,246,0.14); }
+
+        /* ── LEADERBOARD ── */
+        .leaderboard-section {
+            padding: 80px 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .leaderboard-card {
+            max-width: 560px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(124,58,237,0.15);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: 0 0 40px rgba(124,58,237,0.06), 0 16px 60px rgba(0,0,0,0.25);
+        }
+        .leaderboard-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .leaderboard-trophy { font-size: 1.6rem; }
+        .leaderboard-title {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--primary-lt);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+        .leaderboard-list { display: flex; flex-direction: column; gap: 2px; }
+        .leaderboard-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            transition: background 0.2s;
+        }
+        .leaderboard-row:hover { background: rgba(255,255,255,0.04); }
+        .leaderboard-rank {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-3);
+            min-width: 28px;
+            text-align: center;
+        }
+        .leaderboard-row.rank-1 .leaderboard-rank { color: #fbbf24; }
+        .leaderboard-row.rank-2 .leaderboard-rank { color: #94a3b8; }
+        .leaderboard-row.rank-3 .leaderboard-rank { color: #cd7c2f; }
+        .leaderboard-flag { font-size: 1rem; flex-shrink: 0; }
+        .leaderboard-name {
+            flex: 1;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .leaderboard-streak {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: #f97316;
+            background: rgba(249,115,22,0.1);
+            border: 1px solid rgba(249,115,22,0.2);
+            border-radius: 100px;
+            padding: 2px 8px;
+        }
+        .leaderboard-count {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-2);
+            white-space: nowrap;
+        }
+        .leaderboard-divider { height: 1px; background: var(--border); margin: 4px 0; }
+        .leaderboard-empty {
+            text-align: center;
+            padding: 32px 16px;
+            color: var(--text-3);
+            font-size: 0.85rem;
+        }
+        .leaderboard-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-3);
+        }
+    </style>
+</head>
+<body class="has-bottom-nav">
+
+    <!-- Hidden SVG defs for gradients used in Lucide icons -->
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <linearGradient id="gradient-brand" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#7c3aed"/>
+                <stop offset="50%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#818cf8"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- ── MAINTENANCE BANNER ── -->
+    <div class="maint-banner" id="maintBanner">
+        <span class="maint-banner-icon">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+            </svg>
+        </span>
+        <span>SturdyBuddy is currently in development — some features are unavailable while we finalize our messaging infrastructure and backend systems. We'll be back shortly.</span>
+        <button class="maint-banner-dismiss" id="maintBannerDismiss" aria-label="Dismiss notice">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+    </div>
+
+    <!-- ── NAV ── -->
+    <nav>
+        <a href="/" class="nav-logo">
+            <div class="nav-logo-icon">
+                <svg viewBox="0 0 32 32" width="18" height="18" fill="none">
+                    <circle cx="16" cy="15" r="13" fill="#1c1832"/>
+                    <circle cx="16" cy="15" r="10" fill="url(#navGorillaGrad)"/>
+                    <ellipse cx="12" cy="14" rx="3.5" ry="4" fill="#c4b5fd" opacity="0.9"/>
+                    <ellipse cx="20" cy="14" rx="3.5" ry="4" fill="#c4b5fd" opacity="0.9"/>
+                    <ellipse cx="11.5" cy="12.5" rx="1.2" ry="1.5" fill="#fff" opacity="0.7"/>
+                    <ellipse cx="19.5" cy="12.5" rx="1.2" ry="1.5" fill="#fff" opacity="0.7"/>
+                    <ellipse cx="16" cy="20" rx="5" ry="3" fill="#0e0c1a"/>
+                    <ellipse cx="14" cy="19.5" rx="1.2" ry="0.8" fill="#1a1630"/>
+                    <ellipse cx="18" cy="19.5" rx="1.2" ry="0.8" fill="#1a1630"/>
+                    <path d="M13 22 Q16 24.5 19 22" stroke="#c4b5fd" stroke-width="0.8" fill="none" opacity="0.3"/>
+                    <defs>
+                        <radialGradient id="navGorillaGrad" cx="50%" cy="40%">
+                            <stop offset="0%" stop-color="#322a4d"/>
+                            <stop offset="100%" stop-color="#1c1832"/>
+                        </radialGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="nav-logo-wordmark">Sturdy</span>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">TimmyLite</a>
+            <a href="/" class="nav-link">App</a>
+            <a href="/demo" class="nav-link">Demo</a>
+            <a href="/blog" class="nav-link">Blog</a>
+            <a href="/download" class="nav-link">Early Access</a>
+            <a href="/" class="nav-cta">Open Timmy Lite →</a>
+        </div>
+        <div id="auth-widget-landing"></div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+        <div class="hero-glow-bg"></div>
+
+        <!-- Timmy with pulse ring -->
+        <div class="hero-timmy-wrap">
+            <img
+                src="/images/timmy-calm.png"
+                alt="Timmy — Digital Discipline Agent"
+                class="hero-timmy-img"
+                loading="eager"
+            />
+        </div>
+
+        <!-- Content -->
+        <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Digital Discipline Agent
+        </div>
+        <h1 class="hero-headline">Meet Timmy.</h1>
+        <p class="hero-subhead">The Digital Discipline Agent</p>
+        <p class="hero-copy">Built to block distractions, protect focus, and make discipline visible.</p>
+        <div class="hero-ctas">
+            <a href="/" class="btn-primary">Start Free</a>
+            <a href="#how-it-works" class="btn-ghost">
+                See How It Works
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- ── TRUST STRIP ── -->
+    <div class="trust-strip reveal">
+        <span class="trust-label">Community:</span>
+        <a href="https://reddit.com/r/nosurf" target="_blank" rel="noopener" class="trust-link">r/nosurf</a>
+        <a href="https://reddit.com/r/digitalminimalism" target="_blank" rel="noopener" class="trust-link">r/digitalminimalism</a>
+        <a href="https://reddit.com/r/getdisciplined" target="_blank" rel="noopener" class="trust-link">r/getdisciplined</a>
+    </div>
+
+    <!-- ── HOW IT WORKS ── -->
+    <section class="section" id="how-it-works">
+        <div class="section-label reveal">How Sturdy Works</div>
+        <h2 class="section-heading reveal">The pause is everything.</h2>
+        <div class="how-grid">
+            <div class="how-card reveal">
+                <div class="icon-wrap" style="background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3);">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="url(#gradient-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-9-9"/><path d="M21 3v6h-6"/></svg>
+                </div>
+                <h3>You Drift</h3>
+                <p>Sturdy recognizes the pattern before you do. Games, doomscrolling, rabbit holes — Timmy sees it coming and starts watching.</p>
+            </div>
+            <div class="how-card reveal">
+                <div class="icon-wrap" style="background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3);">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="url(#gradient-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <h3>Timmy Steps In</h3>
+                <p>An intervention overlay appears with Timmy's face. Not a block — a moment. A pause. The interruption your future self needed.</p>
+            </div>
+            <div class="how-card reveal">
+                <div class="icon-wrap" style="background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3);">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="url(#gradient-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </div>
+                <h3>You Decide</h3>
+                <p>Walk away or push through. Either way, you were conscious. Awareness first, discipline follows.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FEATURE HIGHLIGHTS ── -->
+    <section class="section">
+        <div class="section-label reveal">Features</div>
+        <h2 class="section-heading reveal">What Timmy brings to the fight.</h2>
+        <div class="features-grid">
+            <div class="feature-card card-glass reveal">
+                <div class="icon-wrap" style="background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3); margin-bottom: 8px;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="url(#gradient-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <span class="feature-tag">Focus Blocks</span>
+                <h3>25 min protected work time</h3>
+                <p>Timmy stands guard. Distraction gets intercepted before it can gain momentum.</p>
+            </div>
+            <div class="feature-card card-glass reveal">
+                <div class="icon-wrap" style="background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3); margin-bottom: 8px;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="url(#gradient-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <span class="feature-tag">Study Hall</span>
+                <h3>All study, no escape</h3>
+                <p>Past-you sets the rules. Present-you can't undo them. The nuclear option when you mean it.</p>
+            </div>
+            <div class="feature-card card-glass reveal">
+                <div class="icon-wrap" style="background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3); margin-bottom: 8px;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="url(#gradient-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <span class="feature-tag">Sturdy Points</span>
+                <h3>Gamified streaks</h3>
+                <p>Timmy reflects your choices. Every conscious decision earns points. Every drift costs them.</p>
+            </div>
+            <div class="feature-card card-glass reveal">
+                <div class="icon-wrap" style="background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3); margin-bottom: 8px;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="url(#gradient-brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </div>
+                <span class="feature-tag">Awareness Dashboard</span>
+                <h3>Every intervention logged</h3>
+                <p>Full transparency into your patterns. See what triggers you. See how you're improving.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FOUNDING SUPPORTER ── -->
+    <section class="founder-section">
+        <div class="founder-card reveal">
+            <div class="founder-badges">
+                <span class="badge badge-violet">Founding Supporter</span>
+                <span class="badge badge-gold">Early Access Launch</span>
+            </div>
+            <h2>Become a Founding Supporter</h2>
+            <p>Timmy is still learning. Early supporters help shape what he becomes — and get lifetime perks as thanks.</p>
+            <div class="badge-preview">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+                Golden Founder Badge
+            </div>
+            <div class="progress-wrap">
+                <div class="progress-label">
+                    <span>$2,400 of $7,500</span>
+                    <span style="color: var(--primary-lt)">32%</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" data-target="32"></div>
+                </div>
+            </div>
+            <div class="perks-grid">
+                <div class="perk-card">
+                    <div class="perk-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 11-7.8 7.8 5.5 5.5 0 017.8-7.8z"/></svg></div>
+                    <h4>Early Access</h4>
+                    <p>Get Timmy before anyone else.</p>
+                </div>
+                <div class="perk-card">
+                    <div class="perk-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.5 14L12 22l-3.5-8"/></svg></div>
+                    <h4>Founder Badge</h4>
+                    <p>Show the world you believed early.</p>
+                </div>
+                <div class="perk-card">
+                    <div class="perk-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+                    <h4>Build Updates</h4>
+                    <p>See Timmy grow. Shape what he learns.</p>
+                </div>
+                <div class="perk-card">
+                    <div class="perk-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+                    <h4>Shape Timmy</h4>
+                    <p>Vote on features. Your voice counts.</p>
+                </div>
+            </div>
+            <a href="https://buymeacoffee.com/tapsobabusw" target="_blank" rel="noopener" class="founder-cta">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+                Support Timmy
+            </a>
+            <p class="founder-disclaimer">This is not an investment offering. Contributions are voluntary and non-refundable.</p>
+        </div>
+    </section>
+
+    <!-- ── CHROME EXTENSION ── -->
+    <section class="chrome-section">
+        <div class="chrome-card reveal">
+            <div class="chrome-badge">
+                <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="16" cy="16" r="16" fill="#4285F4"/>
+                    <circle cx="16" cy="16" r="8" fill="none" stroke="#fff" stroke-width="2"/>
+                    <circle cx="16" cy="16" r="3" fill="#fff"/>
+                </svg>
+            </div>
+            <div class="chrome-icon-wrap">
+                <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+                    <circle cx="18" cy="17" r="14" fill="#1c1832"/>
+                    <ellipse cx="13" cy="15" rx="3" ry="3.5" fill="#c4b5fd"/>
+                    <ellipse cx="23" cy="15" rx="3" ry="3.5" fill="#c4b5fd"/>
+                    <ellipse cx="12.5" cy="13.5" rx="1" ry="1.2" fill="#fff" opacity="0.6"/>
+                    <ellipse cx="22.5" cy="13.5" rx="1" ry="1.2" fill="#fff" opacity="0.6"/>
+                    <ellipse cx="18" cy="22" rx="5" ry="3" fill="#0a0a0f"/>
+                </svg>
+            </div>
+            <span class="chrome-tag"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="vertical-align: middle; margin-right: 4px;"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg> Free Chrome Extension</span>
+            <h2>Get Timmy in Your Browser — free</h2>
+            <div class="chrome-specs">
+                <div class="chrome-spec">
+                    <div class="chrome-spec-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                    <span>Time tracking — see exactly where your hours go</span>
+                </div>
+                <div class="chrome-spec">
+                    <div class="chrome-spec-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
+                    <span>Nudge system — Timmy intervenes at intervals you set</span>
+                </div>
+                <div class="chrome-spec">
+                    <div class="chrome-spec-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                    <span>Top 5 dashboard — your most-visited sites, ranked</span>
+                </div>
+            </div>
+            <a href="/download" class="chrome-download-btn">
+                Download Extension — Free
+                <span class="chrome-trust-pill"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 3px;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> No account needed</span>
+            </a>
+            <div class="chrome-install">
+                <button class="chrome-install-toggle" onclick="document.getElementById('install-steps').classList.toggle('open')">
+                    How to install ▾
+                </button>
+                <div class="chrome-install-steps" id="install-steps">
+                    <ol>
+                        <li>Download the extension folder from our <a href="/download" style="color:var(--primary-lt)">download page</a></li>
+                        <li>Open Chrome and go to <strong>chrome://extensions/</strong></li>
+                        <li>Enable "Developer mode" (toggle in top right)</li>
+                        <li>Click "Load unpacked" and select the extension folder</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── DEMO VIDEO ── -->
+    <section class="demo-section">
+        <h2 class="reveal">See Timmy in action.</h2>
+        <div class="demo-layout">
+            <div class="demo-video-frame reveal">
+                <a href="/demo" class="play-btn" aria-label="Play demo"></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── VISION SLIDESHOW ── -->
+    <section class="vision-section">
+        <div class="section-label reveal">The Vision</div>
+        <h2 class="section-heading reveal">What Timmy is becoming.</h2>
+        <div class="slideshow-wrap reveal">
+            <div class="slideshow">
+                <div class="slideshow-track" id="slideshowTrack">
+                    <div class="slide">
+                        <div class="slide-img">
+                            <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                                <rect width="640" height="360" fill="#0d0d18"/>
+                                <text x="320" y="180" text-anchor="middle" font-family="DM Mono, monospace" font-size="14" fill="#7c3aed" opacity="0.5">Accountability Hub</text>
+                                <rect x="200" y="200" width="240" height="80" rx="12" fill="none" stroke="#7c3aed" stroke-width="0.5" opacity="0.3"/>
+                            </svg>
+                        </div>
+                        <p class="slide-caption"><strong>Accountability Hub</strong> — Track partnerships, streaks, and weekly discipline reports. Real accountability, not empty promises.</p>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-img">
+                            <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                                <rect width="640" height="360" fill="#0d0d18"/>
+                                <text x="320" y="180" text-anchor="middle" font-family="DM Mono, monospace" font-size="14" fill="#7c3aed" opacity="0.5">Action Log</text>
+                                <rect x="200" y="200" width="240" height="80" rx="12" fill="none" stroke="#7c3aed" stroke-width="0.5" opacity="0.3"/>
+                            </svg>
+                        </div>
+                        <p class="slide-caption"><strong>Action Log</strong> — Every intervention, every choice, every conscious moment. Your personal history of discipline.</p>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-img">
+                            <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                                <rect width="640" height="360" fill="#0d0d18"/>
+                                <text x="320" y="180" text-anchor="middle" font-family="DM Mono, monospace" font-size="14" fill="#7c3aed" opacity="0.5">Boundaries</text>
+                                <rect x="200" y="200" width="240" height="80" rx="12" fill="none" stroke="#7c3aed" stroke-width="0.5" opacity="0.3"/>
+                            </svg>
+                        </div>
+                        <p class="slide-caption"><strong>Boundaries</strong> — Set the rules, lock them in, forget them. Timmy keeps them for you.</p>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-img">
+                            <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                                <rect width="640" height="360" fill="#0d0d18"/>
+                                <text x="320" y="180" text-anchor="middle" font-family="DM Mono, monospace" font-size="14" fill="#7c3aed" opacity="0.5">Home / Meet Timmy</text>
+                                <rect x="200" y="200" width="240" height="80" rx="12" fill="none" stroke="#7c3aed" stroke-width="0.5" opacity="0.3"/>
+                            </svg>
+                        </div>
+                        <p class="slide-caption"><strong>Home / Meet Timmy</strong> — Your base of operations. See your status, your streak, Timmy's mood.</p>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-img">
+                            <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                                <rect width="640" height="360" fill="#0d0d18"/>
+                                <text x="320" y="180" text-anchor="middle" font-family="DM Mono, monospace" font-size="14" fill="#7c3aed" opacity="0.5">Mind Map</text>
+                                <rect x="200" y="200" width="240" height="80" rx="12" fill="none" stroke="#7c3aed" stroke-width="0.5" opacity="0.3"/>
+                            </svg>
+                        </div>
+                        <p class="slide-caption"><strong>Mind Map</strong> — Visualize your triggers and patterns. Understand yourself before you can change yourself.</p>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-img">
+                            <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                                <rect width="640" height="360" fill="#0d0d18"/>
+                                <text x="320" y="180" text-anchor="middle" font-family="DM Mono, monospace" font-size="14" fill="#7c3aed" opacity="0.5">Protocols</text>
+                                <rect x="200" y="200" width="240" height="80" rx="12" fill="none" stroke="#7c3aed" stroke-width="0.5" opacity="0.3"/>
+                            </svg>
+                        </div>
+                        <p class="slide-caption"><strong>Protocols</strong> — Program your response to triggers. Make decisions now that future-you won't override.</p>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-img">
+                            <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                                <rect width="640" height="360" fill="#0d0d18"/>
+                                <text x="320" y="180" text-anchor="middle" font-family="DM Mono, monospace" font-size="14" fill="#7c3aed" opacity="0.5">Study Hall</text>
+                                <rect x="200" y="200" width="240" height="80" rx="12" fill="none" stroke="#7c3aed" stroke-width="0.5" opacity="0.3"/>
+                            </svg>
+                        </div>
+                        <p class="slide-caption"><strong>Study Hall</strong> — When you mean it. All overrides off. Past-you has full control over present-you.</p>
+                    </div>
+                </div>
+                <div class="slideshow-nav">
+                    <button class="slideshow-arrow" id="slidePrev" aria-label="Previous">←</button>
+                    <div class="slideshow-dots" id="slideDots"></div>
+                    <button class="slideshow-arrow" id="slideNext" aria-label="Next">→</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── QUOTE STRIP ── -->
+    <section class="quote-strip">
+        <div class="quote-list">
+            <div class="quote-item reveal">
+                <p>"I installed a conscience on my laptop."</p>
+            </div>
+            <div class="quote-item reveal">
+                <p>"Timmy stopped me from crashing out. Again."</p>
+            </div>
+            <div class="quote-item reveal">
+                <p>"Timmy doesn't block the site. Timmy blocks the spiral."</p>
+            </div>
+            <div class="quote-item reveal">
+                <p>"Caught me at 2 AM. Didn't judge. Just asked me why."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── WAITLIST ── -->
+    <section class="waitlist-section">
+        <div class="waitlist-gorilla reveal">
+            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" width="80" height="80">
+                <defs>
+                    <radialGradient id="wlFurGrad" cx="50%" cy="35%" r="60%">
+                        <stop offset="0%" stop-color="#3a2e5c"/>
+                        <stop offset="100%" stop-color="#1c1832"/>
+                    </radialGradient>
+                    <filter id="wlEyeGlow">
+                        <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                </defs>
+                <ellipse cx="40" cy="38" rx="30" ry="27" fill="url(#wlFurGrad)"/>
+                <ellipse cx="40" cy="29" rx="17" ry="11" fill="#2a2040" opacity="0.5"/>
+                <ellipse cx="30" cy="33" rx="5.5" ry="6" fill="#c4b5fd" filter="url(#wlEyeGlow)"/>
+                <ellipse cx="50" cy="33" rx="5.5" ry="6" fill="#c4b5fd" filter="url(#wlEyeGlow)"/>
+                <ellipse cx="30" cy="33" rx="2.5" ry="3" fill="#0a0a0f"/>
+                <ellipse cx="50" cy="33" rx="2.5" ry="3" fill="#0a0a0f"/>
+                <ellipse cx="29" cy="31" rx="1" ry="1.2" fill="#fff" opacity="0.5"/>
+                <ellipse cx="49" cy="31" rx="1" ry="1.2" fill="#fff" opacity="0.5"/>
+                <ellipse cx="40" cy="48" rx="12" ry="8" fill="#1c1832"/>
+                <ellipse cx="37" cy="47" rx="2" ry="1.4" fill="#0a0a0f"/>
+                <ellipse cx="43" cy="47" rx="2" ry="1.4" fill="#0a0a0f"/>
+                <ellipse cx="13" cy="34" rx="6" ry="7" fill="#1c1832"/>
+                <ellipse cx="67" cy="34" rx="6" ry="7" fill="#1c1832"/>
+            </svg>
+        </div>
+        <h2 class="reveal">Join the waitlist.</h2>
+        <p class="reveal">Be first to know when Timmy goes live. Early access. No spam.</p>
+        <form class="waitlist-form reveal" id="waitlistForm" action="/api/waitlist" method="POST">
+            <input type="email" name="email" placeholder="you@example.com" required>
+            <input type="hidden" name="source" value="landing_page">
+            <input type="hidden" name="ref" id="waitlistRef" value="">
+            <button type="submit">Join Waitlist</button>
+        </form>
+        <div class="waitlist-success" id="waitlistSuccess">
+            ✦ You're in. Timmy will be in touch.
+        </div>
+    </section>
+
+    <!-- ── EXIT-INTENT OVERLAY ── -->
+    <div class="exit-overlay" id="exitOverlay">
+        <div class="exit-card">
+            <button class="exit-close" id="exitClose" aria-label="Close">✕</button>
+            <div class="exit-gorilla">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+                    <defs>
+                        <radialGradient id="exFurGrad" cx="50%" cy="35%" r="60%">
+                            <stop offset="0%" stop-color="#3a2e5c"/>
+                            <stop offset="100%" stop-color="#1c1832"/>
+                        </radialGradient>
+                        <filter id="exEyeGlow">
+                            <feGaussianBlur stdDeviation="3" result="blur"/>
+                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                    </defs>
+                    <ellipse cx="50" cy="47" rx="38" ry="34" fill="url(#exFurGrad)"/>
+                    <ellipse cx="50" cy="36" rx="22" ry="14" fill="#2a2040" opacity="0.5"/>
+                    <ellipse cx="38" cy="41" rx="7" ry="8" fill="#c4b5fd" filter="url(#exEyeGlow)"/>
+                    <ellipse cx="62" cy="41" rx="7" ry="8" fill="#c4b5fd" filter="url(#exEyeGlow)"/>
+                    <ellipse cx="38" cy="41" rx="3" ry="4" fill="#0a0a0f"/>
+                    <ellipse cx="62" cy="41" rx="3" ry="4" fill="#0a0a0f"/>
+                    <ellipse cx="36.5" cy="38.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.5"/>
+                    <ellipse cx="60.5" cy="38.5" rx="1.5" ry="1.8" fill="#fff" opacity="0.5"/>
+                    <ellipse cx="50" cy="60" rx="15" ry="10" fill="#1c1832"/>
+                    <ellipse cx="47" cy="59" rx="2.5" ry="1.7" fill="#0a0a0f"/>
+                    <ellipse cx="53" cy="59" rx="2.5" ry="1.7" fill="#0a0a0f"/>
+                    <ellipse cx="16" cy="42" rx="8" ry="9" fill="#1c1832"/>
+                    <ellipse cx="84" cy="42" rx="8" ry="9" fill="#1c1832"/>
+                </svg>
+            </div>
+            <h3>Before you go — meet Timmy.</h3>
+            <p>Timmy keeps watch so you don't have to spiral. Join the waitlist and be first to experience it.</p>
+            <form class="waitlist-form" id="exitWaitlistForm">
+                <input type="email" name="email" placeholder="you@example.com" required>
+                <input type="hidden" name="source" value="exit_intent">
+                <button type="submit">Join Waitlist</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ── BOTTOM NAV (from bottom-nav.css) ── -->
+    <nav class="bottom-nav" aria-label="App navigation">
+        <div class="bottom-nav-brand">
+            <div class="bottom-nav-brand-icon"></div>
+            <div>
+                <div class="bottom-nav-brand-text">Sturdy</div>
+                <div class="bottom-nav-brand-sub">v4.0.0</div>
+            </div>
+        </div>
+        <div class="bottom-nav-tabs">
+            <a href="/" class="bottom-nav-tab active">
+                <span class="bottom-nav-tab-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+                <span class="bottom-nav-tab-label">Dashboard</span>
+            </a>
+        </div>
+        <div class="bottom-nav-status">
+            <div class="bottom-nav-dot"></div>
+            <span class="bottom-nav-version">Always On</span>
+        </div>
+    </nav>
+
+    <!-- ── STUDY HALL WIDGET (from bottom-nav.css) ── -->
+    <div class="study-hall-widget">
+        <div class="study-hall-header">
+            <span class="study-hall-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 15h8M9 9h.01M15 9h.01"/></svg></span>
+            <span class="study-hall-label">STUDY HALL</span>
+            <span class="study-hall-info-icon">?</span>
+        </div>
+        <div class="study-hall-fact" id="studyHallFact"></div>
+        <div class="study-hall-countdown" id="studyHallCountdown">Ends in 2h 14m 32s</div>
+        <div class="study-hall-progress">
+            <div class="study-hall-progress-fill"></div>
+        </div>
+        <div class="study-hall-stats">
+            <div class="study-hall-stat">
+                <div class="study-hall-stat-value" id="studyHallStreak">27</div>
+                <div class="study-hall-stat-label">day streak</div>
+            </div>
+            <div class="study-hall-stat">
+                <div class="study-hall-stat-value" id="presenceCount">—</div>
+                <div class="study-hall-stat-label">studying now</div>
+            </div>
+        </div>
+        <a href="/" class="study-hall-cta">Enter Study Hall</a>
+    </div>
+
+    <!-- ── WEEKLY LEADERBOARD ── -->
+    <section class="leaderboard-section reveal" id="leaderboard">
+      <div class="leaderboard-card">
+        <div class="leaderboard-header">
+          <span class="leaderboard-trophy">🏆</span>
+          <span class="leaderboard-title">Top Studiers This Week</span>
+        </div>
+        <div class="leaderboard-list" id="leaderboardList">
+          <div class="leaderboard-empty">Loading...</div>
+        </div>
+        <div class="leaderboard-footer">Updated every 5 minutes</div>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <div class="footer-brand">
+            <span>Sturdy</span>
+            <span style="color: var(--text-3)">·</span>
+            <span style="color: var(--text-3); font-size: 0.78rem">Built by Philippe Tapsoba</span>
+        </div>
+        <div class="footer-links">
+            <a href="/demo" class="footer-link">Demo</a>
+            <a href="/blog" class="footer-link">Blog</a>
+            <a href="https://twitter.com/sturdybuddy" target="_blank" rel="noopener" class="footer-link">@sturdybuddy</a>
+            <a href="/download" class="footer-link">Early Access</a>
+            <a href="https://buymeacoffee.com/sob4musicu" target="_blank" rel="noopener" class="footer-link">☕ Buy Me a Coffee</a>
+        </div>
+    </footer>
+
+    <script>
+        // ── MAINTENANCE BANNER DISMISS ──
+        (function() {
+            var banner = document.getElementById('maintBanner');
+            var btn = document.getElementById('maintBannerDismiss');
+            if (!banner || !btn) return;
+            if (localStorage.getItem('maintBannerDismissed') === '1') {
+                banner.classList.add('hidden');
+            }
+            btn.addEventListener('click', function() {
+                banner.classList.add('hidden');
+                localStorage.setItem('maintBannerDismissed', '1');
+            });
+        })();
+
+        // ── SCROLL REVEAL ──
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ── PROGRESS BAR ANIMATION ──
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fill = entry.target.querySelector('.progress-bar-fill');
+                    if (fill && !fill.dataset.animated) {
+                        fill.dataset.animated = 'true';
+                        const target = parseInt(fill.dataset.target) || 0;
+                        setTimeout(() => {
+                            fill.style.width = target + '%';
+                        }, 300);
+                    }
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.progress-wrap').forEach(el => progressObserver.observe(el));
+
+        // ── RUTHLESS COUNTDOWN (renamed Study Hall) ──
+        function updateStudyHallCountdown() {
+            const el = document.getElementById('studyHallCountdown');
+            if (!el) return;
+            // Demo countdown from 2:14:32 and counting down
+            const now = Date.now();
+            const start = new Date();
+            start.setHours(22, 14, 32, 0);
+            if (now > start) start.setDate(start.getDate() + 1);
+            const diff = start - now;
+            const h = Math.floor(diff / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+            el.textContent = `Ends in ${h}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
+        }
+        setInterval(updateStudyHallCountdown, 1000);
+        updateStudyHallCountdown();
+
+        // ── LIVE PRESENCE HEARTBEAT ──
+        const STUDY_HALL_FACTS = [
+            'Task switching has a brain tax. Stay in the room.',
+            'Tiny breaks protect deep focus.',
+            'Spacing beats cramming.',
+            'Retrieval beats rereading.',
+            'Music can turn mood into momentum.',
+            'Moderate sound can unlock creativity.',
+        ];
+
+        function getOrCreateSessionId() {
+            let sid = localStorage.getItem('sturdy_session_id');
+            if (!sid) {
+                sid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                    const r = Math.random() * 16 | 0;
+                    const v = c === 'x' ? r : (r & 0x3 | 0x8);
+                    return v.toString(16);
+                });
+                localStorage.setItem('sturdy_session_id', sid);
+            }
+            return sid;
+        }
+
+        function updatePresenceCount(count) {
+            const el = document.getElementById('presenceCount');
+            if (!el) return;
+            if (count === 0) {
+                el.textContent = 'Be the first';
+            } else if (count === 1) {
+                el.textContent = '1 studying now';
+            } else {
+                el.textContent = count + ' studying now';
+            }
+        }
+
+        async function fetchPresenceCount() {
+            try {
+                const res = await fetch('/api/presence/study-hall');
+                if (!res.ok) throw new Error('non-200');
+                const data = await res.json();
+                updatePresenceCount(data.count);
+            } catch {
+                updatePresenceCount(0);
+            }
+        }
+
+        async function sendHeartbeat() {
+            try {
+                const sessionId = getOrCreateSessionId();
+                await fetch('/api/presence/heartbeat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ page: 'study-hall', sessionId })
+                });
+            } catch {
+                // fail silently
+            }
+        }
+
+        // Initialize: set random fact, start presence heartbeat
+        (function initPresence() {
+            // Random fact on page load
+            const factEl = document.getElementById('studyHallFact');
+            if (factEl) {
+                const fact = STUDY_HALL_FACTS[Math.floor(Math.random() * STUDY_HALL_FACTS.length)];
+                factEl.textContent = fact;
+            }
+            // Initial fetch
+            fetchPresenceCount();
+            // Send first heartbeat
+            sendHeartbeat();
+            // Poll every 30 seconds
+            setInterval(() => { fetchPresenceCount(); sendHeartbeat(); }, 30000);
+        })();
+
+        // ── SLIDESHOW ──
+        const track = document.getElementById('slideshowTrack');
+        const dotsContainer = document.getElementById('slideDots');
+        let currentSlide = 0;
+        let autoAdvance;
+        const SLIDE_COUNT = 7;
+
+        // Build dots
+        for (let i = 0; i < SLIDE_COUNT; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'slideshow-dot' + (i === 0 ? ' active' : '');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        }
+
+        function goToSlide(n) {
+            currentSlide = (n + SLIDE_COUNT) % SLIDE_COUNT;
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            document.querySelectorAll('.slideshow-dot').forEach((d, i) => {
+                d.classList.toggle('active', i === currentSlide);
+            });
+            resetAutoAdvance();
+        }
+
+        function resetAutoAdvance() {
+            clearInterval(autoAdvance);
+            autoAdvance = setInterval(() => goToSlide(currentSlide + 1), 5000);
+        }
+
+        document.getElementById('slidePrev').addEventListener('click', () => goToSlide(currentSlide - 1));
+        document.getElementById('slideNext').addEventListener('click', () => goToSlide(currentSlide + 1));
+        resetAutoAdvance();
+
+        // ── WAITLIST FORM ──
+        function handleWaitlistSubmit(form, successEl) {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const formData = new FormData(form);
+                const body = {};
+                formData.forEach((v, k) => body[k] = v);
+                try {
+                    const res = await fetch('/api/waitlist', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(body)
+                    });
+                    if (res.ok) {
+                        form.style.display = 'none';
+                        successEl.style.display = 'block';
+                        // Close exit overlay if this is from there
+                        const overlay = document.getElementById('exitOverlay');
+                        if (overlay) overlay.classList.remove('open');
+                    }
+                } catch (err) {
+                    console.error('Waitlist submit error:', err);
+                }
+            });
+        }
+
+        handleWaitlistSubmit(document.getElementById('waitlistForm'), document.getElementById('waitlistSuccess'));
+        handleWaitlistSubmit(document.getElementById('exitWaitlistForm'), document.getElementById('waitlistSuccess'));
+
+        // Populate ref from URL
+        const refEl = document.getElementById('waitlistRef');
+        if (refEl) {
+            const params = new URLSearchParams(window.location.search);
+            refEl.value = params.get('ref') || '';
+        }
+
+        // ── EXIT INTENT ──
+        const overlay = document.getElementById('exitOverlay');
+        const exitClose = document.getElementById('exitClose');
+        let exitShown = false;
+        let exitDelay = 5000;
+
+        function showExit() {
+            if (exitShown) return;
+            exitShown = true;
+            overlay.classList.add('open');
+        }
+
+        // Mouse leave (desktop)
+        document.addEventListener('mouseleave', (e) => {
+            if (e.clientY <= 0) setTimeout(showExit, exitDelay);
+        });
+
+        // Fast scroll up (mobile)
+        let lastScroll = 0;
+        let fastUpCount = 0;
+        window.addEventListener('scroll', () => {
+            const current = window.scrollY;
+            if (current < lastScroll && lastScroll > 300) {
+                fastUpCount++;
+                if (fastUpCount >= 3) setTimeout(showExit, exitDelay);
+            } else {
+                fastUpCount = 0;
+            }
+            lastScroll = current;
+        });
+
+        // Close button
+        if (exitClose) {
+            exitClose.addEventListener('click', () => overlay.classList.remove('open'));
+        }
+
+        // Overlay click outside to close
+        if (overlay) {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) overlay.classList.remove('open');
+            });
+        }
+
+        // Only show once per session
+        if (sessionStorage.getItem('exitShown')) exitShown = true;
+        overlay.addEventListener('transitionend', () => {
+            if (!overlay.classList.contains('open')) sessionStorage.setItem('exitShown', '1');
+        });
+    </script>
+
+    <script>
+    let authUserLanding = null;
+
+    function pollAuthLanding() {
+        fetch('/auth/me')
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+                authUserLanding = d.user;
+                renderAuthWidgetLanding();
+            })
+            .catch(function() {
+                authUserLanding = null;
+                renderAuthWidgetLanding();
+            });
+    }
+
+    function renderAuthWidgetLanding() {
+        var el = document.getElementById('auth-widget-landing');
+        if (!el) return;
+        if (!authUserLanding) {
+            el.innerHTML = '<a href="/login?mode=signin" class="nav-link" style="display:inline-flex;align-items:center;">Sign in</a>';
+        } else {
+            var avatarHtml = authUserLanding.avatar
+                ? '<img class="account-avatar" src="' + authUserLanding.avatar + '" alt="">'
+                : '';
+            el.innerHTML = '<div class="account-dropdown" data-account-dropdown>' +
+                '<button class="account-trigger" type="button" data-account-trigger>' +
+                avatarHtml +
+                '<span>' + (authUserLanding.name || 'My Account') + '</span>' +
+                '<span aria-hidden="true">&#9662;</span>' +
+                '</button>' +
+                '<div class="account-menu" data-account-menu hidden>' +
+                '<a href="/account">My Account</a>' +
+                '<a href="#" onclick="signOutLanding();return false;">Sign out</a>' +
+                '</div></div>';
+        }
+    }
+
+    function signOutLanding() {
+        fetch('/auth/logout', { method: 'POST' }).then(function() {
+            authUserLanding = null;
+            renderAuthWidgetLanding();
+        });
+    }
+
+    document.addEventListener('click', function(event) {
+        var dropdown = document.querySelector('[data-account-dropdown]');
+        if (!dropdown) return;
+        var trigger = dropdown.querySelector('[data-account-trigger]');
+        var menu = dropdown.querySelector('[data-account-menu]');
+        if (trigger && trigger.contains(event.target)) { menu.hidden = !menu.hidden; return; }
+        if (!dropdown.contains(event.target)) { menu.hidden = true; }
+    });
+
+    pollAuthLanding();
+    </script>
+
+    <script>
+    // ── WEEKLY LEADERBOARD ──
+    var COUNTRY_FLAGS = {
+        US: '🇺🇸', FR: '🇫🇷', GB: '🇬🇧', DE: '🇩🇪', JP: '🇯🇵', CA: '🇨🇦',
+        AU: '🇦🇺', BR: '🇧🇷', IN: '🇮🇳', ES: '🇪🇸', IT: '🇮🇹', NL: '🇳🇱',
+        SE: '🇸🇪', NO: '🇳🇴', DK: '🇩🇰', FI: '🇫🇮', PL: '🇵🇱', RU: '🇷🇺',
+        KR: '🇰🇷', CN: '🇨🇳', TW: '🇹🇼', MX: '🇲🇽', AR: '🇦🇷', ZA: '🇿🇦'
+    };
+
+    function flagForCountry(code) {
+        return COUNTRY_FLAGS[(code || '').toUpperCase()] || '';
+    }
+
+    function escapeHtml(str) {
+        var div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+
+    async function loadLeaderboard() {
+        var list = document.getElementById('leaderboardList');
+        if (!list) return;
+        try {
+            var res = await fetch('/api/leaderboard/weekly');
+            if (!res.ok) throw new Error('non-200');
+            var data = await res.json();
+            if (!data || data.length === 0) {
+                list.innerHTML = '<div class="leaderboard-empty">No activity yet this week. Be the first.</div>';
+                return;
+            }
+            list.innerHTML = data.map(function(entry) {
+                var rank = entry.rank;
+                var rankClass = rank <= 3 ? ' rank-' + rank : '';
+                var flag = (entry.country && entry.show_country_in_chat) ? flagForCountry(entry.country) : '';
+                var streak = entry.streak_count > 1 ? '<span class="leaderboard-streak">🔥' + entry.streak_count + '</span>' : '';
+                var name = escapeHtml(entry.full_name || 'Anonymous');
+                var msgCount = entry.message_count + (entry.message_count === 1 ? ' message' : ' messages');
+                return '<div class="leaderboard-row' + rankClass + '">' +
+                    '<span class="leaderboard-rank">#' + rank + '</span>' +
+                    (flag ? '<span class="leaderboard-flag">' + flag + '</span>' : '') +
+                    '<span class="leaderboard-name">' + name + '</span>' +
+                    streak +
+                    '<span class="leaderboard-count">' + msgCount + '</span>' +
+                    '</div>';
+            }).join('<div class="leaderboard-divider"></div>');
+        } catch (e) {
+            list.innerHTML = '<div class="leaderboard-empty">No activity yet this week. Be the first.</div>';
+        }
+    }
+
+    loadLeaderboard();
+    </script>
+</body>
+</html>

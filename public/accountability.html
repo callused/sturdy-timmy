@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accountability — Sturdy</title>
+    <meta name="description" content="Stay honest when motivation fades. Partner check-ins, weekly reports, proof of work, and streak tracking.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sturdybuddy.com/accountability">
+
+    <meta property="og:title" content="Accountability — Sturdy">
+    <meta property="og:description" content="Stay honest when motivation fades.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sturdybuddy.com/accountability">
+    <meta property="og:image" content="https://sturdybuddy.com/og-image.svg">
+
+    <meta name="theme-color" content="#7c3aed">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="/icons/icon-192.svg">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%230a0a0f'/><circle cx='11' cy='13' r='2.5' fill='%237c3aed'/><circle cx='21' cy='13' r='2.5' fill='%237c3aed'/><path d='M10 20 Q16 24 22 20' stroke='%237c3aed' stroke-width='2' fill='none' stroke-linecap='round'/></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/premium-dark.css">
+    <link rel="stylesheet" href="/css/bottom-nav.css">
+    <link rel="stylesheet" href="/css/design-system.css">
+
+    <style>
+        /* ── RESET & BASE ── */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Syne', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #0d1117 50%, #0a0e1a 100%);
+            background-attachment: fixed;
+            color: #f0f0f8;
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        /* Grid overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(124,58,237,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124,58,237,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Grain */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.35;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 200;
+            padding: 0 40px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(10,10,15,0.82);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 34px; height: 34px;
+            border-radius: 8px;
+            background: #0f0f19;
+            border: 1px solid rgba(124,58,237,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 12px rgba(124,58,237,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-logo-icon::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+            background: conic-gradient(from 0deg, #7c3aed, #6366f1, #a78bfa, #7c3aed);
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='12' cy='13' r='1.8' fill='%23000'/%3E%3Ccircle cx='20' cy='13' r='1.8' fill='%23000'/%3E%3Cpath d='M11 19 Q16 22 21 19' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='12' cy='13' r='1.8' fill='%23000'/%3E%3Ccircle cx='20' cy='13' r='1.8' fill='%23000'/%3E%3Cpath d='M11 19 Q16 22 21 19' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+            animation: iconRingSpin 6s linear infinite;
+        }
+
+        @keyframes iconRingSpin { to { transform: rotate(360deg); } }
+
+        .nav-logo-wordmark {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f0f0f8;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            padding: 8px 16px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #9ca3af;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #f0f0f8;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .nav-cta {
+            padding: 10px 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+            border: none;
+            border-radius: 12px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 16px rgba(124,58,237,0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 24px rgba(124,58,237,0.45);
+        }
+
+        /* ── BREADCRUMB ── */
+        .breadcrumb {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 40px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+        }
+
+        .hero-sub-text {
+            font-family: 'DM Mono', monospace;
+            font-size: 1rem;
+            color: #94a3b8;
+            margin-top: 12px;
+            margin-bottom: 24px;
+        }
+
+        .hero-tagline {
+            font-size: 1.05rem;
+            color: #a78bfa;
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .hero-tagline .highlight {
+            color: #c4b5fd;
+            font-weight: 600;
+        }
+
+        /* ── CARDS GRID ── */
+        .cards-section {
+            padding: 40px 40px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid { grid-template-columns: 1fr; }
+            nav { padding: 0 20px; }
+            nav .nav-links { display: none; }
+            .cards-section { padding: 40px 20px 60px; }
+            .hero { padding: 100px 20px 60px; }
+        }
+
+        /* ── FEATURE CARD ── */
+        .feature-card {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .feature-card .icon-wrap {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(124, 58, 237, 0.12);
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+        }
+
+        .feature-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f0f0f8;
+        }
+
+        .feature-card p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            line-height: 1.65;
+        }
+
+        /* ── MOCKUP SECTION ── */
+        .mockup-section {
+            padding: 40px 40px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mockup-inner {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .mockup-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            color: #7c3aed;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .mockup-frame {
+            background: rgba(12, 12, 24, 0.85);
+            border: 1px solid rgba(124,58,237,0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(124,58,237,0.12), 0 8px 32px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .mockup-frame::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(124,58,237,0.4), transparent);
+        }
+
+        .mockup-topbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: rgba(15,15,26,0.9);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .mockup-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .mockup-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .mockup-dot.red { background: rgba(239,68,68,0.6); }
+        .mockup-dot.amber { background: rgba(245,158,11,0.6); }
+        .mockup-dot.green { background: rgba(34,197,94,0.6); }
+
+        .mockup-url {
+            flex: 1;
+            text-align: center;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            color: #64748b;
+        }
+
+        .mockup-body {
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .mockup-body { grid-template-columns: 1fr; }
+        }
+
+        /* Score card */
+        .score-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .score-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .score-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .score-bar-track {
+            height: 4px;
+            background: rgba(124,58,237,0.15);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            width: 87%;
+            background: linear-gradient(90deg, #7c3aed, #6366f1);
+            border-radius: 2px;
+        }
+
+        .score-sub {
+            font-size: 0.72rem;
+            color: #64748b;
+        }
+
+        /* Streak card */
+        .streak-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .streak-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .streak-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .streak-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .streak-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #f0f0f8;
+            line-height: 1;
+        }
+
+        .streak-days {
+            font-size: 0.72rem;
+            color: #64748b;
+        }
+
+        /* Partner panel */
+        .partner-panel {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .partner-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .partner-empty {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px dashed rgba(124,58,237,0.2);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .partner-empty-text {
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+
+        .partner-assign-btn {
+            padding: 6px 12px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #a78bfa;
+            background: rgba(124,58,237,0.1);
+            border: 1px solid rgba(124,58,237,0.25);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Report table */
+        .report-table {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 20px;
+            grid-column: 1 / -1;
+        }
+
+        .report-title {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+        }
+
+        .report-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .report-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .report-metric {
+            font-size: 0.82rem;
+            color: #94a3b8;
+        }
+
+        .report-value {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.78rem;
+            color: #a78bfa;
+            font-weight: 500;
+        }
+
+        /* ── CTA SECTION ── */
+        .cta-section {
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-tagline {
+            font-size: 1.05rem;
+            color: #94a3b8;
+            max-width: 440px;
+            margin: 0 auto 32px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            padding: 14px 28px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+            border: none;
+            border-radius: 12px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 24px rgba(124,58,237,0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(124,58,237,0.5);
+        }
+
+        .btn-ghost {
+            padding: 14px 28px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #9ca3af;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-ghost:hover {
+            color: #f0f0f8;
+            border-color: rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.04);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            padding: 32px 40px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-link {
+            font-size: 0.82rem;
+            color: #64748b;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-link:hover { color: #9ca3af; }
+    </style>
+</head>
+<body>
+
+    <!-- ── NAV ── -->
+    <nav>
+        <a href="/" class="nav-logo">
+            <div class="nav-logo-icon">
+                <svg viewBox="0 0 32 32" width="18" height="18" fill="none">
+                    <circle cx="16" cy="15" r="13" fill="#1c1832"/>
+                    <circle cx="16" cy="15" r="10" fill="url(#navGorillaGrad2)"/>
+                    <ellipse cx="12" cy="14" rx="3.5" ry="4" fill="#c4b5fd" opacity="0.9"/>
+                    <ellipse cx="20" cy="14" rx="3.5" ry="4" fill="#c4b5fd" opacity="0.9"/>
+                    <ellipse cx="11.5" cy="12.5" rx="1.2" ry="1.5" fill="#fff" opacity="0.7"/>
+                    <ellipse cx="19.5" cy="12.5" rx="1.2" ry="1.5" fill="#fff" opacity="0.7"/>
+                    <ellipse cx="16" cy="20" rx="5" ry="3" fill="#0e0c1a"/>
+                    <path d="M13 22 Q16 24.5 19 22" stroke="#c4b5fd" stroke-width="0.8" fill="none" opacity="0.3"/>
+                    <defs>
+                        <radialGradient id="navGorillaGrad2" cx="50%" cy="40%">
+                            <stop offset="0%" stop-color="#322a4d"/>
+                            <stop offset="100%" stop-color="#1c1832"/>
+                        </radialGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="nav-logo-wordmark">Sturdy</span>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/app" class="nav-link">App</a>
+            <a href="/boundaries" class="nav-link">Boundaries</a>
+            <a href="#" class="nav-link" style="opacity: 0.5; cursor: default;">Protocols</a>
+            <a href="/accountability" class="nav-link active">Accountability</a>
+            <a href="#" class="nav-link" style="opacity: 0.5; cursor: default;">Action Log</a>
+            <a href="/mind-map" class="nav-link">Mind Map</a>
+            <a href="/demo" class="nav-link">Demo</a>
+            <a href="/blog" class="nav-link">Blog</a>
+            <a href="/download" class="nav-link">Early Access</a>
+            <a href="/app" class="nav-cta">Open Timmy Lite →</a>
+        </div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="breadcrumb reveal">Features / Accountability</div>
+            <h1 class="gradient-headline reveal">Accountability</h1>
+            <p class="hero-sub-text reveal">Stay honest when motivation fades.</p>
+            <p class="hero-tagline reveal">
+                <span class="highlight">Discipline is easier when it's public.</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- ── FEATURE CARDS ── -->
+    <section class="cards-section">
+        <div class="cards-grid">
+            <!-- Card 1: Partner check-ins -->
+            <div class="card-glass feature-card reveal">
+                <div class="icon-wrap">
+                    <svg data-lucide="users" width="20" height="20" stroke-width="1.5" stroke="#a78bfa" fill="none" style="width:20px;height:20px;"></svg>
+                </div>
+                <h3>Partner check-ins</h3>
+                <p>A real person who asks the hard questions. Weekly check-ins keep you honest.</p>
+            </div>
+
+            <!-- Card 2: Weekly reports -->
+            <div class="card-glass feature-card reveal">
+                <div class="icon-wrap">
+                    <svg data-lucide="file-bar-chart" width="20" height="20" stroke-width="1.5" stroke="#a78bfa" fill="none" style="width:20px;height:20px;"></svg>
+                </div>
+                <h3>Weekly reports</h3>
+                <p>A full breakdown: focus time, boundaries broken, streaks held, wins.</p>
+            </div>
+
+            <!-- Card 3: Proof of work -->
+            <div class="card-glass feature-card reveal">
+                <div class="icon-wrap">
+                    <svg data-lucide="check-square" width="20" height="20" stroke-width="1.5" stroke="#a78bfa" fill="none" style="width:20px;height:20px;"></svg>
+                </div>
+                <h3>Proof of work</h3>
+                <p>Show what you actually did. Not what you planned. What you did.</p>
+            </div>
+
+            <!-- Card 4: Streak tracking -->
+            <div class="card-glass feature-card reveal">
+                <div class="icon-wrap">
+                    <svg data-lucide="flame" width="20" height="20" stroke-width="1.5" stroke="#a78bfa" fill="none" style="width:20px;height:20px;"></svg>
+                </div>
+                <h3>Streak tracking</h3>
+                <p>Every day you hold the line. Consecutive. Visible. Unbroken.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── DASHBOARD MOCKUP ── -->
+    <section class="mockup-section">
+        <div class="mockup-inner">
+            <div class="mockup-label reveal">What it looks like in action</div>
+            <div class="mockup-frame reveal panel-glow">
+                <div class="mockup-topbar">
+                    <div class="mockup-dots">
+                        <div class="mockup-dot red"></div>
+                        <div class="mockup-dot amber"></div>
+                        <div class="mockup-dot green"></div>
+                    </div>
+                    <div class="mockup-url">sturdy.app/accountability</div>
+                </div>
+                <div class="mockup-body">
+                    <!-- Score card -->
+                    <div class="score-card">
+                        <div class="score-label">Compliance Score</div>
+                        <div class="score-value">87%</div>
+                        <div class="score-bar-track">
+                            <div class="score-bar-fill"></div>
+                        </div>
+                        <div class="score-sub">13% below target — keep pushing</div>
+                    </div>
+
+                    <!-- Streak card -->
+                    <div class="streak-card">
+                        <div class="streak-header">
+                            <div class="streak-icon">
+                                <svg data-lucide="flame" width="20" height="20" stroke-width="1.5" stroke="#f59e0b" fill="none" style="width:20px;height:20px;"></svg>
+                            </div>
+                            <div class="streak-label">Streak</div>
+                        </div>
+                        <div class="streak-value">12</div>
+                        <div class="streak-days">days — longest: 23</div>
+                    </div>
+
+                    <!-- Partner panel -->
+                    <div class="partner-panel">
+                        <div class="partner-label">Accountability Partner</div>
+                        <div class="partner-empty">
+                            <svg data-lucide="users" width="20" height="20" stroke-width="1.5" stroke="#64748b" fill="none" style="width:20px;height:20px;"></svg>
+                            <span class="partner-empty-text">No partner assigned yet</span>
+                        </div>
+                        <button class="partner-assign-btn">Assign Partner</button>
+                    </div>
+
+                    <!-- Weekly report summary -->
+                    <div class="report-table">
+                        <div class="report-title">Weekly Report — Jun 16–22</div>
+                        <div class="report-row">
+                            <span class="report-metric">Focus time</span>
+                            <span class="report-value">31.4 hrs</span>
+                        </div>
+                        <div class="report-row">
+                            <span class="report-metric">Boundaries broken</span>
+                            <span class="report-value">4</span>
+                        </div>
+                        <div class="report-row">
+                            <span class="report-metric">Streaks held</span>
+                            <span class="report-value">6 / 7</span>
+                        </div>
+                        <div class="report-row">
+                            <span class="report-metric">Wins logged</span>
+                            <span class="report-value">9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── BOTTOM CTA ── -->
+    <section class="cta-section">
+        <p class="cta-tagline reveal">Accountability turns good intentions into real results.</p>
+        <div class="cta-buttons reveal">
+            <a href="/app" class="btn-primary">Enable Accountability</a>
+            <a href="/" class="btn-ghost">← Back to Features</a>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <div class="footer-brand">
+            <span>Sturdy</span>
+            <span style="color: #64748b; font-family:'DM Mono',monospace; font-size:0.7rem">Discipline. System. Freedom.</span>
+        </div>
+        <div class="footer-links">
+            <a href="/" class="footer-link">Home</a>
+            <a href="/demo" class="footer-link">Demo</a>
+            <a href="/blog" class="footer-link">Blog</a>
+            <a href="/download" class="footer-link">Early Access</a>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Scroll reveal
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>

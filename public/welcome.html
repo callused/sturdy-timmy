@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You're In — Sturdy</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#080810">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/premium-dark.css">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0a0a0f;
+            --bg-card: rgba(15,15,25,0.65);
+            --bg-raised: rgba(22,22,40,0.7);
+            --amber: #7c3aed;
+            --amber-dim: rgba(124,58,237,0.12);
+            --amber-border: rgba(124,58,237,0.22);
+            --green: #22c55e;
+            --green-dim: rgba(34,197,94,0.10);
+            --green-border: rgba(34,197,94,0.22);
+            --text: #f0f0f8;
+            --text-2: #9ca3af;
+            --text-3: #6b7280;
+            --border: rgba(255,255,255,0.06);
+        }
+
+        body {
+            font-family: 'Syne', system-ui, sans-serif;
+            background: var(--bg);
+            background-image: linear-gradient(135deg, #0a0a0f 0%, #0d1117 50%, #0a0e1a 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        /* Subtle ambient glow */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(ellipse, rgba(124,58,237,0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .welcome-wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Timmy celebrating — bouncing animation */
+        .timmy-celebrate {
+            display: inline-block;
+            width: 96px;
+            height: 96px;
+            position: relative;
+            margin: 0 auto 28px;
+            animation: timmyBounce 1.8s ease-in-out infinite;
+        }
+
+        @keyframes timmyBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            30%       { transform: translateY(-12px) scale(1.05); }
+            60%       { transform: translateY(-4px) scale(1.02); }
+        }
+
+        .timmy-body {
+            width: 96px;
+            height: 90px;
+            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 60%, #3b82f6 100%);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 30px rgba(124,58,237,0.3);
+        }
+
+        /* Eyes — happy/celebrating */
+        .timmy-eye {
+            width: 11px;
+            height: 7px;
+            border-bottom: 2.5px solid #0a0a12;
+            border-radius: 50% 50% 0 0;
+            position: absolute;
+            top: 36%;
+        }
+        .timmy-eye.left  { left: 27%; }
+        .timmy-eye.right { right: 27%; }
+
+        /* Cheek blushes */
+        .timmy-cheek {
+            width: 16px;
+            height: 9px;
+            background: rgba(255,120,80,0.35);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+        }
+        .timmy-cheek.left  { left: 12%; }
+        .timmy-cheek.right { right: 12%; }
+
+        /* Big smile */
+        .timmy-mouth-happy {
+            width: 24px;
+            height: 0;
+            border-bottom: 3px solid #0a0a12;
+            border-radius: 0 0 50% 50%;
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Stars / confetti effect */
+        .timmy-stars {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            animation: starsPop 1.8s ease-in-out infinite;
+            white-space: nowrap;
+        }
+        @keyframes starsPop {
+            0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0) scale(0.9); }
+            30%       { opacity: 1;   transform: translateX(-50%) translateY(-8px) scale(1.1); }
+        }
+
+        /* Confirmation badge */
+        .confirm-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--green-dim);
+            border: 1px solid var(--green-border);
+            color: var(--green);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 6vw, 2.8rem);
+            font-weight: 800;
+            color: #f0f0f8;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .welcome-sub {
+            font-size: 1.05rem;
+            color: var(--text-2);
+            line-height: 1.6;
+            margin-bottom: 36px;
+        }
+
+        /* What's next card */
+        .next-card {
+            background: rgba(15,15,25,0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 24px 24px 20px;
+            text-align: left;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.04);
+        }
+
+        .next-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 16px;
+        }
+
+        .next-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .next-item:last-child { border-bottom: none; }
+
+        .next-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(22,22,40,0.7);
+            border: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .next-text { flex: 1; }
+        .next-label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+        .next-desc {
+            font-size: 0.78rem;
+            color: var(--text-2);
+            line-height: 1.4;
+        }
+        .next-desc a {
+            color: #8b5cf6;
+            text-decoration: none;
+        }
+        .next-desc a:hover { text-decoration: underline; }
+
+        /* Share section */
+        .share-section {
+            background: rgba(124,58,237,0.08);
+            border: 1px solid rgba(124,58,237,0.22);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .share-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(124,58,237,0.7);
+            margin-bottom: 6px;
+        }
+
+        .share-headline {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #8b5cf6;
+            margin-bottom: 4px;
+        }
+
+        .share-desc {
+            font-size: 0.8rem;
+            color: var(--text-2);
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .share-link-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.15s;
+        }
+        .share-btn:hover { opacity: 0.85; }
+
+        .share-btn-twitter {
+            background: #18181f;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text);
+        }
+
+        .share-btn-copy {
+            background: #18181f;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text);
+        }
+        .share-btn-copy.copied {
+            border-color: var(--green-border);
+            color: var(--green);
+        }
+
+        /* Blog CTA */
+        .blog-section {
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .blog-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 12px;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .blog-card {
+            display: block;
+            background: rgba(15,15,25,0.65);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
+            padding: 14px 14px 12px;
+            text-decoration: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .blog-card:hover {
+            border-color: rgba(124,58,237,0.3);
+            box-shadow: 0 4px 16px rgba(124,58,237,0.1);
+        }
+
+        .blog-card-title {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        .blog-card-arrow {
+            font-size: 0.75rem;
+            color: var(--text-3);
+        }
+
+        .footer-nav {
+            font-size: 0.78rem;
+            color: var(--text-3);
+        }
+        .footer-nav a {
+            color: var(--text-3);
+            text-decoration: none;
+            margin: 0 8px;
+        }
+        .footer-nav a:hover { color: var(--text-2); }
+
+        /* Welcome-back state (hidden by default) */
+        .welcome-back-note {
+            display: none;
+            background: rgba(15,15,25,0.65);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-size: 0.85rem;
+            color: var(--text-2);
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        @media (max-width: 480px) {
+            .blog-grid { grid-template-columns: 1fr; }
+            .share-link-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="welcome-wrap">
+
+    <!-- Timmy celebrating -->
+    <div class="timmy-celebrate" aria-hidden="true">
+        <div class="timmy-stars">✨ ⭐ ✨</div>
+        <div class="timmy-body">
+            <div class="timmy-eye left"></div>
+            <div class="timmy-eye right"></div>
+            <div class="timmy-cheek left"></div>
+            <div class="timmy-cheek right"></div>
+            <div class="timmy-mouth-happy"></div>
+        </div>
+    </div>
+
+    <!-- Welcome-back note (shown when returning) -->
+    <div class="welcome-back-note" id="welcome-back-note">
+        👋 Welcome back. You're still on the list — Timmy hasn't forgotten.
+    </div>
+
+    <!-- Confirm badge -->
+    <div class="confirm-badge">
+        ✓ You're in
+    </div>
+
+    <h1 id="welcome-headline">You're in.<br>Timmy will remember this.</h1>
+
+    <p class="welcome-sub" id="welcome-sub">Check your email — there's a note from Timmy.<br>The desktop app is on the way.</p>
+
+    <!-- What happens next -->
+    <div class="next-card">
+        <div class="next-title">What happens next</div>
+
+        <div class="next-item">
+            <div class="next-icon">📬</div>
+            <div class="next-text">
+                <div class="next-label">Welcome email incoming</div>
+                <div class="next-desc">Check your inbox. Timmy introduced himself and left a link to the demo in case you want to go again.</div>
+            </div>
+        </div>
+
+        <div class="next-item">
+            <div class="next-icon">🖥️</div>
+            <div class="next-text">
+                <div class="next-label">Desktop app launching soon</div>
+                <div class="next-desc">We'll email when it's ready. No noise until then — one email, when it matters.</div>
+            </div>
+        </div>
+
+        <div class="next-item">
+            <div class="next-icon">🔁</div>
+            <div class="next-text">
+                <div class="next-label">Try the demo again</div>
+                <div class="next-desc"><a href="/demo">Run through the 30-second demo</a> — different choice this time?</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share CTA -->
+    <div class="share-section" id="share-section" style="display:none;">
+        <div class="share-label">Spread the word</div>
+        <div class="share-headline">Know someone who needs Timmy?</div>
+        <div class="share-desc">Your referral link is below. If they sign up, you both get early access priority.</div>
+        <div class="share-link-row">
+            <button class="share-btn share-btn-twitter" id="share-twitter" onclick="shareTwitter()">
+                𝕏 Share on X
+            </button>
+            <button class="share-btn share-btn-copy" id="share-copy" onclick="copyLink()">
+                🔗 Copy link
+            </button>
+        </div>
+    </div>
+
+    <!-- Blog reading -->
+    <div class="blog-section">
+        <div class="blog-label">While you wait</div>
+        <div class="blog-grid">
+            <a href="/blog/how-to-stop-doomscrolling" class="blog-card">
+                <div class="blog-card-title">How to Stop Doomscrolling: The Accountability Approach</div>
+                <div class="blog-card-arrow">Read →</div>
+            </a>
+            <a href="/blog/why-app-blockers-dont-work" class="blog-card">
+                <div class="blog-card-title">Why App Blockers Don't Work (And What Does)</div>
+                <div class="blog-card-arrow">Read →</div>
+            </a>
+        </div>
+    </div>
+
+    <div class="footer-nav">
+        <a href="/blog">Blog</a>
+        <a href="/demo">Demo</a>
+    </div>
+
+</div>
+
+<script>
+(function() {
+    var shareUrl = null;
+    var isNew = false;
+
+    // Read params from localStorage (set by demo.html on signup)
+    var ctx = {};
+    try {
+        var raw = localStorage.getItem('sturdy:welcome:ctx');
+        if (raw) ctx = JSON.parse(raw);
+    } catch(e) {}
+
+    var email = ctx.email || null;
+    var choice = ctx.choice || null; // 'walk_away' | 'push_through'
+    isNew = ctx.is_new !== false; // default true for direct nav
+
+    // Returning visitor check
+    var hasVisited = localStorage.getItem('sturdy:welcome:visited');
+
+    if (hasVisited && !ctx.email) {
+        // Returning visitor, not coming from a fresh signup
+        document.getElementById('welcome-back-note').style.display = 'block';
+        document.getElementById('welcome-headline').textContent = 'Welcome back.';
+        document.getElementById('welcome-sub').textContent = "You're still on the list. Timmy hasn't moved on.";
+    }
+
+    // Mark as visited
+    localStorage.setItem('sturdy:welcome:visited', '1');
+    localStorage.setItem('sturdy:signed_up', '1');
+
+    // Share section — populate if we have a share URL from signup
+    shareUrl = ctx.share_url || null;
+    if (shareUrl) {
+        document.getElementById('share-section').style.display = 'block';
+    }
+
+    // Personalize sub based on choice
+    if (choice === 'push_through' && isNew) {
+        document.getElementById('welcome-sub').textContent = "Timmy logged it. No shame — just data. Check your inbox for a note from him.";
+    } else if (choice === 'walk_away' && isNew) {
+        document.getElementById('welcome-sub').textContent = "Good call. Timmy noticed. Check your inbox — he left a note.";
+    }
+
+    // Clear ctx from localStorage after reading (it was a one-time handoff)
+    localStorage.removeItem('sturdy:welcome:ctx');
+
+    window.shareTwitter = function() {
+        var url = shareUrl || 'https://sturdybuddy.com';
+        var text = encodeURIComponent("I just tried Sturdy — a gorilla mascot named Timmy who catches your doomscrolls. Give it a try:");
+        window.open('https://twitter.com/intent/tweet?text=' + text + '&url=' + encodeURIComponent(url), '_blank', 'noopener');
+    };
+
+    window.copyLink = function() {
+        var url = shareUrl || 'https://sturdybuddy.com';
+        var btn = document.getElementById('share-copy');
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(url).then(function() {
+                btn.textContent = '✓ Copied!';
+                btn.classList.add('copied');
+                setTimeout(function() {
+                    btn.textContent = '🔗 Copy link';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        } else {
+            // Fallback
+            var ta = document.createElement('textarea');
+            ta.value = url;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            btn.textContent = '✓ Copied!';
+            btn.classList.add('copied');
+            setTimeout(function() {
+                btn.textContent = '🔗 Copy link';
+                btn.classList.remove('copied');
+            }, 2000);
+        }
+    };
+})();
+</script>
+
+</body>
+</html>

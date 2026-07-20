@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One more thing — Sturdy</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#080810">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/premium-dark.css">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0a0a0f;
+            --bg-card: rgba(15,15,25,0.65);
+            --bg-raised: rgba(22,22,40,0.7);
+            --amber: #7c3aed;
+            --amber-dim: rgba(124,58,237,0.12);
+            --amber-border: rgba(124,58,237,0.22);
+            --green: #22c55e;
+            --green-dim: rgba(34,197,94,0.10);
+            --green-border: rgba(34,197,94,0.22);
+            --text: #f0f0f8;
+            --text-2: #9ca3af;
+            --text-3: #6b7280;
+            --border: rgba(255,255,255,0.06);
+            --border-hover: rgba(255,255,255,0.12);
+        }
+
+        body {
+            font-family: 'Syne', system-ui, sans-serif;
+            background: var(--bg);
+            background-image: linear-gradient(135deg, #0a0a0f 0%, #0d1117 50%, #0a0e1a 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        /* Ambient glow */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(ellipse, rgba(124,58,237,0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Timmy bouncing — celebrating */
+        .timmy {
+            display: inline-block;
+            width: 96px;
+            height: 96px;
+            position: relative;
+            margin: 0 auto 28px;
+            animation: timmyBounce 1.8s ease-in-out infinite;
+        }
+        @keyframes timmyBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            30%       { transform: translateY(-12px) scale(1.05); }
+            60%       { transform: translateY(-4px) scale(1.02); }
+        }
+        .timmy-body {
+            width: 96px;
+            height: 90px;
+            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 60%, #3b82f6 100%);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 30px rgba(124,58,237,0.3);
+        }
+        .timmy-eye {
+            width: 11px;
+            height: 7px;
+            border-bottom: 2.5px solid #0a0a12;
+            border-radius: 50% 50% 0 0;
+            position: absolute;
+            top: 36%;
+        }
+        .timmy-eye.left  { left: 27%; }
+        .timmy-eye.right { right: 27%; }
+        .timmy-cheek {
+            width: 16px;
+            height: 9px;
+            background: rgba(255,120,80,0.35);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+        }
+        .timmy-cheek.left  { left: 12%; }
+        .timmy-cheek.right { right: 12%; }
+        .timmy-mouth-happy {
+            width: 24px;
+            height: 0;
+            border-bottom: 3px solid #0a0a12;
+            border-radius: 0 0 50% 50%;
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .timmy-stars {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            animation: starsPop 1.8s ease-in-out infinite;
+            white-space: nowrap;
+        }
+        @keyframes starsPop {
+            0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0) scale(0.9); }
+            30%       { opacity: 1;   transform: translateX(-50%) translateY(-8px) scale(1.1); }
+        }
+
+        /* Completion badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--green-dim);
+            border: 1px solid var(--green-border);
+            color: var(--green);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(1.8rem, 5vw, 2.4rem);
+            font-weight: 400;
+            color: var(--text);
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+        h1 .accent { color: var(--amber); font-style: italic; }
+
+        .sub {
+            font-size: 1rem;
+            color: var(--text-2);
+            line-height: 1.6;
+            margin-bottom: 36px;
+        }
+
+        /* Email card */
+        .email-card {
+            background: rgba(15,15,25,0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 28px 28px 24px;
+            text-align: left;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.04);
+        }
+
+        .card-headline {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .card-sub {
+            font-size: 0.82rem;
+            color: var(--text-2);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 13px 16px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text);
+            background: rgba(22,22,40,0.7);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.2s ease;
+            min-width: 0;
+        }
+        .email-input::placeholder { color: var(--text-3); }
+        .email-input:focus {
+            border-color: rgba(124,58,237,0.3);
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+        }
+
+        .submit-btn {
+            padding: 13px 22px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 12px rgba(124,58,237,0.35);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(124,58,237,0.5);
+        }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .form-msg {
+            margin-top: 10px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.78rem;
+            min-height: 18px;
+        }
+        .form-msg.success { color: var(--green); }
+        .form-msg.error { color: #ff4f64; }
+
+        /* Loading state */
+        .submit-btn.loading::after {
+            content: '';
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(8,8,16,0.3);
+            border-top-color: var(--bg);
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Demo session summary */
+        .demo-summary {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 28px;
+            padding: 16px 20px;
+            background: rgba(22,22,40,0.7);
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .summary-stat { text-align: center; }
+        .summary-val {
+            font-family: 'DM Mono', monospace;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--amber);
+            display: block;
+        }
+        .summary-lbl {
+            font-size: 0.68rem;
+            color: var(--text-3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* Personalization: walk_away vs push_through */
+        h1.walk { }
+        h1.push { }
+
+        .choice-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .choice-tag.walk {
+            background: var(--green-dim);
+            border: 1px solid var(--green-border);
+            color: var(--green);
+        }
+        .choice-tag.push {
+            background: var(--amber-dim);
+            border: 1px solid var(--amber-border);
+            color: var(--amber);
+        }
+
+        /* Privacy note */
+        .privacy {
+            font-size: 0.75rem;
+            color: var(--text-3);
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 480px) {
+            .form-row { flex-direction: column; }
+            .submit-btn { width: 100%; }
+            .demo-summary { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrap">
+
+    <!-- Timmy celebrating -->
+    <div class="timmy" aria-hidden="true">
+        <div class="timmy-stars">✨ ⭐ ✨</div>
+        <div class="timmy-body">
+            <div class="timmy-eye left"></div>
+            <div class="timmy-eye right"></div>
+            <div class="timmy-cheek left"></div>
+            <div class="timmy-cheek right"></div>
+            <div class="timmy-mouth-happy"></div>
+        </div>
+    </div>
+
+    <!-- Choice tag (personalized) -->
+    <div class="choice-tag" id="choice-tag"></div>
+
+    <!-- Completion badge -->
+    <div class="badge">✓ Demo Complete</div>
+
+    <h1 id="headline"></h1>
+    <p class="sub" id="sub"></p>
+
+    <!-- Session summary -->
+    <div class="demo-summary">
+        <div class="summary-stat">
+            <span class="summary-val">1</span>
+            <span class="summary-lbl">Impulse Caught</span>
+        </div>
+        <div class="summary-stat">
+            <span class="summary-val">+15</span>
+            <span class="summary-lbl">Sturdy Points</span>
+        </div>
+        <div class="summary-stat">
+            <span class="summary-val">🔥1</span>
+            <span class="summary-lbl">Streak</span>
+        </div>
+    </div>
+
+    <!-- Email capture card -->
+    <div class="email-card">
+        <div class="card-headline" id="card-headline">Get early access to the desktop app</div>
+        <div class="card-sub" id="card-sub">Timmy will remember you when the app ships. No noise until then.</div>
+
+        <form id="signup-form" onsubmit="submitSignup(event)">
+            <div class="form-row">
+                <input
+                    class="email-input"
+                    type="email"
+                    id="email-input"
+                    placeholder="your@email.com"
+                    required autocomplete="email"
+                    autofocus
+                />
+                <button class="submit-btn" type="submit" id="submit-btn">
+                    Count Me In
+                </button>
+            </div>
+            <p class="form-msg" id="form-msg"></p>
+        </form>
+
+        <p class="privacy">No spam. No selling your data. Timmy's word.</p>
+    </div>
+
+</div>
+
+<script>
+// Personalize based on demo choice passed as URL param
+(function() {
+    var params = new URLSearchParams(window.location.search);
+    var choice = params.get('choice') || 'walk_away';
+    var sessionId = params.get('session') || null;
+
+    var headline = document.getElementById('headline');
+    var sub = document.getElementById('sub');
+    var choiceTag = document.getElementById('choice-tag');
+    var cardHeadline = document.getElementById('card-headline');
+    var cardSub = document.getElementById('card-sub');
+
+    if (choice === 'push_through') {
+        headline.innerHTML = 'Timmy logged it.<br>Next time, he can <span class="accent">stop it.</span>';
+        sub.textContent = 'He noticed. You can give him the tools to actually help.';
+        choiceTag.className = 'choice-tag push';
+        choiceTag.textContent = '→ Override logged';
+        cardHeadline.textContent = 'Get early access — Timmy will be ready';
+        cardSub.textContent = 'When the desktop app ships, Timmy will catch it before it catches you.';
+    } else {
+        headline.innerHTML = 'You walked away.<br><span class="accent">Timmy approves.</span>';
+        sub.textContent = 'That impulse? Gone. The desktop app makes this automatic.';
+        choiceTag.className = 'choice-tag walk';
+        choiceTag.textContent = '✓ Impulse blocked';
+        cardHeadline.textContent = 'Be first when Timmy goes live';
+        cardSub.textContent = "Good instincts. Now Timmy can enforce them for you — every time, not just when you're paying attention.";
+    }
+
+    // Track page view (impression of post-demo step)
+    if (sessionId) {
+        try {
+            fetch('/api/analytics/demo', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ session_id: sessionId, event_type: 'demo_post_complete_shown' })
+            }).catch(function() {});
+        } catch(e) {}
+    }
+})();
+
+async function submitSignup(e) {
+    e.preventDefault();
+    var email = document.getElementById('email-input').value.trim();
+    var btn = document.getElementById('submit-btn');
+    var msg = document.getElementById('form-msg');
+
+    if (!email) return;
+    btn.disabled = true;
+    btn.classList.add('loading');
+    btn.textContent = 'Saving';
+    msg.className = 'form-msg';
+    msg.textContent = '';
+
+    var params = new URLSearchParams(window.location.search);
+    var choice = params.get('choice') || 'walk_away';
+
+    try {
+        var res = await fetch('/api/waitlist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                email: email,
+                source: 'demo_completion',
+                demo_choice: choice
+            })
+        });
+        var data = await res.json();
+
+        if (res.ok && data.success) {
+            // Store context for /welcome page
+            try {
+                localStorage.setItem('sturdy:welcome:ctx', JSON.stringify({
+                    email: email,
+                    choice: choice,
+                    is_new: data.is_new,
+                    share_url: data.share_url || null
+                }));
+                localStorage.setItem('sturdy:signed_up', '1');
+            } catch(ex) {}
+
+            // Fire email captured event
+            var sessionId = params.get('session');
+            if (sessionId) {
+                try {
+                    navigator.sendBeacon('/api/analytics/demo', new Blob([JSON.stringify({
+                        session_id: sessionId,
+                        event_type: 'demo_email_captured'
+                    })], { type: 'application/json' }));
+                } catch(e) {}
+            }
+
+            // Redirect to welcome
+            window.location.href = '/welcome';
+        } else {
+            msg.className = 'form-msg error';
+            msg.textContent = data.error || 'Something went wrong. Try again.';
+            btn.disabled = false;
+            btn.classList.remove('loading');
+            btn.textContent = 'Count Me In';
+        }
+    } catch (err) {
+        msg.className = 'form-msg error';
+        msg.textContent = 'Network error. Check your connection and try again.';
+        btn.disabled = false;
+        btn.classList.remove('loading');
+        btn.textContent = 'Count Me In';
+    }
+}
+</script>
+
+</body>
+</html>

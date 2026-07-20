@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sturdy Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+
+  <h1 class="page-title">⚙️ Sturdy Settings</h1>
+
+  <!-- Distracting Sites -->
+  <div class="section">
+    <div class="section-label">Distracting Sites</div>
+    <textarea
+      id="blocklist-textarea"
+      class="blocklist-textarea"
+      placeholder="youtube.com&#10;reddit.com&#10;x.com"
+      spellcheck="false"
+    ></textarea>
+    <div class="section-hint">One domain per line. Changes apply immediately.</div>
+  </div>
+
+  <!-- Notification Threshold -->
+  <div class="section">
+    <div class="section-label">Notification Threshold</div>
+    <div class="threshold-row">
+      <input
+        type="number"
+        id="threshold-input"
+        class="threshold-input"
+        min="1"
+        max="120"
+        value="5"
+      />
+      <span class="threshold-unit">minutes on a distracting site before Timmy intervenes</span>
+    </div>
+  </div>
+
+  <!-- Notification Sound -->
+  <div class="section">
+    <div class="section-label">Notifications</div>
+    <div class="toggle-row">
+      <input type="checkbox" id="sound-toggle" class="toggle-checkbox" />
+      <label for="sound-toggle" class="toggle-label">Play sound with notifications</label>
+    </div>
+  </div>
+
+  <hr class="section-divider" />
+
+  <!-- Clear Data -->
+  <div class="section">
+    <div class="section-label">Data</div>
+    <button class="btn-danger-ghost" id="btn-clear">Clear All Data</button>
+    <div class="section-hint">This will reset Sturdy Points, streaks, and all settings to defaults.</div>
+  </div>
+
+  <a href="/app" target="_blank" class="footer-link">Open Sturdy App →</a>
+
+  <div class="save-indicator" id="save-indicator">Saved ✓</div>
+
+  <script src="options.js"></script>
+</body>
+</html>

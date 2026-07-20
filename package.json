@@ -1,0 +1,32 @@
+{
+  "name": "sturdybuddy",
+  "version": "0.1.0",
+  "description": "Local-first digital discipline system. Timmy is the accountability companion who helps you recover before one impulse steals the next hour.",
+  "main": "dev-server.js",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "start": "node server.js",
+    "test": "node public/js/timmy2/machine.test.js",
+    "build": "npm run migrate",
+    "migrate": "node migrate.js"
+  },
+  "keywords": ["focus", "accountability", "productivity", "local-first", "discipline", "timmy"],
+  "author": "Philippe Tapsoba",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "bad-words": "^3.0.4",
+    "bcrypt": "^5.1.1",
+    "connect-pg-simple": "^9.0.1",
+    "express": "^4.18.2",
+    "express-session": "^1.19.0",
+    "multer": "^1.4.5-lts.1",
+    "openai": "^4.77.0",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "passport-spotify": "^2.0.0",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": { "typescript": "^6.0.3" }
+}

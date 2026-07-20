@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account — Sturdy</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0a0f'/><ellipse cx='16' cy='15' rx='9' ry='8' fill='%231c1832'/><ellipse cx='12' cy='13' rx='2' ry='2.5' fill='%23c4b5fd'/><ellipse cx='20' cy='13' rx='2' ry='2.5' fill='%23c4b5fd'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/design-system.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+
+    body {
+      background: #080810;
+      font-family: 'Syne', sans-serif;
+      color: #f1f5f9;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    :root {
+      --bg: #080810;
+      --bg-card: rgba(15,15,26,0.8);
+      --primary: #7c3aed;
+      --primary-lt: #a78bfa;
+      --text: #f1f5f9;
+      --text-2: #94a3b8;
+      --text-3: #64748b;
+      --border: rgba(255,255,255,0.07);
+      --radius: 18px;
+    }
+
+    .page-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .back-nav {
+      margin-bottom: 28px;
+    }
+    .back-nav a {
+      color: var(--text-3);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s;
+    }
+    .back-nav a:hover { color: var(--text-2); }
+
+    .card-glass {
+      background: rgba(15,15,26,0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(139,92,246,0.25);
+      border-radius: 20px;
+      box-shadow:
+        0 0 0 1px rgba(139,92,246,0.08) inset,
+        0 4px 24px rgba(0,0,0,0.4),
+        0 0 40px rgba(124,58,237,0.08);
+      padding: 28px;
+      margin-bottom: 16px;
+    }
+
+    /* ── PROFILE HEADER ── */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .avatar-wrap:hover .avatar-overlay { opacity: 1; }
+
+    #avatar-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(124,58,237,0.4);
+      display: block;
+    }
+
+    .avatar-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.15s;
+      font-size: 0.65rem;
+      color: #fff;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    #avatar-file { display: none; }
+
+    .profile-info h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .profile-info .email {
+      font-size: 0.8rem;
+      color: var(--text-3);
+    }
+
+    /* ── FORM SECTIONS ── */
+    .section-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 10px;
+    }
+
+    .field-group {
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-2);
+      margin-bottom: 6px;
+    }
+
+    textarea, input[type="text"], input[type="url"], select {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.88rem;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.15s;
+      -webkit-appearance: none;
+    }
+    textarea:focus, input[type="text"]:focus, input[type="url"]:focus, select:focus {
+      border-color: rgba(124,58,237,0.5);
+    }
+    textarea { resize: vertical; min-height: 80px; }
+    select { cursor: pointer; }
+    select option { background: #1c1832; }
+
+    .bio-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+    #bio-counter {
+      font-size: 0.75rem;
+      color: var(--text-3);
+    }
+    #bio-counter.near-limit { color: #f59e0b; }
+    #bio-counter.at-limit { color: #ef4444; }
+
+    .social-links-wrap { margin-bottom: 4px; }
+    .social-links-wrap .field-group { margin-bottom: 14px; }
+    .social-input-wrap { position: relative; }
+    .social-input-wrap input { padding-right: 36px; }
+    .social-icon {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      pointer-events: none;
+      color: var(--text-3);
+    }
+    .input-error {
+      border-color: rgba(239,68,68,0.5) !important;
+    }
+    #social-links-error { color: #fca5a5; font-size: 0.78rem; margin-top: 4px; display: none; }
+
+    /* ── TOGGLE ── */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .toggle-label {
+      font-size: 0.82rem;
+      color: var(--text-2);
+      cursor: pointer;
+    }
+    input[type="checkbox"] {
+      width: 36px;
+      height: 20px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    input[type="checkbox"]::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s;
+    }
+    input[type="checkbox"]:checked { background: var(--primary); }
+    input[type="checkbox"]:checked::after { transform: translateX(16px); }
+
+    
+    /* ── SAVE BUTTON ── */
+    .btn-save {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-save:hover { background: #6d28d9; }
+    .btn-save:active { transform: scale(0.98); }
+    .btn-save:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(16,185,129,0.15);
+      border: 1px solid rgba(16,185,129,0.35);
+      color: #6ee7b7;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 12px;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    #toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #toast.error {
+      background: rgba(239,68,68,0.15);
+      border-color: rgba(239,68,68,0.35);
+      color: #fca5a5;
+    }
+
+    .friend-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .friend-row:last-child { border-bottom: none; }
+    .friend-row-name { flex: 1; font-size: 0.85rem; color: var(--text); }
+    .friend-row-avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      object-fit: cover; flex-shrink: 0;
+      border: 1px solid rgba(124,58,237,0.3);
+    }
+    .btn-friend-action {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-3);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-friend-action:hover { border-color: rgba(239,68,68,0.4); color: #ef4444; }
+    .btn-friend-accept {
+      background: rgba(124,58,237,0.15);
+      border-color: rgba(124,58,237,0.4);
+      color: var(--primary-lt);
+    }
+    .btn-friend-accept:hover { background: rgba(124,58,237,0.3); border-color: var(--primary-lt); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="back-nav">
+      <a href="/app">← Back to App</a>
+    </div>
+
+    <!-- Profile header -->
+    <div class="card-glass">
+      <div class="profile-header">
+        <div class="avatar-wrap" onclick="document.getElementById('avatar-file').click()">
+          <img id="avatar-img" src="" alt="Avatar">
+          <div class="avatar-overlay">Change<br>Photo</div>
+          <input type="file" id="avatar-file" accept="image/*">
+        </div>
+        <div class="profile-info">
+          <h2 id="display-name">Loading…</h2>
+          <div class="email" id="display-email"></div>
+          <div class="member-since" id="display-member-since" style="font-size:0.75rem;color:var(--text-3);margin-top:2px;"></div>
+        </div>
+      </div>
+
+      <!-- About Me -->
+      <div class="field-group">
+        <label for="bio-input">About Me</label>
+        <textarea id="bio-input" maxlength="280" placeholder="Tell the Study Hall a bit about yourself…" rows="3"></textarea>
+        <div class="bio-footer"><span id="bio-counter">0/280</span></div>
+      </div>
+
+      <!-- Country -->
+      <div class="field-group">
+        <label for="country-select">Country</label>
+        <select id="country-select">
+          <option value="">🌐 Prefer not to say</option>
+          <option value="Afghanistan">🇦🇫 Afghanistan</option>
+          <option value="Albania">🇦🇱 Albania</option>
+          <option value="Algeria">🇩🇿 Algeria</option>
+          <option value="Andorra">🇦🇩 Andorra</option>
+          <option value="Angola">🇦🇴 Angola</option>
+          <option value="Antigua and Barbuda">🇦🇬 Antigua and Barbuda</option>
+          <option value="Argentina">🇦🇷 Argentina</option>
+          <option value="Armenia">🇦🇲 Armenia</option>
+          <option value="Australia">🇦🇺 Australia</option>
+          <option value="Austria">🇦🇹 Austria</option>
+          <option value="Azerbaijan">🇦🇿 Azerbaijan</option>
+          <option value="Bahamas">🇧🇸 Bahamas</option>
+          <option value="Bahrain">🇧🇭 Bahrain</option>
+          <option value="Bangladesh">🇧🇩 Bangladesh</option>
+          <option value="Barbados">🇧🇧 Barbados</option>
+          <option value="Belarus">🇧🇾 Belarus</option>
+          <option value="Belgium">🇧🇪 Belgium</option>
+          <option value="Belize">🇧🇿 Belize</option>
+          <option value="Benin">🇧🇯 Benin</option>
+          <option value="Bhutan">🇧🇹 Bhutan</option>
+          <option value="Bolivia">🇧🇴 Bolivia</option>
+          <option value="Bosnia and Herzegovina">🇧🇦 Bosnia and Herzegovina</option>
+          <option value="Botswana">🇧🇼 Botswana</option>
+          <option value="Brazil">🇧🇷 Brazil</option>
+          <option value="Brunei">🇧🇳 Brunei</option>
+          <option value="Bulgaria">🇧🇬 Bulgaria</option>
+          <option value="Burkina Faso">🇧🇫 Burkina Faso</option>
+          <option value="Burundi">🇧🇯 Burundi</option>
+          <option value="Cabo Verde">🇨🇻 Cabo Verde</option>
+          <option value="Cambodia">🇰🇭 Cambodia</option>
+          <option value="Cameroon">🇨🇲 Cameroon</option>
+          <option value="Canada">🇨🇦 Canada</option>
+          <option value="Central African Republic">🇨🇫 Central African Republic</option>
+          <option value="Chad">🇹🇩 Chad</option>
+          <option value="Chile">🇨🇱 Chile</option>
+          <option value="China">🇨🇳 China</option>
+          <option value="Colombia">🇨🇴 Colombia</option>
+          <option value="Comoros">🇰🇲 Comoros</option>
+          <option value="Congo (Congo-Brazzaville)">🇨🇬 Congo (Congo-Brazzaville)</option>
+          <option value="Congo (Democratic)">🇨🇩 Congo (Democratic)</option>
+          <option value="Cote d'Ivoire">🇨🇮 Cote d'Ivoire</option>
+          <option value="Croatia">🇭🇷 Croatia</option>
+          <option value="Cuba">🇨🇺 Cuba</option>
+          <option value="Cyprus">🇨🇾 Cyprus</option>
+          <option value="Czech Republic">🇨🇿 Czech Republic</option>
+          <option value="Czechia">🇨🇿 Czechia</option>
+          <option value="Denmark">🇩🇰 Denmark</option>
+          <option value="Djibouti">🇩🇯 Djibouti</option>
+          <option value="Dominica">🇩🇲 Dominica</option>
+          <option value="Dominican Republic">🇩🇴 Dominican Republic</option>
+          <option value="Ecuador">🇪🇨 Ecuador</option>
+          <option value="Egypt">🇪🇬 Egypt</option>
+          <option value="El Salvador">🇸🇻 El Salvador</option>
+          <option value="Equatorial Guinea">🇬🇶 Equatorial Guinea</option>
+          <option value="Eritrea">🇪🇷 Eritrea</option>
+          <option value="Estonia">🇪🇪 Estonia</option>
+          <option value="Eswatini">🇸🇿 Eswatini</option>
+          <option value="Ethiopia">🇪🇹 Ethiopia</option>
+          <option value="Fiji">🇫🇯 Fiji</option>
+          <option value="Finland">🇫🇮 Finland</option>
+          <option value="France">🇫🇷 France</option>
+          <option value="Gabon">🇬🇦 Gabon</option>
+          <option value="Gambia">🇬🇲 Gambia</option>
+          <option value="Georgia">🇬🇪 Georgia</option>
+          <option value="Germany">🇩🇪 Germany</option>
+          <option value="Ghana">🇬🇭 Ghana</option>
+          <option value="Greece">🇬🇷 Greece</option>
+          <option value="Grenada">🇬🇩 Grenada</option>
+          <option value="Guatemala">🇬🇹 Guatemala</option>
+          <option value="Guinea">🇬🇳 Guinea</option>
+          <option value="Guinea-Bissau">🇬🇼 Guinea-Bissau</option>
+          <option value="Guyana">🇬🇾 Guyana</option>
+          <option value="Haiti">🇭🇹 Haiti</option>
+          <option value="Honduras">🇭🇳 Honduras</option>
+          <option value="Hungary">🇭🇺 Hungary</option>
+          <option value="Iceland">🇮🇸 Iceland</option>
+          <option value="India">🇮🇳 India</option>
+          <option value="Indonesia">🇮🇩 Indonesia</option>
+          <option value="Iran">🇮🇷 Iran</option>
+          <option value="Iraq">🇮🇶 Iraq</option>
+          <option value="Ireland">🇮🇪 Ireland</option>
+          <option value="Israel">🇮🇱 Israel</option>
+          <option value="Italy">🇮🇹 Italy</option>
+          <option value="Jamaica">🇯🇲 Jamaica</option>
+          <option value="Japan">🇯🇵 Japan</option>
+          <option value="Jordan">🇯🇴 Jordan</option>
+          <option value="Kazakhstan">🇰🇿 Kazakhstan</option>
+          <option value="Kenya">🇰🇪 Kenya</option>
+          <option value="Kiribati">🇰🇮 Kiribati</option>
+          <option value="Kuwait">🇰🇼 Kuwait</option>
+          <option value="Kyrgyzstan">🇰🇬 Kyrgyzstan</option>
+          <option value="Laos">🇱🇦 Laos</option>
+          <option value="Latvia">🇱🇻 Latvia</option>
+          <option value="Lebanon">🇱🇧 Lebanon</option>
+          <option value="Lesotho">🇱🇸 Lesotho</option>
+          <option value="Liberia">🇱🇷 Liberia</option>
+          <option value="Libya">🇱🇾 Libya</option>
+          <option value="Liechtenstein">🇱🇮 Liechtenstein</option>
+          <option value="Lithuania">🇱🇹 Lithuania</option>
+          <option value="Luxembourg">🇱🇺 Luxembourg</option>
+          <option value="Madagascar">🇲🇬 Madagascar</option>
+          <option value="Malawi">🇲🇼 Malawi</option>
+          <option value="Malaysia">🇲🇾 Malaysia</option>
+          <option value="Maldives">🇲🇻 Maldives</option>
+          <option value="Mali">🇲🇱 Mali</option>
+          <option value="Malta">🇲🇹 Malta</option>
+          <option value="Marshall Islands">🇲🇭 Marshall Islands</option>
+          <option value="Mauritania">🇲🇷 Mauritania</option>
+          <option value="Mauritius">🇲🇺 Mauritius</option>
+          <option value="Mexico">🇲🇽 Mexico</option>
+          <option value="Micronesia">🇫🇲 Micronesia</option>
+          <option value="Moldova">🇲🇩 Moldova</option>
+          <option value="Monaco">🇲🇨 Monaco</option>
+          <option value="Mongolia">🇲🇳 Mongolia</option>
+          <option value="Montenegro">🇲🇪 Montenegro</option>
+          <option value="Morocco">🇲🇦 Morocco</option>
+          <option value="Mozambique">🇲🇿 Mozambique</option>
+          <option value="Myanmar">🇲🇲 Myanmar</option>
+          <option value="Namibia">🇳🇦 Namibia</option>
+          <option value="Nauru">🇳🇷 Nauru</option>
+          <option value="Nepal">🇳🇵 Nepal</option>
+          <option value="Netherlands">🇳🇱 Netherlands</option>
+          <option value="New Zealand">🇳🇿 New Zealand</option>
+          <option value="Nicaragua">🇳🇮 Nicaragua</option>
+          <option value="Niger">🇳🇪 Niger</option>
+          <option value="Nigeria">🇳🇬 Nigeria</option>
+          <option value="North Korea">🇰🇵 North Korea</option>
+          <option value="North Macedonia">🇲🇰 North Macedonia</option>
+          <option value="Norway">🇳🇴 Norway</option>
+          <option value="Oman">🇴🇲 Oman</option>
+          <option value="Pakistan">🇵🇰 Pakistan</option>
+          <option value="Palau">🇵🇼 Palau</option>
+          <option value="Palestine">🇵🇸 Palestine</option>
+          <option value="Panama">🇵🇦 Panama</option>
+          <option value="Papua New Guinea">🇵🇬 Papua New Guinea</option>
+          <option value="Paraguay">🇵🇾 Paraguay</option>
+          <option value="Peru">🇵🇪 Peru</option>
+          <option value="Philippines">🇵🇭 Philippines</option>
+          <option value="Poland">🇵🇱 Poland</option>
+          <option value="Portugal">🇵🇹 Portugal</option>
+          <option value="Qatar">🇶🇦 Qatar</option>
+          <option value="Romania">🇷🇴 Romania</option>
+          <option value="Russia">🇷🇺 Russia</option>
+          <option value="Rwanda">🇷🇼 Rwanda</option>
+          <option value="Saint Kitts and Nevis">🇰🇳 Saint Kitts and Nevis</option>
+          <option value="Saint Lucia">🇱🇨 Saint Lucia</option>
+          <option value="Saint Vincent and the Grenadines">🇻🇨 Saint Vincent and the Grenadines</option>
+          <option value="Samoa">🇼🇸 Samoa</option>
+          <option value="San Marino">🇸🇲 San Marino</option>
+          <option value="Sao Tome and Principe">🇸🇹 Sao Tome and Principe</option>
+          <option value="Saudi Arabia">🇸🇦 Saudi Arabia</option>
+          <option value="Senegal">🇸🇳 Senegal</option>
+          <option value="Serbia">🇷🇸 Serbia</option>
+          <option value="Seychelles">🇸🇨 Seychelles</option>
+          <option value="Sierra Leone">🇸🇱 Sierra Leone</option>
+          <option value="Singapore">🇸🇬 Singapore</option>
+          <option value="Slovakia">🇸🇰 Slovakia</option>
+          <option value="Slovenia">🇸🇮 Slovenia</option>
+          <option value="Solomon Islands">🇸🇧 Solomon Islands</option>
+          <option value="Somalia">🇸🇴 Somalia</option>
+          <option value="South Africa">🇿🇦 South Africa</option>
+          <option value="South Korea">🇰🇷 South Korea</option>
+          <option value="South Sudan">🇸🇸 South Sudan</option>
+          <option value="Spain">🇪🇸 Spain</option>
+          <option value="Sri Lanka">🇱🇰 Sri Lanka</option>
+          <option value="Sudan">🇸🇩 Sudan</option>
+          <option value="Suriname">🇸🇷 Suriname</option>
+          <option value="Sweden">🇸🇪 Sweden</option>
+          <option value="Switzerland">🇨🇭 Switzerland</option>
+          <option value="Syria">🇸🇾 Syria</option>
+          <option value="Taiwan">🇹🇼 Taiwan</option>
+          <option value="Tajikistan">🇹🇯 Tajikistan</option>
+          <option value="Tanzania">🇹🇿 Tanzania</option>
+          <option value="Thailand">🇹🇭 Thailand</option>
+          <option value="Timor-Leste">🇹🇱 Timor-Leste</option>
+          <option value="Togo">🇹🇬 Togo</option>
+          <option value="Tonga">🇹🇴 Tonga</option>
+          <option value="Trinidad and Tobago">🇹🇹 Trinidad and Tobago</option>
+          <option value="Tunisia">🇹🇳 Tunisia</option>
+          <option value="Turkey">🇹🇷 Turkey</option>
+          <option value="Turkmenistan">🇹🇲 Turkmenistan</option>
+          <option value="Tuvalu">🇹🇻 Tuvalu</option>
+          <option value="Uganda">🇺🇬 Uganda</option>
+          <option value="Ukraine">🇺🇦 Ukraine</option>
+          <option value="United Arab Emirates">🇦🇪 United Arab Emirates</option>
+          <option value="United Kingdom">🇬🇧 United Kingdom</option>
+          <option value="United States">🇺🇸 United States</option>
+          <option value="Uruguay">🇺🇾 Uruguay</option>
+          <option value="Uzbekistan">🇺🇿 Uzbekistan</option>
+          <option value="Vanuatu">🇻🇺 Vanuatu</option>
+          <option value="Vatican City">🇻🇦 Vatican City</option>
+          <option value="Venezuela">🇻🇪 Venezuela</option>
+          <option value="Vietnam">🇻🇳 Vietnam</option>
+          <option value="Yemen">🇾🇪 Yemen</option>
+          <option value="Zambia">🇿🇲 Zambia</option>
+          <option value="Zimbabwe">🇿🇼 Zimbabwe</option>
+        </select>
+        <div class="toggle-row">
+          <input type="checkbox" id="show-country-toggle" checked>
+          <label class="toggle-label" for="show-country-toggle">Show my country flag in Study Hall chat</label>
+        </div>
+      </div>
+
+      <!-- Social Links -->
+      <div class="field-group" style="margin-top:24px;">
+        <label style="margin-bottom:14px;">Social Links</label>
+        <div class="social-links-wrap">
+          <div class="field-group">
+            <label for="social-linkedin" style="font-size:0.75rem;color:var(--text-3);margin-bottom:4px;">LinkedIn</label>
+            <div class="social-input-wrap">
+              <input type="url" id="social-linkedin" placeholder="https://linkedin.com/in/yourhandle" autocomplete="off" spellcheck="false">
+              <span class="social-icon">🔗</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="social-twitter" style="font-size:0.75rem;color:var(--text-3);margin-bottom:4px;">Twitter / X</label>
+            <div class="social-input-wrap">
+              <input type="url" id="social-twitter" placeholder="https://x.com/yourhandle" autocomplete="off" spellcheck="false">
+              <span class="social-icon">✖</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="social-instagram" style="font-size:0.75rem;color:var(--text-3);margin-bottom:4px;">Instagram</label>
+            <div class="social-input-wrap">
+              <input type="url" id="social-instagram" placeholder="https://instagram.com/yourhandle" autocomplete="off" spellcheck="false">
+              <span class="social-icon">📷</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="social-github" style="font-size:0.75rem;color:var(--text-3);margin-bottom:4px;">GitHub</label>
+            <div class="social-input-wrap">
+              <input type="url" id="social-github" placeholder="https://github.com/yourhandle" autocomplete="off" spellcheck="false">
+              <span class="social-icon">⚙</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="social-youtube" style="font-size:0.75rem;color:var(--text-3);margin-bottom:4px;">YouTube</label>
+            <div class="social-input-wrap">
+              <input type="url" id="social-youtube" placeholder="https://youtube.com/@yourchannel" autocomplete="off" spellcheck="false">
+              <span class="social-icon">▶</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="social-other" style="font-size:0.75rem;color:var(--text-3);margin-bottom:4px;">Other</label>
+            <div class="social-input-wrap">
+              <input type="url" id="social-other" placeholder="https://yourwebsite.com" autocomplete="off" spellcheck="false">
+              <span class="social-icon">🌐</span>
+            </div>
+          </div>
+        </div>
+        <div id="social-links-error"></div>
+      </div>
+
+      <!-- Timmy SMS check-ins -->
+      <div class="field" style="margin-top:18px;">
+        <label style="display:block;font-size:0.8rem;color:var(--text-3);margin-bottom:6px;">Timmy SMS Check-ins</label>
+        <input type="tel" id="phone-input" placeholder="+1 555 123 4567" autocomplete="tel" spellcheck="false"
+               style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(139,92,246,0.22);border-radius:10px;padding:10px 12px;color:#f5f7ff;font-size:0.9rem;">
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:0.82rem;color:var(--text-2);cursor:pointer;">
+          <input type="checkbox" id="sms-opt-in-toggle">
+          Let Timmy text me when I drift from my goal
+        </label>
+        <p style="font-size:0.72rem;color:var(--text-3);margin-top:6px;">Max one text per goal per day. Standard SMS rates apply. Uncheck anytime to stop.</p>
+      </div>
+
+      <button class="btn-save" id="btn-save" onclick="saveProfile()">Save Changes</button>
+    </div>
+  </div>
+
+  <!-- Streak stats -->
+  <div class="card-glass" id="streak-stats-card" style="display:none;">
+    <p class="section-title">Study Streak</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;">
+      <div style="flex:1;min-width:100px;text-align:center;">
+        <div id="account-streak-current" style="font-size:2.2rem;font-weight:800;color:#f5c842;line-height:1;">—</div>
+        <div style="font-size:0.75rem;color:var(--text-3);margin-top:4px;">Current streak</div>
+      </div>
+      <div style="flex:1;min-width:100px;text-align:center;">
+        <div id="account-streak-longest" style="font-size:2.2rem;font-weight:800;color:var(--primary-lt);line-height:1;">—</div>
+        <div style="font-size:0.75rem;color:var(--text-3);margin-top:4px;">Longest streak</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Friends -->
+  <div class="card-glass" id="account-friends-card">
+    <div id="account-friend-requests-section" style="display:none;">
+      <p class="section-title">Friend Requests</p>
+      <div id="account-friend-requests-list"></div>
+    </div>
+    <p class="section-title">Friends</p>
+    <div id="account-friends-list"></div>
+    <p id="account-friends-empty" style="font-size:0.82rem;color:var(--text-3);text-align:center;padding:16px 0;">No friends yet.</p>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    var _profile = null;
+
+    // ── Avatar initials placeholder ──
+    function makeInitialsSvg(name) {
+      var parts = (name || '').trim().split(/\s+/);
+      var initials = parts.length >= 2
+        ? parts[0][0].toUpperCase() + parts[parts.length - 1][0].toUpperCase()
+        : (parts[0] || '?')[0].toUpperCase();
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">' +
+        '<circle cx="40" cy="40" r="40" fill="#5b21b6"/>' +
+        '<text x="40" y="46" font-family="Syne,sans-serif" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">' + initials + '</text>' +
+        '</svg>';
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // ── Bio counter ──
+    var bioInput = document.getElementById('bio-input');
+    var bioCounter = document.getElementById('bio-counter');
+    bioInput.addEventListener('input', function() {
+      var len = bioInput.value.length;
+      bioCounter.textContent = len + '/280';
+      bioCounter.className = len >= 280 ? 'at-limit' : len >= 224 ? 'near-limit' : '';
+      slSet('bio', bioInput.value);
+    });
+
+    // ── Avatar upload (client-side resize to 256×256, store in localStorage) ──
+    document.getElementById('avatar-file').addEventListener('change', function(e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() {
+          var MAX = 256;
+          var w = img.width, h = img.height;
+          if (w > MAX || h > MAX) {
+            if (w > h) { h = Math.round(h * MAX / w); w = MAX; }
+            else { w = Math.round(w * MAX / h); h = MAX; }
+          }
+          var canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          var dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          localStorage.setItem('profile.avatar', dataUrl);
+          document.getElementById('avatar-img').src = dataUrl;
+          showToast('Avatar updated ✓');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // ── Social links — localStorage persistence + https validation ──
+    var _socialPlatforms = ['linkedin','twitter','instagram','github','youtube','other'];
+
+    function slGet(k) { return localStorage.getItem('profile.' + k) || ''; }
+    function slSet(k, v) { localStorage.setItem('profile.' + k, v); }
+
+    _socialPlatforms.forEach(function(p) {
+      var inp = document.getElementById('social-' + p);
+      if (inp) {
+        inp.value = slGet('link_' + p);
+        inp.addEventListener('input', function() { slSet('link_' + p, inp.value); });
+      }
+    });
+
+    function slValidate() {
+      var err = document.getElementById('social-links-error');
+      err.style.display = 'none';
+      err.textContent = '';
+      var invalid = false;
+      _socialPlatforms.forEach(function(p) {
+        var inp = document.getElementById('social-' + p);
+        inp.classList.remove('input-error');
+      });
+      for (var i = 0; i < _socialPlatforms.length; i++) {
+        var p = _socialPlatforms[i];
+        var inp = document.getElementById('social-' + p);
+        var v = (inp && inp.value.trim()) || '';
+        if (v && !v.toLowerCase().startsWith('https://')) {
+          inp.classList.add('input-error');
+          invalid = true;
+        }
+      }
+      if (invalid) {
+        err.textContent = 'All links must start with https://';
+        err.style.display = 'block';
+        return false;
+      }
+      return true;
+    }
+
+    function slLoadFromStorage() {
+      _socialPlatforms.forEach(function(p) {
+        var inp = document.getElementById('social-' + p);
+        if (inp) inp.value = slGet('link_' + p) || '';
+      });
+    }
+
+    // Country select — real-time localStorage persistence
+    document.getElementById('country-select').addEventListener('change', function() {
+      var val = this.value;
+      slSet('country', val);
+      var flagMap = {
+        'Afghanistan':'🇦🇫','Albania':'🇦🇱','Algeria':'🇩🇿','Andorra':'🇦🇩','Angola':'🇦🇴',
+        'Antigua and Barbuda':'🇦🇬','Argentina':'🇦🇷','Armenia':'🇦🇲','Australia':'🇦🇺',
+        'Austria':'🇦🇹','Azerbaijan':'🇦🇿','Bahamas':'🇧🇸','Bahrain':'🇧🇭','Bangladesh':'🇧🇩',
+        'Barbados':'🇧🇧','Belarus':'🇧🇾','Belgium':'🇧🇪','Belize':'🇧🇿','Benin':'🇧🇯',
+        'Bhutan':'🇧🇹','Bolivia':'🇧🇴','Bosnia and Herzegovina':'🇧🇦','Botswana':'🇧🇼',
+        'Brazil':'🇧🇷','Brunei':'🇧🇳','Bulgaria':'🇧🇬','Burkina Faso':'🇧🇫','Burundi':'🇧🇯',
+        'Cabo Verde':'🇨🇻','Cambodia':'🇰🇭','Cameroon':'🇨🇲','Canada':'🇨🇦',
+        'Central African Republic':'🇨🇫','Chad':'🇹🇩','Chile':'🇨🇱','China':'🇨🇳',
+        'Colombia':'🇨🇴','Comoros':'🇰🇲','Congo (Congo-Brazzaville)':'🇨🇬','Congo (Democratic)':'🇨🇩',
+        "Cote d'Ivoire":'🇨🇮','Croatia':'🇭🇷','Cuba':'🇨🇺','Cyprus':'🇨🇾','Czech Republic':'🇨🇿','Czechia':'🇨🇿',
+        'Denmark':'🇩🇰','Djibouti':'🇩🇯','Dominica':'🇩🇲','Dominican Republic':'🇩🇴',
+        'Ecuador':'🇪🇨','Egypt':'🇪🇬','El Salvador':'🇸🇻','Equatorial Guinea':'🇬🇶',
+        'Eritrea':'🇪🇷','Estonia':'🇪🇪','Eswatini':'🇸🇿','Ethiopia':'🇪🇹','Fiji':'🇫🇯',
+        'Finland':'🇫🇮','France':'🇫🇷','Gabon':'🇬🇦','Gambia':'🇬🇲','Georgia':'🇬🇪',
+        'Germany':'🇩🇪','Ghana':'🇬🇭','Greece':'🇬🇷','Grenada':'🇬🇩','Guatemala':'🇬🇹',
+        'Guinea':'🇬🇳','Guinea-Bissau':'🇬🇼','Guyana':'🇬🇾','Haiti':'🇭🇹','Honduras':'🇭🇳',
+        'Hungary':'🇭🇺','Iceland':'🇮🇸','India':'🇮🇳','Indonesia':'🇮🇩','Iran':'🇮🇷',
+        'Iraq':'🇮🇶','Ireland':'🇮🇪','Israel':'🇮🇱','Italy':'🇮🇹','Jamaica':'🇯🇲',
+        'Japan':'🇯🇵','Jordan':'🇯🇴','Kazakhstan':'🇰🇿','Kenya':'🇰🇪','Kiribati':'🇰🇮',
+        'Kuwait':'🇰🇼','Kyrgyzstan':'🇰🇬','Laos':'🇱🇦','Latvia':'🇱🇻','Lebanon':'🇱🇧',
+        'Lesotho':'🇱🇸','Liberia':'🇱🇷','Libya':'🇱🇾','Liechtenstein':'🇱🇮','Lithuania':'🇱🇹',
+        'Luxembourg':'🇱🇺','Madagascar':'🇲🇬','Malawi':'🇲🇼','Malaysia':'🇲🇾','Maldives':'🇲🇻',
+        'Mali':'🇲🇱','Malta':'🇲🇹','Marshall Islands':'🇲🇭','Mauritania':'🇲🇷','Mauritius':'🇲🇺',
+        'Mexico':'🇲🇽','Micronesia':'🇫🇲','Moldova':'🇲🇩','Monaco':'🇲🇨','Mongolia':'🇲🇳',
+        'Montenegro':'🇲🇪','Morocco':'🇲🇦','Mozambique':'🇲🇿','Myanmar':'🇲🇲','Namibia':'🇳🇦',
+        'Nauru':'🇳🇷','Nepal':'🇳🇵','Netherlands':'🇳🇱','New Zealand':'🇳🇿','Nicaragua':'🇳🇮',
+        'Niger':'🇳🇪','Nigeria':'🇳🇬','North Korea':'🇰🇵','North Macedonia':'🇲🇰','Norway':'🇳🇴',
+        'Oman':'🇴🇲','Pakistan':'🇵🇰','Palau':'🇵🇼','Palestine':'🇵🇸','Panama':'🇵🇦',
+        'Papua New Guinea':'🇵🇬','Paraguay':'🇵🇾','Peru':'🇵🇪','Philippines':'🇵🇭','Poland':'🇵🇱',
+        'Portugal':'🇵🇹','Qatar':'🇶🇦','Romania':'🇷🇴','Russia':'🇷🇺','Rwanda':'🇷🇼',
+        'Saint Kitts and Nevis':'🇰🇳','Saint Lucia':'🇱🇨','Saint Vincent and the Grenadines':'🇻🇨',
+        'Samoa':'🇼🇸','San Marino':'🇸🇲','Sao Tome and Principe':'🇸🇹','Saudi Arabia':'🇸🇦',
+        'Senegal':'🇸🇳','Serbia':'🇷🇸','Seychelles':'🇸🇨','Sierra Leone':'🇸🇱','Singapore':'🇸🇬',
+        'Slovakia':'🇸🇰','Slovenia':'🇸🇮','Solomon Islands':'🇸🇧','Somalia':'🇸🇱','South Africa':'🇿🇦',
+        'South Korea':'🇰🇷','South Sudan':'🇸🇸','Spain':'🇪🇸','Sri Lanka':'🇱🇰','Sudan':'🇸🇩',
+        'Suriname':'🇸🇷','Sweden':'🇸🇪','Switzerland':'🇨🇭','Syria':'🇸🇾','Taiwan':'🇹🇼',
+        'Tajikistan':'🇹🇯','Tanzania':'🇹🇿','Thailand':'🇹🇭','Timor-Leste':'🇹🇱','Togo':'🇹🇬',
+        'Tonga':'🇹🇰','Trinidad and Tobago':'🇹🇹','Tunisia':'🇹🇳','Turkey':'🇹🇷','Turkmenistan':'🇹🇲',
+        'Tuvalu':'🇹🇻','Uganda':'🇺🇬','Ukraine':'🇺🇦','United Arab Emirates':'🇦🇪','United Kingdom':'🇬🇧',
+        'United States':'🇺🇸','Uruguay':'🇺🇾','Uzbekistan':'🇺🇿','Vanuatu':'🇻🇺','Vatican City':'🇻🇦',
+        'Venezuela':'🇻🇪','Vietnam':'🇻🇳','Yemen':'🇾🇪','Zambia':'🇿🇲','Zimbabwe':'🇿🇼'
+      };
+      slSet('flag', flagMap[val] || '');
+    });
+
+    function escHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // ── Load profile ──
+    fetch('/api/account', { credentials: 'include' })
+      .then(function(r) {
+        if (r.status === 401) { window.location.href = '/login?mode=signin'; return null; }
+        return r.json();
+      })
+      .then(function(data) {
+        if (!data) return;
+        _profile = data;
+        var name = data.full_name || '';
+        document.getElementById('display-name').textContent = name;
+        document.getElementById('avatar-img').src = data.avatar_url || makeInitialsSvg(name);
+
+        // Bio — prefer server value, fall back to localStorage
+        var bioVal = data.bio || slGet('bio') || '';
+        bioInput.value = bioVal;
+        var bioLen = bioInput.value.length;
+        bioCounter.textContent = bioLen + '/280';
+        bioCounter.className = bioLen >= 280 ? 'at-limit' : bioLen >= 224 ? 'near-limit' : '';
+
+        // Country — prefer server value, fall back to localStorage
+        var countryVal = data.country || slGet('country') || '';
+        document.getElementById('country-select').value = countryVal;
+        document.getElementById('show-country-toggle').checked = data.show_country !== false;
+
+        // Timmy SMS check-ins
+        if (document.getElementById('phone-input')) {
+          document.getElementById('phone-input').value = data.phone_number || '';
+          document.getElementById('sms-opt-in-toggle').checked = data.sms_opt_in === true;
+        }
+
+        // Social links — prefer server value, fall back to localStorage
+        slLoadFromStorage();
+
+        acLoadFriends();
+      })
+      .catch(function() { showToast('Failed to load profile', true); });
+
+    // Also fetch email from /auth/me
+    fetch('/auth/me', { credentials: 'include' })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (d && d.user) {
+          document.getElementById('display-email').textContent = d.user.email || '';
+          if (d.user.created_at) {
+            var d2 = new Date(d.user.created_at);
+            var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            document.getElementById('display-member-since').textContent = 'Member since ' + months[d2.getMonth()] + ' ' + d2.getFullYear();
+          }
+        }
+      })
+      .catch(function() {});
+
+    fetch('/api/account/streak', { credentials: 'include' })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        var card = document.getElementById('streak-stats-card');
+        if (!card) return;
+        var current = (d && d.current_streak) || 0;
+        var longest = (d && d.longest_streak) || 0;
+        document.getElementById('account-streak-current').textContent = current >= 1 ? '🔥 ' + current : '—';
+        document.getElementById('account-streak-longest').textContent = longest >= 1 ? longest : '—';
+        card.style.display = 'block';
+      })
+      .catch(function() {});
+
+    // ── Save ──
+    function saveProfile() {
+      // Validate https for all non-empty social links
+      if (!slValidate()) return;
+
+      var btn = document.getElementById('btn-save');
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+
+      // Persist country + flag to localStorage
+      var countryVal = document.getElementById('country-select').value;
+      slSet('country', countryVal);
+      var flagMap = {
+        'Afghanistan':'🇦🇫','Albania':'🇦🇱','Algeria':'🇩🇿','Andorra':'🇦🇩','Angola':'🇦🇴',
+        'Antigua and Barbuda':'🇦🇬','Argentina':'🇦🇷','Armenia':'🇦🇲','Australia':'🇦🇺',
+        'Austria':'🇦🇹','Azerbaijan':'🇦🇿','Bahamas':'🇧🇸','Bahrain':'🇧🇭','Bangladesh':'🇧🇩',
+        'Barbados':'🇧🇧','Belarus':'🇧🇾','Belgium':'🇧🇪','Belize':'🇧🇿','Benin':'🇧🇯',
+        'Bhutan':'🇧🇹','Bolivia':'🇧🇴','Bosnia and Herzegovina':'🇧🇦','Botswana':'🇧🇼',
+        'Brazil':'🇧🇷','Brunei':'🇧🇳','Bulgaria':'🇧🇬','Burkina Faso':'🇧🇫','Burundi':'🇧🇯',
+        'Cabo Verde':'🇨🇻','Cambodia':'🇰🇭','Cameroon':'🇨🇲','Canada':'🇨🇦',
+        'Central African Republic':'🇨🇫','Chad':'🇹🇩','Chile':'🇨🇱','China':'🇨🇳',
+        'Colombia':'🇨🇴','Comoros':'🇰🇲','Congo (Congo-Brazzaville)':'🇨🇬','Congo (Democratic)':'🇨🇩',
+        "Cote d'Ivoire":'🇨🇮','Croatia':'🇭🇷','Cuba':'🇨🇺','Cyprus':'🇨🇾','Czech Republic':'🇨🇿','Czechia':'🇨🇿',
+        'Denmark':'🇩🇰','Djibouti':'🇩🇯','Dominica':'🇩🇲','Dominican Republic':'🇩🇴',
+        'Ecuador':'🇪🇨','Egypt':'🇪🇬','El Salvador':'🇸🇻','Equatorial Guinea':'🇬🇶',
+        'Eritrea':'🇪🇷','Estonia':'🇪🇪','Eswatini':'🇸🇿','Ethiopia':'🇪🇹','Fiji':'🇫🇯',
+        'Finland':'🇫🇮','France':'🇫🇷','Gabon':'🇬🇦','Gambia':'🇬🇲','Georgia':'🇬🇪',
+        'Germany':'🇩🇪','Ghana':'🇬🇭','Greece':'🇬🇷','Grenada':'🇬🇩','Guatemala':'🇬🇹',
+        'Guinea':'🇬🇳','Guinea-Bissau':'🇬🇼','Guyana':'🇬🇾','Haiti':'🇭🇹','Honduras':'🇭🇳',
+        'Hungary':'🇭🇺','Iceland':'🇮🇸','India':'🇮🇳','Indonesia':'🇮🇩','Iran':'🇮🇷',
+        'Iraq':'🇮🇶','Ireland':'🇮🇪','Israel':'🇮🇱','Italy':'🇮🇹','Jamaica':'🇯🇲',
+        'Japan':'🇯🇵','Jordan':'🇯🇴','Kazakhstan':'🇰🇿','Kenya':'🇰🇪','Kiribati':'🇰🇮',
+        'Kuwait':'🇰🇼','Kyrgyzstan':'🇰🇬','Laos':'🇱🇦','Latvia':'🇱🇻','Lebanon':'🇱🇧',
+        'Lesotho':'🇱🇸','Liberia':'🇱🇷','Libya':'🇱🇾','Liechtenstein':'🇱🇮','Lithuania':'🇱🇹',
+        'Luxembourg':'🇱🇺','Madagascar':'🇲🇬','Malawi':'🇲🇼','Malaysia':'🇲🇾','Maldives':'🇲🇻',
+        'Mali':'🇲🇱','Malta':'🇲🇹','Marshall Islands':'🇲🇭','Mauritania':'🇲🇷','Mauritius':'🇲🇺',
+        'Mexico':'🇲🇽','Micronesia':'🇫🇲','Moldova':'🇲🇩','Monaco':'🇲🇨','Mongolia':'🇲🇳',
+        'Montenegro':'🇲🇪','Morocco':'🇲🇦','Mozambique':'🇲🇿','Myanmar':'🇲🇲','Namibia':'🇳🇦',
+        'Nauru':'🇳🇷','Nepal':'🇳🇵','Netherlands':'🇳🇱','New Zealand':'🇳🇿','Nicaragua':'🇳🇮',
+        'Niger':'🇳🇪','Nigeria':'🇳🇬','North Korea':'🇰🇵','North Macedonia':'🇲🇰','Norway':'🇳🇴',
+        'Oman':'🇴🇲','Pakistan':'🇵🇰','Palau':'🇵🇼','Palestine':'🇵🇸','Panama':'🇵🇦',
+        'Papua New Guinea':'🇵🇬','Paraguay':'🇵🇾','Peru':'🇵🇪','Philippines':'🇵🇭','Poland':'🇵🇱',
+        'Portugal':'🇵🇹','Qatar':'🇶🇦','Romania':'🇷🇴','Russia':'🇷🇺','Rwanda':'🇷🇼',
+        'Saint Kitts and Nevis':'🇰🇳','Saint Lucia':'🇱🇨','Saint Vincent and the Grenadines':'🇻🇨',
+        'Samoa':'🇼🇸','San Marino':'🇸🇲','Sao Tome and Principe':'🇸🇹','Saudi Arabia':'🇸🇦',
+        'Senegal':'🇸🇳','Serbia':'🇷🇸','Seychelles':'🇸🇨','Sierra Leone':'🇸🇱','Singapore':'🇸🇬',
+        'Slovakia':'🇸🇰','Slovenia':'🇸🇮','Solomon Islands':'🇸🇧','Somalia':'🇸🇱','South Africa':'🇿🇦',
+        'South Korea':'🇰🇷','South Sudan':'🇸🇸','Spain':'🇪🇸','Sri Lanka':'🇱🇰','Sudan':'🇸🇩',
+        'Suriname':'🇸🇷','Sweden':'🇸🇪','Switzerland':'🇨🇭','Syria':'🇸🇾','Taiwan':'🇹🇼',
+        'Tajikistan':'🇹🇯','Tanzania':'🇹🇿','Thailand':'🇹🇭','Timor-Leste':'🇹🇱','Togo':'🇹🇬',
+        'Tonga':'🇹🇴','Trinidad and Tobago':'🇹🇹','Tunisia':'🇹🇳','Turkey':'🇹🇷','Turkmenistan':'🇹🇲',
+        'Tuvalu':'🇹🇻','Uganda':'🇺🇬','Ukraine':'🇺🇦','United Arab Emirates':'🇦🇪','United Kingdom':'🇬🇧',
+        'United States':'🇺🇸','Uruguay':'🇺🇾','Uzbekistan':'🇺🇿','Vanuatu':'🇻🇺','Vatican City':'🇻🇦',
+        'Venezuela':'🇻🇪','Vietnam':'🇻🇳','Yemen':'🇾🇪','Zambia':'🇿🇲','Zimbabwe':'🇿🇼'
+      };
+      slSet('flag', flagMap[countryVal] || '');
+
+      var payload = {
+        bio: bioInput.value,
+        country: countryVal || null,
+        show_country: document.getElementById('show-country-toggle').checked,
+        link_linkedin: (document.getElementById('social-linkedin') && document.getElementById('social-linkedin').value.trim()) || null,
+        link_twitter: (document.getElementById('social-twitter') && document.getElementById('social-twitter').value.trim()) || null,
+        link_instagram: (document.getElementById('social-instagram') && document.getElementById('social-instagram').value.trim()) || null,
+        link_github: (document.getElementById('social-github') && document.getElementById('social-github').value.trim()) || null,
+        link_youtube: (document.getElementById('social-youtube') && document.getElementById('social-youtube').value.trim()) || null,
+        link_other: (document.getElementById('social-other') && document.getElementById('social-other').value.trim()) || null,
+        phone_number: (document.getElementById('phone-input') && document.getElementById('phone-input').value.trim()) || null,
+        sms_opt_in: !!(document.getElementById('sms-opt-in-toggle') && document.getElementById('sms-opt-in-toggle').checked)
+      };
+      fetch('/api/account', {
+        method: 'PATCH',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
+      .then(function(result) {
+        btn.disabled = false;
+        btn.textContent = 'Save Changes';
+        if (!result.ok) {
+          showToast(result.data.error || 'Save failed', true);
+        } else {
+          showToast('Profile updated ✓');
+          btn.textContent = 'Saved ✓';
+          setTimeout(function() { btn.textContent = 'Save Changes'; }, 2500);
+          if (result.data.avatar_url) {
+            document.getElementById('avatar-img').src = result.data.avatar_url;
+          }
+        }
+      })
+      .catch(function() {
+        btn.disabled = false;
+        btn.textContent = 'Save Changes';
+        showToast('Network error — try again', true);
+      });
+    }
+
+    // ── Toast ──
+    var _toastTimer = null;
+    function showToast(msg, isError) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'visible' + (isError ? ' error' : '');
+      clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(function() { el.className = ''; }, 3000);
+    }
+
+    // ── Friends section ──
+    var _acFlagMap = {
+      'Afghanistan':'🇦🇫','Albania':'🇦🇱','Algeria':'🇩🇿','Andorra':'🇦🇩','Angola':'🇦🇴',
+      'Antigua and Barbuda':'🇦🇬','Argentina':'🇦🇷','Armenia':'🇦🇲','Australia':'🇦🇺',
+      'Austria':'🇦🇹','Azerbaijan':'🇦🇿','Bahamas':'🇧🇸','Bahrain':'🇧🇭','Bangladesh':'🇧🇩',
+      'Barbados':'🇧🇧','Belarus':'🇧🇾','Belgium':'🇧🇪','Belize':'🇧🇿','Benin':'🇧🇯',
+      'Bhutan':'🇧🇹','Bolivia':'🇧🇴','Bosnia and Herzegovina':'🇧🇦','Botswana':'🇧🇼',
+      'Brazil':'🇧🇷','Brunei':'🇧🇳','Bulgaria':'🇧🇬','Burkina Faso':'🇧🇫','Burundi':'🇧🇯',
+      'Cabo Verde':'🇨🇻','Cambodia':'🇰🇭','Cameroon':'🇨🇲','Canada':'🇨🇦',
+      'Central African Republic':'🇨🇫','Chad':'🇹🇩','Chile':'🇨🇱','China':'🇨🇳',
+      'Colombia':'🇨🇴','Comoros':'🇰🇲','Congo (Congo-Brazzaville)':'🇨🇬',"Cote d'Ivoire":'🇨🇮',
+      'Croatia':'🇭🇷','Cuba':'🇨🇺','Cyprus':'🇨🇾','Czech Republic':'🇨🇿','Czechia':'🇨🇿',
+      'Denmark':'🇩🇰','Djibouti':'🇩🇯','Dominica':'🇩🇲','Dominican Republic':'🇩🇴',
+      'Ecuador':'🇪🇨','Egypt':'🇪🇬','El Salvador':'🇸🇻','Equatorial Guinea':'🇬🇶',
+      'Eritrea':'🇪🇷','Estonia':'🇪🇪','Eswatini':'🇸🇿','Ethiopia':'🇪🇹','Fiji':'🇫🇯',
+      'Finland':'🇫🇮','France':'🇫🇷','Gabon':'🇬🇦','Gambia':'🇬🇲','Georgia':'🇬🇪',
+      'Germany':'🇩🇪','Ghana':'🇬🇭','Greece':'🇬🇷','Grenada':'🇬🇩','Guatemala':'🇬🇹',
+      'Guinea':'🇬🇳','Guinea-Bissau':'🇬🇼','Guyana':'🇬🇾','Haiti':'🇭🇹','Honduras':'🇭🇳',
+      'Hungary':'🇭🇺','Iceland':'🇮🇸','India':'🇮🇳','Indonesia':'🇮🇩','Iran':'🇮🇷',
+      'Iraq':'🇮🇶','Ireland':'🇮🇪','Israel':'🇮🇱','Italy':'🇮🇹','Jamaica':'🇯🇲',
+      'Japan':'🇯🇵','Jordan':'🇯🇴','Kazakhstan':'🇰🇿','Kenya':'🇰🇪','Kiribati':'🇰🇮',
+      'Kuwait':'🇰🇼','Kyrgyzstan':'🇰🇬','Laos':'🇱🇦','Latvia':'🇱🇻','Lebanon':'🇱🇧',
+      'Lesotho':'🇱🇸','Liberia':'🇱🇷','Libya':'🇱🇾','Liechtenstein':'🇱🇮','Lithuania':'🇱🇹',
+      'Luxembourg':'🇱🇺','Madagascar':'🇲🇬','Malawi':'🇲🇼','Malaysia':'🇲🇾','Maldives':'🇲🇻',
+      'Mali':'🇲🇱','Malta':'🇲🇹','Marshall Islands':'🇲🇭','Mauritania':'🇲🇷','Mauritius':'🇲🇺',
+      'Mexico':'🇲🇽','Micronesia':'🇫🇲','Moldova':'🇲🇩','Monaco':'🇲🇨','Mongolia':'🇲🇳',
+      'Montenegro':'🇲🇪','Morocco':'🇲🇦','Mozambique':'🇲🇿','Myanmar':'🇲🇲','Namibia':'🇳🇦',
+      'Nauru':'🇳🇷','Nepal':'🇳🇵','Netherlands':'🇳🇱','New Zealand':'🇳🇿','Nicaragua':'🇳🇮',
+      'Niger':'🇳🇪','Nigeria':'🇳🇬','North Korea':'🇰🇵','North Macedonia':'🇲🇰','Norway':'🇳🇴',
+      'Oman':'🇴🇲','Pakistan':'🇵🇰','Palau':'🇵🇼','Palestine':'🇵🇸','Panama':'🇵🇦',
+      'Papua New Guinea':'🇵🇬','Paraguay':'🇵🇾','Peru':'🇵🇪','Philippines':'🇵🇭','Poland':'🇵🇱',
+      'Portugal':'🇵🇹','Qatar':'🇶🇦','Romania':'🇷🇴','Russia':'🇷🇺','Rwanda':'🇷🇼',
+      'Saint Kitts and Nevis':'🇰🇳','Saint Lucia':'🇱🇨','Saint Vincent and the Grenadines':'🇻🇨',
+      'Samoa':'🇼🇸','San Marino':'🇸🇲','Sao Tome and Principe':'🇸🇹','Saudi Arabia':'🇸🇦',
+      'Senegal':'🇸🇳','Serbia':'🇷🇸','Seychelles':'🇸🇨','Sierra Leone':'🇸🇱','Singapore':'🇸🇬',
+      'Slovakia':'🇸🇰','Slovenia':'🇸🇮','Solomon Islands':'🇸🇧','Somalia':'🇸🇴','South Africa':'🇿🇦',
+      'South Korea':'🇰🇷','South Sudan':'🇸🇸','Spain':'🇪🇸','Sri Lanka':'🇱🇰','Sudan':'🇸🇩',
+      'Suriname':'🇸🇷','Sweden':'🇸🇪','Switzerland':'🇨🇭','Syria':'🇸🇾','Taiwan':'🇹🇼',
+      'Tajikistan':'🇹🇯','Tanzania':'🇹🇿','Thailand':'🇹🇭','Timor-Leste':'🇹🇱','Togo':'🇹🇬',
+      'Tonga':'🇹🇴','Trinidad and Tobago':'🇹🇹','Tunisia':'🇹🇳','Turkey':'🇹🇷','Turkmenistan':'🇹🇲',
+      'Tuvalu':'🇹🇻','Uganda':'🇺🇬','Ukraine':'🇺🇦','United Arab Emirates':'🇦🇪','UAE':'🇦🇪',
+      'United Kingdom':'🇬🇧','UK':'🇬🇧','United States':'🇺🇸','USA':'🇺🇸',
+      'United States of America':'🇺🇸','Uruguay':'🇺🇾','Uzbekistan':'🇺🇿','Vanuatu':'🇻🇺',
+      'Vatican City':'🇻🇦','Venezuela':'🇻🇪','Vietnam':'🇻🇳','Yemen':'🇾🇪','Zambia':'🇿🇲',
+      'Zimbabwe':'🇿🇼'
+    };
+    function acFlag(country) { return _acFlagMap[country] || ''; }
+
+    function acMakeInitialsSvg(name) {
+      var parts = (name || '').trim().split(/\s+/);
+      var initials = parts.length >= 2
+        ? parts[0][0].toUpperCase() + parts[parts.length - 1][0].toUpperCase()
+        : (parts[0] || '?')[0].toUpperCase();
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">' +
+        '<circle cx="14" cy="14" r="14" fill="#5b21b6"/>' +
+        '<text x="14" y="18" font-family="Syne,sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">' + initials + '</text>' +
+        '</svg>'
+      );
+    }
+
+    function acLoadFriends() {
+      fetch('/api/friends/requests', { credentials: 'include' })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          var requests = d.requests || [];
+          var section = document.getElementById('account-friend-requests-section');
+          var list = document.getElementById('account-friend-requests-list');
+          if (!section || !list) return;
+          if (requests.length === 0) { section.style.display = 'none'; return; }
+          section.style.display = 'block';
+          var title = section.querySelector('.section-title');
+          if (title) title.textContent = 'Friend Requests (' + requests.length + ')';
+          var html = '';
+          for (var i = 0; i < requests.length; i++) {
+            var req = requests[i];
+            var flag = (req.requester_show_country && req.requester_country) ? acFlag(req.requester_country) + ' ' : '';
+            var avatar = req.requester_avatar
+              ? '<img class="friend-row-avatar" src="' + escHtml(req.requester_avatar) + '" alt="">'
+              : '<img class="friend-row-avatar" src="' + acMakeInitialsSvg(req.requester_name) + '" alt="">';
+            html += '<div class="friend-row">' +
+              avatar +
+              '<span class="friend-row-name">' + flag + escHtml(req.requester_name || 'Someone') + ' wants to be your friend</span>' +
+              '<button class="btn-friend-action btn-friend-accept" onclick="acAcceptFriend(' + req.requester_id + ')">Accept</button>' +
+              '<button class="btn-friend-action" onclick="acDeclineFriend(' + req.requester_id + ')">Decline</button>' +
+              '</div>';
+          }
+          list.innerHTML = html;
+        }).catch(function() {});
+
+      fetch('/api/friends', { credentials: 'include' })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          var friends = d.friends || [];
+          var empty = document.getElementById('account-friends-empty');
+          var list = document.getElementById('account-friends-list');
+          var title = document.querySelector('#account-friends-card > .section-title');
+          if (!list) return;
+          if (title) title.textContent = 'Friends (' + friends.length + ')';
+          if (friends.length === 0) { if (empty) empty.style.display = 'block'; list.innerHTML = ''; return; }
+          if (empty) empty.style.display = 'none';
+          var html = '';
+          for (var i = 0; i < friends.length; i++) {
+            var f = friends[i];
+            var flag = (f.friend_show_country && f.friend_country) ? acFlag(f.friend_country) + ' ' : '';
+            var avatar = f.friend_avatar
+              ? '<img class="friend-row-avatar" src="' + escHtml(f.friend_avatar) + '" alt="">'
+              : '<img class="friend-row-avatar" src="' + acMakeInitialsSvg(f.friend_name) + '" alt="">';
+            html += '<div class="friend-row">' +
+              avatar +
+              '<span class="friend-row-name">' + flag + escHtml(f.friend_name || 'Anonymous') + '</span>' +
+              '<button class="btn-friend-action" onclick="acRemoveFriend(' + f.friend_id + ')">Remove</button>' +
+              '</div>';
+          }
+          list.innerHTML = html;
+        }).catch(function() {});
+    }
+
+    function acAcceptFriend(requesterId) {
+      fetch('/api/friends/accept', {
+        method: 'POST', credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ requester_id: requesterId })
+      }).then(function() { acLoadFriends(); }).catch(function() { showToast('Failed to accept', true); });
+    }
+
+    function acDeclineFriend(requesterId) {
+      fetch('/api/friends/decline', {
+        method: 'POST', credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ requester_id: requesterId })
+      }).then(function() { acLoadFriends(); }).catch(function() { showToast('Failed to decline', true); });
+    }
+
+    function acRemoveFriend(friendId) {
+      fetch('/api/friends/remove', {
+        method: 'DELETE', credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ friend_id: friendId })
+      }).then(function() { acLoadFriends(); }).catch(function() { showToast('Failed to remove', true); });
+    }
+  </script>
+</body>
+</html>

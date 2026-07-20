@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sturdy Awareness</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <div class="popup-header">
+      <div class="timmy-logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="28" height="28" rx="7" fill="url(#logoGrad)"/>
+          <circle cx="14" cy="12" r="5" fill="rgba(255,255,255,0.25)"/>
+          <circle cx="11.5" cy="11" r="1.5" fill="white"/>
+          <circle cx="16.5" cy="11" r="1.5" fill="white"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28">
+              <stop stop-color="#7c3aed"/>
+              <stop offset="1" stop-color="#6366f1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="popup-title-group">
+        <div class="popup-title">Sturdy Awareness</div>
+        <div class="popup-subtitle" id="todayLabel">Today's browsing</div>
+      </div>
+    </div>
+
+    <!-- Current site -->
+    <div class="current-site" id="currentSite">
+      <div class="current-label">Current site</div>
+      <div class="current-name" id="currentDomain">—</div>
+      <div class="current-time" id="currentTime">0m</div>
+    </div>
+
+    <!-- Top sites list -->
+    <div class="sites-list" id="sitesList">
+      <div class="sites-label">Top sites today</div>
+      <div id="sitesListInner">
+        <div class="loading">Loading...</div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="settings-toggle" id="settingsToggle">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      <span>Nudge interval</span>
+    </div>
+
+    <div class="settings-panel" id="settingsPanel" style="display:none;">
+      <div class="settings-label">Ask "Still intentional?" every:</div>
+      <div class="interval-options" id="intervalOptions">
+        <button class="interval-btn" data-minutes="15">15m</button>
+        <button class="interval-btn active" data-minutes="30">30m</button>
+        <button class="interval-btn" data-minutes="45">45m</button>
+        <button class="interval-btn" data-minutes="60">60m</button>
+      </div>
+    </div>
+
+    <div class="popup-footer">
+      <span>All data stays in your browser</span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
