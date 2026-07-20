@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timmy — Digital Discipline Agent</title>
+<link rel="icon" href="/icons/icon.svg">
+<style>
+  :root{
+    --bg:#07070F; --panel:#12101F; --panel2:#181530; --line:rgba(255,255,255,.08);
+    --violet:#7C4DFF; --blue:#2979FF; --cyan:#00E5FF; --lilac:#B388FF;
+    --ink:#EDEBFF; --dim:#8C86B0;
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:
+      radial-gradient(1100px 620px at 50% -10%,#1B1440 0%,transparent 62%),var(--bg);
+    color:var(--ink);font-family:var(--font);display:flex;flex-direction:column;overflow:hidden}
+
+  header{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);flex:none}
+  header h1{font-size:15px;font-weight:650;margin:0;letter-spacing:.2px}
+  header .sub{font-size:11.5px;color:var(--dim);margin-top:1px}
+  .pill{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--panel)}
+  .dot{width:7px;height:7px;border-radius:50%;background:#4B4766}
+  .dot.on{background:#22E5A0;box-shadow:0 0 9px #22E5A0}
+
+  main{flex:1;display:grid;grid-template-columns:minmax(330px,420px) 1fr;min-height:0}
+
+  /* ── stage ───────────────────────────────────────── */
+  .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:22px;padding:26px;border-right:1px solid var(--line);min-height:0}
+  #timmy{width:min(300px,60vh);height:min(300px,60vh);filter:drop-shadow(0 22px 60px rgba(124,77,255,.34))}
+  .status{text-align:center;min-height:44px}
+  .status .s{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--lilac);font-weight:600}
+  .status .h{font-size:12.5px;color:var(--dim);margin-top:5px;max-width:280px}
+
+  .mic{width:72px;height:72px;border-radius:50%;border:1px solid rgba(124,77,255,.45);
+    background:linear-gradient(145deg,#241C4D,#160F33);color:var(--ink);cursor:pointer;
+    display:grid;place-items:center;transition:transform .16s,box-shadow .25s;flex:none}
+  .mic:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(124,77,255,.4)}
+  .mic[data-live="1"]{border-color:var(--cyan);box-shadow:0 0 0 5px rgba(0,229,255,.12),0 0 30px rgba(0,229,255,.4)}
+  .mic svg{width:26px;height:26px}
+  .lanes{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:320px}
+  .lane{font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:999px;
+    padding:5px 11px;background:var(--panel);cursor:pointer;transition:.15s}
+  .lane:hover{color:var(--ink);border-color:rgba(124,77,255,.5);background:var(--panel2)}
+
+  /* ── conversation ────────────────────────────────── */
+  .convo{display:flex;flex-direction:column;min-height:0}
+  #log{flex:1;overflow-y:auto;padding:26px 30px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
+  #log::-webkit-scrollbar{width:8px}
+  #log::-webkit-scrollbar-thumb{background:#241F45;border-radius:4px}
+  .msg{max-width:min(660px,88%);font-size:14.5px;line-height:1.62;padding:12px 16px;border-radius:14px;
+    animation:rise .26s cubic-bezier(.2,.9,.3,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .me{align-self:flex-end;background:linear-gradient(135deg,#3B2A80,#2A2064);
+    border:1px solid rgba(124,77,255,.4);border-bottom-right-radius:5px}
+  .tim{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:5px}
+  .tim.live::after{content:'▍';color:var(--violet);animation:blink .85s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .tool{align-self:flex-start;font-size:11px;color:var(--lilac);letter-spacing:.05em;
+    border:1px solid rgba(124,77,255,.3);border-radius:999px;padding:4px 12px;background:rgba(124,77,255,.09)}
+  .sys{align-self:center;font-size:11.5px;color:var(--dim);text-align:center;max-width:440px;line-height:1.6}
+  .sys a{color:var(--lilac)}
+
+  .composer{flex:none;border-top:1px solid var(--line);padding:16px 30px 20px;display:flex;gap:11px;align-items:flex-end}
+  #box{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:13px;color:var(--ink);
+    font-family:inherit;font-size:14.5px;padding:13px 15px;resize:none;max-height:150px;min-height:48px;outline:none}
+  #box:focus{border-color:rgba(124,77,255,.6);box-shadow:0 0 0 3px rgba(124,77,255,.12)}
+  #send{background:linear-gradient(135deg,var(--violet),var(--blue));border:0;border-radius:12px;
+    color:#fff;font-weight:600;font-size:14px;padding:0 22px;height:48px;cursor:pointer;flex:none}
+  #send:disabled{opacity:.4;cursor:not-allowed}
+  .foot{font-size:10.5px;color:#5D5880;padding:0 30px 14px;text-align:center}
+
+  @media (max-width:900px){
+    main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+    .stage{border-right:0;border-bottom:1px solid var(--line);padding:18px;gap:14px;flex-direction:row;flex-wrap:wrap}
+    #timmy{width:110px;height:110px}
+    .lanes{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Timmy</h1>
+    <div class="sub">Digital Discipline Agent</div>
+  </div>
+  <div class="pill"><span class="dot" id="dot"></span><span id="brain">checking brain…</span></div>
+</header>
+
+<main>
+  <section class="stage">
+    <div id="timmy"></div>
+    <div class="status">
+      <div class="s" id="stateLabel">IDLE</div>
+      <div class="h" id="hint">Hold the mic and talk, or type below.</div>
+    </div>
+    <button class="mic" id="mic" title="Push to talk (or press Space)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/>
+      </svg>
+    </button>
+    <div class="lanes">
+      <button class="lane" data-q="Where am I at today?">Discipline</button>
+      <button class="lane" data-q="How's my traffic this week?">Analytics</button>
+      <button class="lane" data-q="Teach me something I should know today.">Tutoring</button>
+      <button class="lane" data-q="Give me three hooks for a Short about discipline.">Marketing</button>
+    </div>
+  </section>
+
+  <section class="convo">
+    <div id="log"></div>
+    <div class="composer">
+      <textarea id="box" rows="1" placeholder="Tell Timmy what you're doing…"></textarea>
+      <button id="send">Send</button>
+    </div>
+    <div class="foot">Timmy uses tools to read your real numbers. He will tell you when he doesn't have data.</div>
+  </section>
+</main>
+
+<script src="/js/timmy-avatar.js"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const log = $('#log'), box = $('#box'), sendBtn = $('#send'), micBtn = $('#mic');
+  const stateLabel = $('#stateLabel'), hint = $('#hint');
+
+  const timmy = TimmyAvatar.mount($('#timmy'));
+  let history = [], busy = false, voiceOn = true;
+
+  const HINTS = {
+    idle:      'Hold the mic and talk, or type below.',
+    listening: 'Listening. Release when you\'re done.',
+    thinking:  'Thinking. Checking your real numbers.',
+    speaking:  'Speaking. Click the mic to cut him off.'
+  };
+  function setState(s) {
+    timmy.setState(s);
+    stateLabel.textContent = s.toUpperCase();
+    hint.textContent = HINTS[s] || '';
+  }
+
+  // ── transcript ────────────────────────────────────────────
+  function bubble(cls, text) {
+    const d = document.createElement('div');
+    d.className = 'msg ' + cls;
+    d.textContent = text || '';
+    log.appendChild(d); log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  function chip(name) {
+    const d = document.createElement('div');
+    d.className = 'tool';
+    d.textContent = '⚙ ' + name.replace(/_/g, ' ');
+    log.appendChild(d); log.scrollTop = log.scrollHeight;
+  }
+  function sys(html) {
+    const d = document.createElement('div');
+    d.className = 'sys'; d.innerHTML = html;
+    log.appendChild(d); log.scrollTop = log.scrollHeight;
+  }
+
+  // ── mouth: SpeechSynthesis, chunked ───────────────────────
+  // Chrome silently kills utterances longer than ~15s, so we speak in sentence
+  // chunks and queue them. Word boundaries drive the avatar's glow — that pulse
+  // is real speech timing, not a decorative animation.
+  const synth = window.speechSynthesis;
+  let voice = null;
+  function pickVoice() {
+    if (!synth) return;
+    const vs = synth.getVoices();
+    voice = vs.find((v) => /en-GB/i.test(v.lang) && /male|daniel|arthur|george/i.test(v.name))
+         || vs.find((v) => /en-US/i.test(v.lang) && /male|david|guy|eric/i.test(v.name))
+         || vs.find((v) => /^en/i.test(v.lang)) || vs[0] || null;
+  }
+  if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; }
+
+  function speak(text) {
+    if (!synth || !voiceOn || !text.trim()) return;
+    synth.cancel();
+    const chunks = text.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]?/g) || [text];
+    const merged = [];
+    chunks.forEach((c) => {
+      const last = merged[merged.length - 1];
+      if (last && (last + c).length < 170) merged[merged.length - 1] = last + c;
+      else merged.push(c);
+    });
+    merged.forEach((part, i) => {
+      const u = new SpeechSynthesisUtterance(part.trim());
+      if (voice) u.voice = voice;
+      u.rate = 1.02; u.pitch = 0.72;                 // low and steady — he's a silverback
+      u.onboundary = () => timmy.pulse(0.55 + Math.random() * 0.45);
+      if (i === merged.length - 1) u.onend = () => setState('idle');
+      u.onerror = () => setState('idle');
+      synth.speak(u);
+    });
+  }
+
+  // ── ears: SpeechRecognition + real mic amplitude ──────────
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, micStream = null, heard = '';
+
+  async function startListening() {
+    if (busy) return;
+    if (!SR) { hint.textContent = 'This browser has no speech recognition. Type instead.'; return; }
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      timmy.attachMicStream(micStream);            // real RMS drives the ring
+    } catch (e) { hint.textContent = 'Mic blocked. Type instead.'; return; }
+
+    heard = '';
+    rec = new SR();
+    rec.continuous = true; rec.interimResults = true; rec.lang = 'en-US';
+    rec.onresult = (e) => {
+      let t = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript;
+      heard = t;
+      box.value = t;
+    };
+    rec.onerror = () => stopListening(false);
+    try { rec.start(); micBtn.dataset.live = '1'; setState('listening'); } catch (e) {}
+  }
+
+  function stopListening(submit) {
+    micBtn.dataset.live = '0';
+    if (rec) { try { rec.stop(); } catch (e) {} rec = null; }
+    if (micStream) { micStream.getTracks().forEach((t) => t.stop()); micStream = null; }
+    timmy.detachMic();
+    const said = heard.trim(); heard = '';
+    if (submit && said) { box.value = ''; ask(said); }
+    else setState('idle');
+  }
+
+  // ── the conversation loop ─────────────────────────────────
+  async function ask(text) {
+    if (busy || !text.trim()) return;
+    busy = true; sendBtn.disabled = true;
+    if (synth) synth.cancel();
+
+    bubble('me', text);
+    history.push({ role: 'user', content: text });
+    setState('thinking');
+
+    const out = bubble('tim', '');
+    out.classList.add('live');
+    let full = '', started = false;
+
+    try {
+      const r = await fetch('/api/jarvis/chat', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ history })
+      });
+      const reader = r.body.getReader(), dec = new TextDecoder();
+      let buf = '';
+
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let nl;
+        while ((nl = buf.indexOf('\n')) !== -1) {
+          const line = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1);
+          if (!line.startsWith('data:')) continue;
+          let ev; try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; }
+
+          if (ev.type === 'delta') {
+            if (!started) { started = true; setState('speaking'); }
+            full += ev.text; out.textContent = full; log.scrollTop = log.scrollHeight;
+          } else if (ev.type === 'tool') {
+            chip(ev.name);
+          } else if (ev.type === 'ui') {
+            handleUI(ev);
+          } else if (ev.type === 'error') {
+            out.textContent = full || ('Brain error: ' + ev.message);
+          }
+        }
+      }
+    } catch (e) {
+      out.textContent = 'Could not reach Timmy: ' + e.message;
+    }
+
+    out.classList.remove('live');
+    if (full) { history.push({ role: 'assistant', content: full }); speak(full); }
+    else setState('idle');
+    if (!synth || !voiceOn) setState('idle');
+    busy = false; sendBtn.disabled = false; box.focus();
+  }
+
+  // Tools can act on the UI. These are real actions, not descriptions of actions.
+  function handleUI(ev) {
+    if (ev.command === 'navigate' && ev.payload && ev.payload.screen) {
+      sys('Opening <a href="/' + ev.payload.screen + '">' + ev.payload.screen + '</a> …');
+      setTimeout(() => { location.href = '/' + ev.payload.screen; }, 1400);
+    }
+    if (ev.command === 'start_timer' && ev.payload) {
+      sys('⏱ Timer armed: <b>' + ev.payload.minutes + ' minutes</b>'
+        + (ev.payload.label ? ' — ' + ev.payload.label : ''));
+      if (window.SturdyWorld) window.SturdyWorld.emit('focus_start', { plannedSec: ev.payload.minutes * 60 });
+    }
+  }
+
+  // ── wiring ────────────────────────────────────────────────
+  sendBtn.onclick = () => { const v = box.value.trim(); if (v) { box.value = ''; ask(v); } };
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendBtn.click(); }
+  });
+  box.addEventListener('input', () => {
+    box.style.height = 'auto'; box.style.height = Math.min(150, box.scrollHeight) + 'px';
+  });
+
+  micBtn.addEventListener('mousedown', startListening);
+  micBtn.addEventListener('mouseup',  () => stopListening(true));
+  micBtn.addEventListener('mouseleave', () => { if (rec) stopListening(true); });
+  micBtn.addEventListener('touchstart', (e) => { e.preventDefault(); startListening(); });
+  micBtn.addEventListener('touchend',   (e) => { e.preventDefault(); stopListening(true); });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && document.activeElement !== box && !rec) { e.preventDefault(); startListening(); }
+  });
+  document.addEventListener('keyup', (e) => {
+    if (e.code === 'Space' && rec) { e.preventDefault(); stopListening(true); }
+  });
+
+  document.querySelectorAll('.lane').forEach((b) =>
+    b.addEventListener('click', () => ask(b.dataset.q)));
+
+  // ── boot ──────────────────────────────────────────────────
+  fetch('/api/jarvis/status').then((r) => r.json()).then((s) => {
+    $('#dot').className = 'dot' + (s.ai ? ' on' : '');
+    $('#brain').textContent = s.ai ? (s.models.fast.split('-').slice(0, 3).join(' ')) : 'no API key';
+    if (!s.ai) {
+      sys('Timmy has no brain yet. Set <b>ANTHROPIC_API_KEY</b> and restart the server. '
+        + 'He will still answer — honestly — but without AI.');
+    } else {
+      sys(s.tools.length + ' tools online across discipline, analytics, tutoring and marketing.');
+    }
+  }).catch(() => { $('#brain').textContent = 'server offline'; });
+
+  setState('idle');
+  box.focus();
+})();
+</script>
+</body>
+</html>

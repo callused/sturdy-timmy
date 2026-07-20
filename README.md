@@ -33,11 +33,47 @@ Open **http://localhost:3000** — that's it.
 | Route | What you'll see |
 |:--|:--|
 | **`/`** | Timmy Lite — the focus app, with the whole living world running |
+| **`/jarvis`** | **Talk to Timmy.** Voice + text, four skill lanes, the gorilla lights up |
 | **`/hero`** | *Timmy's Sunset Study Drift* — the 12-second cinematic hero loop |
 | **`/download`** | Download page + the Timmy Buddy Chrome extension |
 | **`/account`** | Profile, country, socials, Timmy SMS opt-in |
 | **`/demo`** | The 15-second product demo |
 | **`/health`** | `{"status":"healthy"}` |
+
+---
+
+## 🗣 Jarvis — talk to Timmy
+
+Open **`/jarvis`**. Hold the mic (or the spacebar) and speak. Timmy listens, thinks,
+answers out loud, and the gorilla lights up the whole time.
+
+**Four state, four looks — and each one is driven by real signal:**
+
+| State | The light | What drives it |
+|:--|:--|:--|
+| `idle` | Slow violet breath | — |
+| `listening` | Cyan ring + live amplitude arc | **Your actual mic RMS** via a WebAudio AnalyserNode |
+| `thinking` | Rotating scan arc | Waiting on the model — honestly labelled, not fake audio |
+| `speaking` | White-hot eyes, blooming ring | **Real word-boundary events** from the speech engine |
+
+Nothing on that avatar is a decorative sine wave. If there's no signal, the ring stays flat.
+
+**Timmy has tools, so he can act — not just describe acting:**
+
+| Lane | He can actually |
+|:--|:--|
+| 🎯 **Discipline** | Read your streak and today's goal, set a goal, **start the timer on screen** |
+| 📊 **Analytics** | Count real events by type over a window, report users / waitlist / who's live now |
+| 📚 **Tutoring** | Explain, then save the note so it survives a restart, and recall it later |
+| 🎬 **Marketing** | Draft hooks and scripts, file them by lane, pull them back up |
+| 🧠 **Memory** | Remember durable facts about you so he stops asking the same question twice |
+
+Every tool reads or writes the real store. If the data isn't there, Timmy says so —
+he is explicitly instructed never to invent a number.
+
+```bash
+node services/jarvis-skills.test.js     # 23 assertions proving exactly that
+```
 
 ---
 

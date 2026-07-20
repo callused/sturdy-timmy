@@ -18,6 +18,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const url = require('url');
+const jarvisBrain = require('./services/jarvis-brain');
+const jarvisSkills = require('./services/jarvis-skills');
 
 const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
@@ -130,7 +132,8 @@ const PAGES = {
   '/blog': 'blog/index.html', '/admin': 'admin.html', '/boundaries': 'boundaries.html',
   '/protocols': 'protocols.html', '/action-log': 'action-log.html',
   '/accountability': 'accountability.html', '/mind-map': 'mind-map.html',
-  '/reset-password': 'reset-password.html', '/landing': 'index.html'
+  '/reset-password': 'reset-password.html', '/landing': 'index.html',
+  '/jarvis': 'jarvis.html'
 };
 
 function serveStatic(req, res, pathname) {
@@ -185,6 +188,63 @@ async function timmyCheckin(user) {
 }
 
 // ── API ──────────────────────────────────────────────────────
+// ── Jarvis: streaming conversation over SSE ──────────────────
+// Streams token-by-token so the gorilla can light up in real time rather than
+// popping in after a silent pause.
+async function jarvisChat(req, res, me, body) {
+  const history = Array.isArray(body.history) ? body.history.slice(-20) : [];
+  const userName = (me && (me.name || me.first_name)) || body.name || 'Philippe';
+  const userId = (me && me.id) || 'local';
+
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream; charset=utf-8',
+    'Cache-Control': 'no-cache, no-transform',
+    Connection: 'keep-alive',
+    'X-Accel-Buffering': 'no'
+  });
+  const emit = (type, data) => res.write(`data: ${JSON.stringify({ type, ...data })}\n\n`);
+
+  // Honest fallback: no key means no AI, and we say so — we never fake a brain.
+  if (!jarvisBrain.isConfigured()) {
+    const goal = (DB.goals[userId] && (DB.goals[userId].goal || DB.goals[userId])) || null;
+    emit('meta', { ai: false, model: null });
+    emit('delta', {
+      text: goal
+        ? `${userName}. I can hear you, but my brain isn't plugged in — no API key set. You said: "${goal}". That promise is still open. Start the clock.`
+        : `${userName}. I can hear you, but my brain isn't plugged in yet. Set ANTHROPIC_API_KEY and restart me. Until then: name the one thing that matters today.`
+    });
+    emit('done', { ai: false, toolCalls: [] });
+    return res.end();
+  }
+
+  const uiQueue = [];
+  const ctx = {
+    userId, userName,
+    read: (k) => DB[k],
+    write: (k, v) => { DB[k] = v; saveDB(); },
+    ui: (command, payload) => uiQueue.push({ command, payload })
+  };
+  const skills = jarvisSkills.createSkills(ctx);
+
+  try {
+    const out = await jarvisBrain.converse({
+      history,
+      userName: userName + jarvisSkills.memoryPreamble(ctx),
+      tools: skills.schemas,
+      deep: !!body.deep,
+      runTool: (name, input) => skills.run(name, input),
+      onDelta: (t) => emit('delta', { text: t }),
+      onTool: (t) => emit('tool', { name: t.name, input: t.input })
+    });
+    uiQueue.forEach((u) => emit('ui', u));
+    emit('done', { ai: true, model: out.model, toolCalls: out.toolCalls.map((c) => c.name) });
+  } catch (e) {
+    console.error('[jarvis]', e.message);
+    emit('error', { message: e.message });
+  }
+  res.end();
+}
+
 async function api(req, res, pathname, query) {
   const me = currentUser(req);
   const body = ['POST', 'PATCH', 'PUT', 'DELETE'].includes(req.method) ? await readBody(req) : {};
@@ -394,6 +454,18 @@ async function api(req, res, pathname, query) {
       return send(res, 200, { status: 'healthy', mode: 'local-dev' });
     case '/api/admin/messages':
       return send(res, 200, { messages: DB.messages.slice(-100) });
+
+    // ── JARVIS ──────────────────────────────────────────────
+    case '/api/jarvis/status':
+      return send(res, 200, {
+        ai: jarvisBrain.isConfigured(),
+        models: jarvisBrain.MODELS,
+        tools: jarvisSkills.SCHEMAS.map((s) => s.name),
+        lanes: ['discipline', 'analytics', 'tutoring', 'marketing']
+      });
+
+    case '/api/jarvis/chat':
+      return jarvisChat(req, res, me, body);
 
     default:
       console.log('[dev] unhandled API:', req.method, pathname);
