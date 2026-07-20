@@ -167,9 +167,11 @@
   <div class="brand"><i></i>SturdyBuddy</div>
   <a class="n" href="#origin">Origin</a>
   <a class="n" href="#gear">Gear</a>
+  <a class="n" href="#family">Family</a>
   <a class="n" href="#paths">Paths</a>
   <a class="n" href="/jarvis">Talk to Timmy</a>
   <div class="sp"></div>
+  <a class="btn o" href="/setup" style="padding:8px 14px">Set up Timmy</a>
   <a class="btn p" href="/app">Enter the Canopy</a>
 </nav>
 
@@ -212,16 +214,16 @@
   <a class="scrollcue" href="#glow">THE GLOW<span>↓</span></a>
 </header>
 
-<!-- ══ 2. THE GLOW ══ -->
-<section class="glowsec" id="glow">
+<!-- ══ 2. THE PRACTICE ══ -->
+<section class="glowsec" id="practice">
   <div class="wrap twocol">
     <div class="reveal">
-      <div class="eyebrow" style="color:var(--glow)">Chapter Two</div>
-      <h2>It never attacked. It just kept being <em>interesting</em>.</h2>
-      <p class="lede">A light appeared between the roots and showed the Sturdys wonderful things. True things.
-         Things from far away and long ago — and not one of them was the thing they had climbed for.</p>
-      <p class="lede" style="margin-top:16px">The first Sturdy to look down did not fall. She simply stayed
-         one more moment, and then one more. The Canopy did not fall either. It emptied.</p>
+      <div class="eyebrow" style="color:var(--glow)">Why Timmy exists</div>
+      <h2>Civilization isn't in our past. It's our <em>practice</em>.</h2>
+      <p class="lede">Humans built wonders and made a mess of the same century. Before their world failed,
+         they saved everything worth keeping — the music and the mistakes both — and sent it to the stars.</p>
+      <p class="lede" style="margin-top:16px">What grew from those seeds isn't a lecture about discipline.
+         It's a family that practices it, out loud, and forgives the days it slips. Timmy is one of them.</p>
     </div>
     <div class="reveal">
       <div class="quote">
@@ -229,9 +231,8 @@
         <small>— the only promise that matters</small>
       </div>
       <p class="lede" style="margin-top:26px;font-size:15px">
-        Rest is not the enemy. Nobody here will shame you for going down —
-        every Sturdy has gone down, including him. The enemy is the hour that
-        passes without anyone choosing it.</p>
+        Nobody here will shame you for drifting — the whole troop drifts, loudly, on page four.
+        The point was never to be perfect. It's to keep practicing. That is the entire religion of the jungle.</p>
     </div>
   </div>
 </section>
@@ -241,11 +242,24 @@
   <div class="wrap">
     <div class="reveal">
       <div class="eyebrow">The Origin</div>
-      <h2>Six chapters. One climb.</h2>
-      <p class="lede">The story of how the Canopy emptied, and who went back up first.
-         Written now, illustrated as we go — nothing here pretends to be finished before it is.</p>
+      <h2>How the jungle began.</h2>
+      <p class="lede">Four pages: the fall of humanity, the Sturdy Seeds that carried us to the stars,
+         the day they landed, and the family that grew. Turn the pages with your arrow keys.</p>
+      <a class="btn g reveal" href="/comic" style="margin-top:22px">Read the origin →</a>
     </div>
     <div class="rail" id="chapters"></div>
+  </div>
+</section>
+
+<!-- ══ 3.5 THE FAMILY ══ -->
+<section id="family" style="background:linear-gradient(180deg,var(--canopy),#0A1B13,var(--canopy))">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">The Troop</div>
+      <h2>Meet the family.</h2>
+      <p class="lede">One team, one jungle, one purpose — and seven very different ways of getting there.</p>
+    </div>
+    <div class="grid" id="family-grid" style="margin-top:34px"></div>
   </div>
 </section>
 
@@ -369,16 +383,25 @@
   }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-  /* ── comic chapters ── */
-  fetch('/api/lore/chapters').then((r) => r.json()).then((d) => {
-    $('#chapters').innerHTML = d.chapters.map((c) => `
+  /* ── origin pages + the family ── */
+  fetch('/api/lore/pages').then((r) => r.json()).then((d) => {
+    $('#chapters').innerHTML = d.pages.map((c) => `
       <a class="ch reveal" href="/comic#${c.id}">
-        <div class="num">CHAPTER ${String(c.n).padStart(2, '0')}</div>
+        <div class="num">PAGE ${String(c.n).padStart(2, '0')}</div>
         <h3>${c.title}</h3>
         <p>${c.hook}</p>
-        <div class="state ${c.art ? 'art' : ''}"><i></i>${c.art ? 'ILLUSTRATED' : 'WRITTEN · ART IN PROGRESS'}</div>
+        <div class="state ${c.art ? 'art' : ''}"><i></i>${c.art ? 'ILLUSTRATED' : 'WRITTEN · DROP YOUR ART'}</div>
       </a>`).join('');
-    document.querySelectorAll('#chapters .reveal').forEach((el) => io.observe(el));
+
+    $('#family-grid').innerHTML = (d.family || []).map((f) => `
+      <div class="item reveal">
+        <div class="halo" style="background:${f.accent}"></div>
+        <span class="badge" style="color:${f.accent};background:${f.accent}1F;border:1px solid ${f.accent}44">${f.name}</span>
+        <h4 style="margin-top:12px">${f.role}</h4>
+        <div class="lore">“${f.line}”</div>
+      </div>`).join('');
+
+    document.querySelectorAll('#chapters .reveal,#family-grid .reveal').forEach((el) => io.observe(el));
   }).catch(() => { $('#chapters').innerHTML = '<p class="lede">The story is offline right now.</p>'; });
 
   /* ── vitrine: real counts, locked items silhouetted ── */

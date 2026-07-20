@@ -417,7 +417,7 @@
     if (!s.available) {
       liveBtn.disabled = true;
       liveBtn.title = s.reason || 'live voice unavailable';
-      liveLabel.textContent = 'Live voice — ' + (s.key ? 'needs Node 22+' : 'no Gemini key');
+      liveLabel.textContent = 'Live voice — ' + (s.key ? 'needs Node 22+' : 'add a key in Setup');
       return;
     }
     // Key present but the wrong shape: say so now, not in an hour when it expires.
@@ -428,8 +428,8 @@
     $('#dot').className = 'dot' + (s.ai ? ' on' : '');
     $('#brain').textContent = s.ai ? (s.models.fast.split('-').slice(0, 3).join(' ')) : 'no API key';
     if (!s.ai) {
-      sys('Timmy has no brain yet. Set <b>ANTHROPIC_API_KEY</b> and restart the server. '
-        + 'He will still answer — honestly — but without AI.');
+      sys('Timmy has no brain yet. <a href="/setup"><b>Set up a key in 2 minutes →</b></a> '
+        + 'Any provider works — he recognizes it on his own. He\'ll still answer honestly until then.');
     } else {
       sys(s.tools.length + ' tools online across discipline, analytics, tutoring and marketing.');
     }

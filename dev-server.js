@@ -49,6 +49,40 @@ const geminiLive = require('./services/gemini-live');
 const wsServer = require('./services/ws-server');
 const gear = require('./services/gear');
 const lore = require('./services/lore');
+const keycheck = require('./services/keycheck');
+
+// ── local-only guard ─────────────────────────────────────────
+// The setup + comic-save endpoints write to disk (.env, /comic). They must ONLY
+// ever run for a request coming from this machine, so a deployed server can never
+// be told to write a secret by a random visitor.
+function isLocalReq(req) {
+  const a = (req.socket && req.socket.remoteAddress) || '';
+  return a === '127.0.0.1' || a === '::1' || a === '::ffff:127.0.0.1';
+}
+
+// ── safe .env writer ─────────────────────────────────────────
+// Merges one key into .env without clobbering the rest. Never logs the value.
+function writeEnvKey(name, value) {
+  const file = path.join(ROOT, '.env');
+  let lines = [];
+  try { if (fs.existsSync(file)) lines = fs.readFileSync(file, 'utf8').split(/\r?\n/); } catch (e) {}
+  let found = false;
+  lines = lines.map((l) => {
+    if (new RegExp('^\\s*' + name + '\\s*=').test(l)) { found = true; return `${name}=${value}`; }
+    return l;
+  });
+  if (!found) {
+    if (lines.length && lines[lines.length - 1].trim() !== '') lines.push('');
+    lines.push(`${name}=${value}`);
+  }
+  fs.writeFileSync(file, lines.join('\n'));
+  process.env[name] = value;   // live for this run, so no restart needed for reads via process.env
+}
+
+// comic pages live here; the drag-drop saves into it. Computed lazily because
+// PUBLIC is declared further down — a plain const here would hit the temporal
+// dead zone and crash at boot (which node --check does NOT catch).
+function comicDir() { return path.join(PUBLIC, 'comic'); }
 
 const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
@@ -163,7 +197,8 @@ const PAGES = {
   '/accountability': 'accountability.html', '/mind-map': 'mind-map.html',
   '/reset-password': 'reset-password.html', '/landing': 'index.html',
   '/jarvis': 'jarvis.html',
-  '/jungle': 'jungle.html', '/canopy': 'jungle.html', '/comic': 'comic.html'
+  '/jungle': 'jungle.html', '/canopy': 'jungle.html', '/comic': 'comic.html',
+  '/setup': 'setup.html', '/keys': 'setup.html'
 };
 
 function serveStatic(req, res, pathname) {
@@ -529,12 +564,75 @@ async function api(req, res, pathname, query) {
       return send(res, result.ok ? 200 : 409, result);
     }
 
-    case '/api/lore/chapters':
-      return send(res, 200, { canon: lore.CANON, chapters: lore.chapters(DB.comic_art || {}) });
+    case '/api/lore/pages':
+    case '/api/lore/chapters': {
+      // art index = which page images actually exist on disk right now
+      const art = {};
+      try {
+        for (const p of lore.PAGES) {
+          if (fs.existsSync(path.join(comicDir(), p.image))) art[p.image] = true;
+        }
+      } catch (e) {}
+      const pages = lore.pages(art);
+      return send(res, 200, { canon: lore.CANON, family: lore.FAMILY, pages, chapters: pages, dev: isLocalReq(req) });
+    }
 
-    case '/api/lore/chapter': {
-      const c = lore.chapter(query.id);
-      return c ? send(res, 200, c) : send(res, 404, { error: 'no such chapter' });
+    case '/api/lore/chapter':
+    case '/api/lore/page': {
+      const c = lore.page(query.id);
+      return c ? send(res, 200, c) : send(res, 404, { error: 'no such page' });
+    }
+
+    // dev-only: save a dropped comic page image into public/comic/
+    case '/api/comic/save': {
+      if (!isLocalReq(req)) return send(res, 403, { ok: false, note: 'comic save is local-only' });
+      const n = Math.max(1, Math.min(lore.PAGES.length, parseInt(body.page, 10) || 0));
+      const m = /^data:image\/(png|jpe?g|webp);base64,([A-Za-z0-9+/=]+)$/.exec(body.dataUrl || '');
+      if (!n || !m) return send(res, 400, { ok: false, note: 'need {page, dataUrl}' });
+      try {
+        fs.mkdirSync(comicDir(), { recursive: true });
+        // normalise every page to origin-N.png so lore.js image names line up
+        const buf = Buffer.from(m[2], 'base64');
+        if (buf.length > 12 * 1024 * 1024) return send(res, 413, { ok: false, note: 'image over 12MB' });
+        fs.writeFileSync(path.join(comicDir(), `origin-${n}.png`), buf);
+        return send(res, 200, { ok: true, page: n, saved: `origin-${n}.png` });
+      } catch (e) { return send(res, 500, { ok: false, note: e.message }); }
+    }
+
+    // ── API KEYS (multi-provider) ───────────────────────────
+    case '/api/key/status':
+      return send(res, 200, {
+        providers: keycheck.PROVIDERS,
+        present: {
+          anthropic: !!(process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_API_KEY),
+          gemini: !!(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY)
+        },
+        dev: isLocalReq(req)
+      });
+
+    case '/api/key/check': {
+      // recognises the key; never stores or echoes it
+      const d = keycheck.detect(body.key || '');
+      return send(res, 200, {
+        ok: d.ok, provider: d.provider, label: d.label, powers: d.powers,
+        mode: d.mode, note: d.note
+      });
+    }
+
+    case '/api/key/save': {
+      if (!isLocalReq(req)) return send(res, 403, { ok: false, note: 'Key save is local-only. On a hosted server, set the key as an environment variable instead.' });
+      const key = String(body.key || '').trim();
+      const d = keycheck.detect(key);
+      const envName = keycheck.envFor(key, body.provider);
+      if (!key || !envName || (!d.ok && d.provider !== 'openai')) {
+        return send(res, 400, { ok: false, note: d.note || 'Unrecognized key.' });
+      }
+      if (d.provider === 'openai') return send(res, 400, { ok: false, note: 'OpenAI isn\'t wired into Timmy yet.' });
+      try {
+        writeEnvKey(envName, key);
+        console.log(`[setup] wrote ${envName} = ${keycheck.mask(key)}`);   // masked — never the real value
+        return send(res, 200, { ok: true, provider: d.provider, label: d.label, env: envName, restart: envName === 'GEMINI_API_KEY' });
+      } catch (e) { return send(res, 500, { ok: false, note: e.message }); }
     }
 
     case '/api/jarvis/live-status': {

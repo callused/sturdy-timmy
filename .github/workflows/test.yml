@@ -27,6 +27,9 @@ jobs:
       - name: Gear, scarcity and tier tests
         run: node services/gear.test.js
 
+      - name: Lore canon + multi-provider key tests
+        run: node services/lore.test.js
+
       - name: Syntax check every world module
         run: |
           node --check public/js/sturdy-connect.js
@@ -45,6 +48,7 @@ jobs:
           node --check services/ws-server.js
           node --check services/gear.js
           node --check services/lore.js
+          node --check services/keycheck.js
           node --check public/js/jarvis-live.js
 
       - name: Boot the dev server and hit real routes
@@ -61,4 +65,9 @@ jobs:
           curl -sf http://localhost:3000/api/jarvis/status | grep -q '"lanes"'
           curl -sf http://localhost:3000/api/jarvis/live-status | grep -q '"model"'
           curl -sf -o /dev/null http://localhost:3000/js/jarvis-live.js
+          curl -sf -o /dev/null http://localhost:3000/jungle
+          curl -sf -o /dev/null http://localhost:3000/comic
+          curl -sf -o /dev/null http://localhost:3000/setup
+          curl -sf http://localhost:3000/api/lore/pages | grep -q '"pages"'
+          curl -sf http://localhost:3000/api/key/status | grep -q '"providers"'
           echo "all routes responded"

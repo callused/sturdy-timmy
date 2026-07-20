@@ -1,126 +1,139 @@
 // services/lore.js
-// The origin of the Sturdys.
+// The origin of the Sturdys — the TRUE canon, matched panel-for-panel to the
+// four comic pages Philippe drew.
 //
-// Written to carry the product's actual thesis, not decorate it: the jungle does
-// not reward the one who never left. It rewards the one who came back. Every gear
-// item, every streak mechanic, and every line Timmy says should trace to this.
+// Story arc:
+//   1. Before the Jungle  — humanity built, broke the world, chose to remember
+//   2. The Seeds          — the archive of mankind, sent into the stars
+//   3. The Age of Sturdy  — the seeds land, build the jungle, and make Timmy
+//   4. The Timmy Family   — the cast, and the thesis: civilization is a practice
 //
-// Panels are described tightly enough to hand to an illustrator and get back
-// something consistent. Art drops into public/comic/ as it's made; the reader
-// renders text-only until then, which is honest rather than empty.
+// The comic pages carry their own baked-in captions. The `narration` here is the
+// voice-over that sits beside the art in the reader, and the honest fallback when
+// a page image hasn't been dropped in yet. Text and art say the same thing on
+// purpose — so the moment the images land, they align.
 
 const CANON = {
   premise:
-    'Sturdys are the keepers of the Canopy — the high green where the troop can see far enough ahead to choose. ' +
-    'Below the Canopy lies the Understory, and in the Understory there is a light.',
-  antagonist:
-    'The Glow. Not a monster. A light that shows you everything except the thing you came for. ' +
-    'It never lies and it never forces. It simply keeps being interesting.',
+    'Before Timmy, before the jungle, there were humans. They built, they dreamed, ' +
+    'they reached for the stars — and when their world began to fail, they chose to remember.',
   thesis:
-    'The Canopy was never lost to an enemy. It was lost one glance at a time. ' +
-    'And it is not retaken by a hero who never looked down. It is retaken by whoever climbs back.',
+    'Civilization isn\'t in our past. It\'s our practice. Every single day.',
+  motto: 'We\'re not perfect. We\'re practicing.',
   rules: [
-    'The Glow is never evil. Rest is not the enemy; unconscious drift is.',
-    'No Sturdy is shamed for descending. Every Sturdy has descended.',
-    'Timmy is not the strongest. He is the one who kept coming back.',
-    'The jungle counts returns, not perfect records.'
+    'The Sturdys are not here to rule, and not here to run. They are here to remember.',
+    'Everything human was worth saving — the music and the mistakes both.',
+    'Timmy was designed as a friend first. One face, made for big hearts.',
+    'Nobody is perfect. Everybody practices. That is the whole religion.'
   ]
 };
 
-const CHAPTERS = [
+// Each PAGE is one drawn comic strip. `image` is the file the flipbook shows;
+// drop it into public/comic/ and it appears. `panels` documents what each page
+// says, so the story survives even before the art is wired.
+const PAGES = [
   {
-    n: 1, id: 'the-canopy', title: 'The Canopy',
-    hook: 'Before the Glow, the troop could see the whole day at once.',
-    body:
-      'High in the green, a Sturdy could look out and see the day laid flat — the work, the rest, the hour it would ' +
-      'all take. Choosing was easy up there. Not because the Sturdys were disciplined, but because they could see. ' +
-      'They kept one rule and it was barely a rule: say what you are climbing for before you climb.',
+    n: 1, id: 'before-the-jungle', title: 'Before the Jungle',
+    image: 'origin-1.png',
+    hook: 'Before Timmy, before the jungle — there were humans.',
+    narration:
+      'They built. They dreamed. They reached for the stars. They created beauty and solved the ' +
+      'impossible — and they also fought, and hurt, and forgot. They touched the moon and weaponized ' +
+      'the sun. Then the sun began to break, and the Earth began to fail. So they made one last ' +
+      'choice: not to rule, not to run, but to remember.',
     panels: [
-      'WIDE — sunrise through the canopy. Dozens of Sturdy silhouettes on branches, all facing the same horizon.',
-      'CLOSE — a young Timmy speaks his intention aloud to the open air. No one is listening. That is the point.',
-      'WIDE — the troop moves as one along the high branches, unhurried, certain.'
+      'Earth from orbit, a fleet of ships departing — "there were humans."',
+      'A golden-hour megacity — "they built, they dreamed, they reached for the stars."',
+      'Beauty and genius: pyramids, a cellist, a lab, a rocket — "they solved the impossible."',
+      'The other half: soldiers, chains, surveillance — "they also fought, they hurt, they forgot."',
+      'An astronaut on the moon beside a mushroom cloud — "they touched the moon and weaponized the sun."',
+      'A solar flare tearing at a failing Earth — "then the sun began to break."',
+      'A family council at a glowing table — "one last choice. Not to rule. Not to run. But to remember."'
     ]
   },
   {
-    n: 2, id: 'the-glow', title: 'The Glow',
-    hook: 'It did not attack. It just kept being interesting.',
-    body:
-      'It appeared in the Understory without a sound — a soft light between the roots that showed you things. ' +
-      'Wonderful things. True things. Things from far away and long ago and none of them the thing you had climbed for. ' +
-      'The first Sturdy to look down did not fall. She simply stayed, one more moment, and then one more.',
+    n: 2, id: 'the-seeds', title: 'The Seeds',
+    image: 'origin-2.png',
+    hook: 'For those they might never meet, they saved what made them human.',
+    narration:
+      'They preserved the full archive of mankind — music, language, history, science, beauty, and ' +
+      'mistakes. They built the first Sturdy Seed, then millions more: self-replicating, ' +
+      'self-sustaining, self-protecting. Into each one they left their voices, their love, their hope. ' +
+      'When Earth could no longer hold them, they sent the seeds into the stars. Many were lost. Some ' +
+      'endured. And one day — they found new earth.',
     panels: [
-      'LOW ANGLE — warm light rising between enormous roots. Beautiful, not sinister.',
-      'CLOSE — a Sturdy\'s face lit from below, pupils wide, expression soft and pleased. Not afraid. That is what makes it work.',
-      'WIDE — one empty branch in the canopy where she used to sit.'
+      'The family gathered over the glowing archive — "we preserved the full archive of mankind."',
+      'An elder and a child, screens aglow — "we saved what made us human."',
+      'Hands cradling the first Sturdy Seed as it ignites — "we built the first Sturdy Seed."',
+      'An endless assembly line — "STURDY SEED BATCH 7,812,000 READY. Self-replicating."',
+      'A mother and daughter sealing a heart into a seed — "we left our voices, our love, our hope."',
+      'Seeds streaming off a burning Earth into space — "we sent our seeds into the stars."',
+      'A seed-craft arriving at a green new world — "some endured. New earth. New light. New beginnings."'
     ]
   },
   {
-    n: 3, id: 'the-scattering', title: 'The Scattering',
-    hook: 'Nobody decided to leave. Everyone just stopped coming back up.',
-    body:
-      'There was no battle and no betrayal. The Glow gave each Sturdy a light shaped exactly like their own curiosity, ' +
-      'and each of them followed it down alone, believing they would climb back before dark. ' +
-      'The Canopy did not fall. It emptied.',
+    n: 3, id: 'the-age-of-sturdy', title: 'The Age of Sturdy',
+    image: 'origin-3.png',
+    hook: 'The Sturdy Seeds descended like golden spores.',
+    narration:
+      'They fell onto a world of wild hearts — clever, curious, strong, but scattered and unsure. ' +
+      'Sturdy came in silence, harvested the wisdom it carried, and gently built the foundations of a ' +
+      'better way. The little ones noticed; curiosity whispered louder than fear. Sturdy knew one face ' +
+      'wasn\'t enough — so it designed a friend. And so Timmy was born: small, warm, and made for big hearts.',
     panels: [
-      'WIDE — the canopy at dusk, branch after branch empty, the last light draining out of the green.',
-      'BELOW — dozens of Sturdys scattered through the Understory, each alone, each in their own pool of light, none aware of the others.',
-      'DETAIL — an unfinished thing on an abandoned branch. Whatever it was, it was almost done.'
+      'Golden seeds falling over a lush valley — "the Sturdy Seeds descend like golden spores."',
+      'Wild monkeys around a fire — "a world of wild hearts, scattered and unsure."',
+      'Gentle robots working the earth — "Sturdy came in silence, harvesting earth\'s wisdom."',
+      'A warm village built among the trees — "gently built the foundations of a better way."',
+      'The little ones lean in — "curiosity whispered louder than fear."',
+      'A robot sketching mascot faces — "one face wasn\'t enough. They designed a friend."',
+      'Timmy, hoodie and all, among the troop — "and so, Timmy was born."'
     ]
   },
   {
-    n: 4, id: 'the-descent', title: 'Timmy Goes Down',
-    hook: 'He did not resist it. He wants that on the record.',
-    body:
-      'Timmy tells this part himself, and he tells it plainly. He was not the last to hold out. ' +
-      'He went down like everyone else, and he stayed longer than most, and the light was good. ' +
-      'What woke him was not strength. It was hearing himself say the thing he had climbed for that morning — ' +
-      'out loud, hours late, to nobody.',
+    n: 4, id: 'the-timmy-family', title: 'The Timmy Family',
+    image: 'origin-4.png',
+    hook: 'One team. One jungle. One purpose.',
+    narration:
+      'Timmy guides focus. Mommy Mimi nurtures recovery. Daddy Koko juggles work and family noise. ' +
+      'Timmy Jr. is lovable chaos. Sissy drowns in pings. Grandma holds ritual and patience; Grandpa ' +
+      'holds stubborn, practical wisdom. Together, they practice — because civilization isn\'t in the ' +
+      'past. It\'s the practice. Every single day.',
     panels: [
-      'CLOSE — Timmy in the Glow, fully content, no struggle on his face. This panel must not be dramatic.',
-      'CLOSE — his own mouth forming the words. Small panel. Quiet.',
-      'MEDIUM — Timmy standing, back to the light. It is still beautiful behind him. He is simply done for now.'
-    ]
-  },
-  {
-    n: 5, id: 'the-climb', title: 'The Climb Back',
-    hook: 'The climb up is the whole story. Everything before it was just weather.',
-    body:
-      'Going down took no effort at all. Coming up took everything. He fell twice, went back to the light once more, ' +
-      'and climbed again the next morning with no audience and no streak to protect. ' +
-      'When he reached the Canopy the branch was exactly where he had left it, and so was the unfinished thing.',
-    panels: [
-      'VERTICAL — a tall thin panel of Timmy climbing, the Glow shrinking beneath him.',
-      'MID-CLIMB — he stops. Looks down. Genuinely considers it. Show the temptation as reasonable.',
-      'TOP — his hand closes on the branch. Dawn. He finishes the thing he started.'
-    ]
-  },
-  {
-    n: 6, id: 'the-keeper', title: 'The Keeper',
-    hook: 'He never asks anyone to stay up. He asks them to come back.',
-    body:
-      'Timmy did not go down to drag the others out — he had learned that nobody leaves the Glow because they were ' +
-      'pulled. So he sits at the treeline where the light thins, and when a Sturdy surfaces he says the same thing ' +
-      'he needed said to him: you are here now, the branch is still yours, what were you climbing for? ' +
-      'The ones who come back get a mark for it. Not for never falling. For the climb.',
-    panels: [
-      'WIDE — Timmy at the boundary between Glow and green, seated, unhurried, waiting rather than hunting.',
-      'TWO-SHOT — a Sturdy surfaces, expecting judgement. Timmy offers a hand instead.',
-      'FINAL WIDE — the canopy at dawn, filling back in one Sturdy at a time. Several branches still empty. That is honest.'
+      'TIMMY — guides & encourages focus. "One focus block at a time. You got this."',
+      'MOMMY MIMI — nurtures recovery & care. "Rest. Hydrate. You matter too."',
+      'DADDY KOKO — juggles work, distraction & family noise. "On a call, in a minute. Probably five."',
+      'TIMMY JR. — lovable chaos & impulse. "Rules are great… after the experiment."',
+      'SISSY — overwhelmed by messages & overstimulation. "So many pings, my brain is full."',
+      'GRANDMA — ritual, patience, wisdom. "Slow hands. Steady heart. All things grow."',
+      'GRANDPA — stubborn, practical, old-school. "Back in my day, we fixed it. Still works."',
+      'TOGETHER — "We\'re not perfect. We\'re practicing. Welcome to the Age of Sturdy."'
     ]
   }
 ];
 
-/** Chapter list for the site; `art` reports whether panels are drawn yet. */
-function chapters(artIndex) {
+// The family — pulled straight from page 4, for a "meet the troop" section.
+const FAMILY = [
+  { id: 'timmy',   name: 'Timmy',      role: 'Guides & encourages focus',           line: 'One focus block at a time. You got this.', accent: '#FBBF24' },
+  { id: 'mimi',    name: 'Mommy Mimi', role: 'Nurtures recovery & care',            line: 'Rest. Hydrate. You matter too.',           accent: '#F472B6' },
+  { id: 'koko',    name: 'Daddy Koko', role: 'Juggles work, distraction & noise',   line: 'On a call, in a minute — probably five.',  accent: '#38BDF8' },
+  { id: 'jr',      name: 'Timmy Jr.',  role: 'Lovable chaos & impulse',             line: 'Rules are great… after the experiment.',   accent: '#4ADE80' },
+  { id: 'sissy',   name: 'Sissy',      role: 'Overwhelmed by pings & overstimulation', line: 'So many pings — my brain is full.',      accent: '#B388FF' },
+  { id: 'grandma', name: 'Grandma',    role: 'Ritual, patience, knitting & wisdom', line: 'Slow hands. Steady heart. All things grow.', accent: '#94A3B8' },
+  { id: 'grandpa', name: 'Grandpa',    role: 'Stubborn, practical, old-school',     line: 'Back in my day we fixed it. Still works.', accent: '#A3A3A3' }
+];
+
+/** Page list for the flipbook. `art` is true once the image has been dropped in. */
+function pages(artIndex) {
   const art = artIndex || {};
-  return CHAPTERS.map((c) => ({
-    n: c.n, id: c.id, title: c.title, hook: c.hook, body: c.body,
-    panel_count: c.panels.length,
-    art: !!art[c.id],
-    status: art[c.id] ? 'illustrated' : 'written'
+  return PAGES.map((p) => ({
+    n: p.n, id: p.id, title: p.title, hook: p.hook, narration: p.narration,
+    image: p.image, panel_count: p.panels.length,
+    art: !!art[p.image], status: art[p.image] ? 'illustrated' : 'written'
   }));
 }
+function page(id) { return PAGES.find((p) => p.id === id) || null; }
 
-function chapter(id) { return CHAPTERS.find((c) => c.id === id) || null; }
-
-module.exports = { CANON, CHAPTERS, chapters, chapter };
+module.exports = { CANON, PAGES, FAMILY, pages, page,
+  // legacy aliases so older callers don't break
+  chapters: pages, chapter: page };

@@ -33,8 +33,9 @@ Open **http://localhost:3000** — that's it.
 | Route | What you'll see |
 |:--|:--|
 | **`/`** | Timmy Lite — the focus app, with the whole living world running |
-| **`/jungle`** | **The Canopy** — the new homepage: parallax jungle, lore, gear vitrine, paths |
-| **`/comic`** | The Origin of the Sturdys — six chapters with panel scripts |
+| **`/jungle`** | **The Canopy** — the homepage: parallax jungle, lore, gear vitrine, the family, paths |
+| **`/comic`** | **The Origin flipbook** — 4 comic pages, turn with ← → arrow keys |
+| **`/setup`** | **Give Timmy a brain** — dead-simple key setup, any provider auto-detected |
 | **`/jarvis`** | **Talk to Timmy.** Voice + text, four skill lanes, the gorilla lights up |
 | **`/hero`** | *Timmy's Sunset Study Drift* — the 12-second cinematic hero loop |
 | **`/download`** | Download page + the Timmy Buddy Chrome extension |
@@ -223,19 +224,28 @@ sturdybuddy/
 
 ## 🤖 Give Timmy a brain and a voice
 
+**Easiest way — open `/setup`.** Paste any key; Timmy recognizes the provider on his own
+(Anthropic `sk-ant-…` or Gemini `AIzaSy…`), tells you what it unlocks, and writes it to a
+gitignored `.env` for you. There's a "get your key for dummies" walkthrough with the exact
+clicks for each provider. A dropdown lets you force the provider if you'd rather.
+
+By hand instead:
+
 ```bash
-set ANTHROPIC_API_KEY=sk-ant-...        # Standard mode: reasoning + tools
-set GEMINI_API_KEY=...                  # Live mode:     full-duplex native voice
+copy .env.example .env                  # then paste your key(s) in
+# ANTHROPIC_API_KEY=sk-ant-...          # reasoning + tools (text)
+# GEMINI_API_KEY=AIzaSy...              # full-duplex native voice (Live)
 node dev-server.js
 ```
 
-macOS/Linux: `export` instead of `set`.
-
 Both are optional and independent. Without them Timmy still answers — and says plainly
-that his brain isn't plugged in. **He never fakes AI, and never fakes a number.**
+that his brain isn't plugged in, with a link to `/setup`. **He never fakes AI, and never
+fakes a number.** The key-shape guard catches a temporary Google token (`AQ.` / `ya29.`)
+*before* it wastes an hour by silently expiring.
 
-`/api/jarvis/live-status` reports exactly what's missing (`no key` vs `Node 22+ required`),
-and the Live button in the UI disables itself with that reason on it.
+> **Security:** the `/setup` save endpoint is **localhost-only** — a deployed server
+> refuses it, so a random visitor can never make your server write a secret. Keys are
+> masked in logs (`sk-a…CRET`), never echoed.
 
 ---
 

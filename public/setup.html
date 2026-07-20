@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Give Timmy a Brain — Setup</title>
+<link rel="icon" href="/icons/icon.svg">
+<style>
+  :root{
+    --canopy:#07130E; --canopy2:#0C1F17; --fern:#52B788; --leaf:#2D6A4F;
+    --violet:#7C4DFF; --lilac:#B388FF; --sky:#38BDF8; --glow:#FFB84D;
+    --ink:#E8F5EE; --dim:#7E9A8C; --line:rgba(232,245,238,.12);
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 620px at 50% -10%,#14281C 0%,transparent 60%),var(--canopy);
+    color:var(--ink);font-family:var(--font);line-height:1.6;min-height:100svh}
+  a{color:var(--fern)}
+  nav{display:flex;align-items:center;gap:20px;padding:14px 26px;border-bottom:1px solid var(--line)}
+  nav .brand{font-weight:700}nav a{text-decoration:none;color:var(--dim);font-size:13.5px}nav a:hover{color:var(--ink)}
+  nav .sp{margin-left:auto}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 90px}
+
+  .h .eyebrow{font:700 11px var(--mono);letter-spacing:.24em;color:var(--fern)}
+  .h h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em;margin:12px 0 8px}
+  .h p{color:var(--dim);font-size:16px;margin:0;max-width:60ch}
+
+  .status{display:flex;align-items:center;gap:12px;margin:26px 0 10px;padding:14px 18px;
+    border:1px solid var(--line);border-radius:13px;background:var(--canopy2)}
+  .status .dot{width:10px;height:10px;border-radius:50%;background:#4B4766;flex:none}
+  .status .dot.on{background:var(--fern);box-shadow:0 0 10px var(--fern)}
+  .status .txt{font-size:13.5px}
+  .status .txt b{color:var(--ink)}
+
+  h2{font-size:20px;letter-spacing:-.015em;margin:40px 0 4px}
+  .sub{color:var(--dim);font-size:14px;margin:0 0 18px}
+
+  /* provider picker cards */
+  .picks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.picks{grid-template-columns:1fr}}
+  .pick{border:1px solid var(--line);border-radius:15px;padding:20px;background:var(--canopy2);cursor:pointer;transition:.16s}
+  .pick:hover{border-color:rgba(82,183,136,.5);transform:translateY(-2px)}
+  .pick.sel{border-color:var(--fern);box-shadow:0 0 0 1px var(--fern),0 14px 34px rgba(82,183,136,.14)}
+  .pick .k{font:700 10px var(--mono);letter-spacing:.16em;color:var(--fern)}
+  .pick h3{margin:9px 0 4px;font-size:18px}
+  .pick .powers{font-size:13px;color:var(--dim)}
+  .pick .free{margin-top:12px;font:11px var(--mono);color:var(--lilac)}
+
+  /* step-by-step */
+  .steps{border:1px solid var(--line);border-radius:15px;padding:8px 4px;background:var(--canopy2);margin-top:6px}
+  .step{display:flex;gap:15px;padding:15px 18px;align-items:flex-start}
+  .step + .step{border-top:1px solid var(--line)}
+  .step .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--leaf);color:#04120C;
+    font:700 14px var(--font);display:grid;place-items:center}
+  .step .b{font-size:14.5px}
+  .step .b b{color:var(--ink)}
+  .step .b .hint{color:var(--dim);font-size:12.5px;margin-top:3px}
+  .step a.go{display:inline-block;margin-top:6px;font-size:13px;font-weight:600}
+  .step code{font-family:var(--mono);font-size:12.5px;color:var(--glow);background:rgba(255,184,77,.09);
+    padding:2px 7px;border-radius:5px}
+
+  /* paste + save */
+  .paste{margin-top:22px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  select{background:var(--canopy2);color:var(--ink);border:1px solid var(--line);border-radius:11px;
+    font:14px var(--font);padding:13px 14px;outline:none}
+  .keyfield{flex:1;min-width:260px;position:relative}
+  .keyfield input{width:100%;background:var(--canopy2);border:1px solid var(--line);border-radius:11px;
+    color:var(--ink);font:14px var(--mono);padding:13px 44px 13px 14px;outline:none;letter-spacing:.02em}
+  .keyfield input:focus{border-color:var(--fern);box-shadow:0 0 0 3px rgba(82,183,136,.14)}
+  .keyfield .eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:0;border:0;
+    color:var(--dim);cursor:pointer;font-size:15px}
+  .verdict{margin-top:12px;font-size:13.5px;min-height:22px}
+  .verdict.ok{color:var(--fern)}.verdict.warn{color:var(--glow)}.verdict.bad{color:#FF8A8A}
+  .btn{border:0;border-radius:11px;padding:13px 22px;font:600 14px var(--font);cursor:pointer;transition:.15s}
+  .btn.p{background:linear-gradient(135deg,var(--fern),var(--leaf));color:#04120C}
+  .btn.p:hover{transform:translateY(-1px)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+
+  .safe{margin-top:26px;border-left:2px solid var(--fern);padding:4px 0 4px 16px;color:var(--dim);font-size:13px}
+  .safe b{color:var(--ink)}
+  .manual{margin-top:26px;border:1px solid var(--line);border-radius:13px;padding:18px;background:rgba(12,31,23,.6)}
+  .manual .k{font:700 10px var(--mono);letter-spacing:.16em;color:var(--dim)}
+  .manual pre{margin:10px 0 0;font-family:var(--mono);font-size:12.5px;color:#C7DBD0;white-space:pre-wrap}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--fern);color:#04120C;
+    font:600 13px var(--font);padding:11px 18px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">SturdyBuddy</span>
+  <a href="/jungle">← The Canopy</a>
+  <a href="/jarvis">Talk to Timmy</a>
+  <span class="sp"></span>
+  <a href="/comic">The Origin</a>
+</nav>
+
+<div class="wrap">
+  <div class="h">
+    <div class="eyebrow">Setup · 2 minutes</div>
+    <h1>Give Timmy a brain.</h1>
+    <p>Timmy needs one API key to think and talk. This page finds your key, figures out who made
+       it on its own, and switches him on. You do not need to know what any of these words mean.</p>
+  </div>
+
+  <div class="status" id="status">
+    <div class="dot" id="sdot"></div>
+    <div class="txt" id="stxt">Checking Timmy…</div>
+  </div>
+
+  <!-- STEP A: which key -->
+  <h2>1 · Pick where to get a key <span style="color:var(--dim);font-weight:400;font-size:14px">(either works)</span></h2>
+  <p class="sub">Anthropic gives Timmy his sharpest thinking. Gemini gives him a real speaking voice.
+     Not sure? Start with Anthropic — you can add the other later.</p>
+  <div class="picks" id="picks"></div>
+
+  <!-- STEP B: how (dummies) -->
+  <h2>2 · Get the key — the dead-simple way</h2>
+  <p class="sub" id="howsub">Pick a provider above and I'll show you the exact clicks.</p>
+  <div class="steps" id="steps"></div>
+
+  <!-- STEP C: paste -->
+  <h2>3 · Paste it here</h2>
+  <p class="sub">Timmy recognizes the key on his own — you don't have to tell him which kind it is.
+     But if you want to force it, use the dropdown.</p>
+  <div class="paste">
+    <div class="row">
+      <select id="provsel" aria-label="Provider">
+        <option value="auto">Auto-detect</option>
+        <option value="anthropic">Anthropic</option>
+        <option value="gemini">Gemini</option>
+      </select>
+      <div class="keyfield">
+        <input id="key" type="password" placeholder="Paste your key — sk-ant-… or AIzaSy…" autocomplete="off" spellcheck="false">
+        <button class="eye" id="eye" title="Show / hide">👁</button>
+      </div>
+      <button class="btn p" id="save" disabled>Save &amp; switch on</button>
+    </div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+
+  <div class="safe">
+    <b>Your key never leaves this computer.</b> It's written to a local file called <code>.env</code> that
+    is ignored by Git and never uploaded. Timmy reads it; nobody else can. If you ever pasted a key into a
+    chat or screenshot, make a new one — it's free.
+  </div>
+
+  <div class="manual">
+    <div class="k">PREFER TO DO IT BY HAND?</div>
+    <pre id="manualcmd">1. In the sturdybuddy-app folder, copy  .env.example  to  .env
+2. Open .env, paste your key after the matching line:
+     ANTHROPIC_API_KEY=your-key      (Claude)
+     GEMINI_API_KEY=your-key         (Gemini voice)
+3. Restart the server. Done.</pre>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  let PROVIDERS = {}, chosen = null, DEV = false;
+
+  const HOWTO = {
+    anthropic: {
+      site: 'https://console.anthropic.com/settings/keys',
+      steps: [
+        ['Go to <b>console.anthropic.com</b>', 'Sign in (or make a free account — takes a minute).', 'https://console.anthropic.com/settings/keys'],
+        ['Click <b>“Create Key”</b>', 'Give it any name, like “Timmy”. Hit create.', null],
+        ['Copy the key', 'It starts with <code>sk-ant-</code>. Copy the whole thing — you only see it once.', null],
+        ['Paste it below', 'That\'s it. Timmy does the rest.', null]
+      ]
+    },
+    gemini: {
+      site: 'https://aistudio.google.com/apikey',
+      steps: [
+        ['Go to <b>aistudio.google.com/apikey</b>', 'Sign in with any Google account.', 'https://aistudio.google.com/apikey'],
+        ['Click <b>“Create API key”</b>', 'Pick a project if it asks — any is fine.', null],
+        ['Copy the key', 'It starts with <code>AIzaSy</code> and is about 39 characters. Copy all of it.', null],
+        ['Paste it below', 'Timmy switches on live voice automatically.', null]
+      ]
+    }
+  };
+
+  function paintStatus(s) {
+    const live = s.anthropic || s.gemini;
+    $('#sdot').className = 'dot' + (live ? ' on' : '');
+    $('#stxt').innerHTML = live
+      ? `Timmy is <b>awake</b>. ` +
+        (s.anthropic ? 'Text brain on. ' : '') +
+        (s.gemini ? 'Live voice on. ' : '') +
+        `<a href="/jarvis">Go talk to him →</a>`
+      : `Timmy has <b>no brain yet</b>. Add one key below and he wakes up.`;
+  }
+
+  function renderPicks() {
+    $('#picks').innerHTML = ['anthropic', 'gemini'].map((id) => {
+      const p = PROVIDERS[id];
+      return `<div class="pick" data-id="${id}">
+        <div class="k">${id.toUpperCase()}</div>
+        <h3>${p.label}</h3>
+        <div class="powers">${p.powers}</div>
+        <div class="free">◆ ${id === 'anthropic' ? 'Best thinking · pay-as-you-go' : 'Real voice · generous free tier'}</div>
+      </div>`;
+    }).join('');
+    $('#picks').querySelectorAll('.pick').forEach((el) => el.onclick = () => choose(el.dataset.id));
+  }
+
+  function choose(id) {
+    chosen = id;
+    $('#picks').querySelectorAll('.pick').forEach((el) => el.classList.toggle('sel', el.dataset.id === id));
+    const h = HOWTO[id];
+    $('#howsub').innerHTML = `Four clicks to your <b>${PROVIDERS[id].label}</b> key.`;
+    $('#steps').innerHTML = h.steps.map((s, i) => `
+      <div class="step">
+        <div class="n">${i + 1}</div>
+        <div class="b">${s[0]}<div class="hint">${s[1]}</div>
+          ${s[2] ? `<a class="go" href="${s[2]}" target="_blank" rel="noopener">Open it →</a>` : ''}</div>
+      </div>`).join('');
+  }
+
+  // live verdict as you type — recognizes the key without being told
+  let vt;
+  $('#key').addEventListener('input', () => { clearTimeout(vt); vt = setTimeout(verdict, 180); });
+  $('#provsel').addEventListener('change', verdict);
+  function verdict() {
+    const k = $('#key').value.trim();
+    const v = $('#verdict'), btn = $('#save');
+    if (!k) { v.textContent = ''; v.className = 'verdict'; btn.disabled = true; return; }
+    fetch('/api/key/check', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ key: k }) })
+      .then((r) => r.json()).then((d) => {
+        if (d.ok) {
+          v.className = 'verdict ok';
+          v.innerHTML = `✓ Recognized your <b>${d.label}</b> key — powers ${d.powers}.`;
+          btn.disabled = false;
+          if (d.provider && $('#provsel').value === 'auto') { /* leave on auto */ }
+        } else {
+          v.className = 'verdict ' + (d.provider ? 'warn' : 'bad');
+          v.textContent = (d.provider ? '⚠ ' : '✕ ') + d.note;
+          btn.disabled = !(d.provider === 'openai' ? false : true) && true;  // still block unusable keys
+          btn.disabled = true;
+        }
+      }).catch(() => { v.className = 'verdict bad'; v.textContent = 'Could not reach the server.'; });
+  }
+
+  $('#eye').onclick = () => { const i = $('#key'); i.type = i.type === 'password' ? 'text' : 'password'; };
+
+  $('#save').onclick = () => {
+    const k = $('#key').value.trim(); if (!k) return;
+    const prov = $('#provsel').value;
+    $('#save').disabled = true; $('#save').textContent = 'Saving…';
+    fetch('/api/key/save', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ key: k, provider: prov === 'auto' ? null : prov }) })
+      .then((r) => r.json()).then((d) => {
+        if (d.ok) {
+          toast('Saved ✓ ' + (d.restart ? '— restart Timmy to finish' : ''));
+          $('#key').value = ''; verdict();
+          $('#stxt').innerHTML = `Key saved for <b>${d.label}</b>. ` +
+            (d.restart ? 'Restart the server (close & re-run) and Timmy wakes up.' : '') +
+            ` <a href="/jarvis">Go to Timmy →</a>`;
+          $('#sdot').className = 'dot on';
+        } else {
+          toast(d.note || 'Could not save');
+        }
+        $('#save').disabled = false; $('#save').textContent = 'Save & switch on';
+      }).catch(() => { toast('Save failed'); $('#save').disabled = false; $('#save').textContent = 'Save & switch on'; });
+  };
+
+  function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3200); }
+
+  // boot
+  fetch('/api/key/status').then((r) => r.json()).then((d) => {
+    PROVIDERS = d.providers; DEV = d.dev;
+    paintStatus(d.present);
+    renderPicks();
+    choose('anthropic');
+    if (!DEV) {
+      // hosted build can't write .env for you — steer to manual
+      $('#save').style.display = 'none';
+      $('#provsel').parentElement.querySelector('.keyfield input').placeholder = 'On a hosted server, set keys as environment variables →';
+    }
+  }).catch(() => { $('#stxt').textContent = 'Server offline.'; });
+})();
+</script>
+</body>
+</html>

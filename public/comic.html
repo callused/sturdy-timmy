@@ -9,54 +9,87 @@
   :root{
     --canopy:#07130E; --canopy2:#0C1F17; --moss:#1E4034; --fern:#52B788;
     --glow:#FFB84D; --lilac:#B388FF; --ink:#E8F5EE; --dim:#7E9A8C;
-    --line:rgba(232,245,238,.10);
+    --line:rgba(232,245,238,.12);
     --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     --mono:ui-monospace,"SF Mono",Menlo,monospace;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--canopy);color:var(--ink);font-family:var(--font);line-height:1.65}
+  html,body{height:100%}
+  body{margin:0;background:
+      radial-gradient(1200px 700px at 50% -8%,#12281C 0%,transparent 60%),var(--canopy);
+    color:var(--ink);font-family:var(--font);display:flex;flex-direction:column;min-height:100svh}
   a{color:var(--fern)}
-  nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px 28px;
-    backdrop-filter:blur(14px);background:rgba(7,19,14,.8);border-bottom:1px solid var(--line);font-size:13.5px}
+
+  nav{display:flex;align-items:center;gap:20px;padding:14px 26px;border-bottom:1px solid var(--line);flex:none}
   nav .brand{font-weight:700}
-  nav a{text-decoration:none;color:var(--dim)}
+  nav a{text-decoration:none;color:var(--dim);font-size:13.5px}
   nav a:hover{color:var(--ink)}
+  nav .sp{margin-left:auto}
 
-  .shell{display:grid;grid-template-columns:250px 1fr;gap:44px;max-width:1140px;margin:0 auto;padding:40px 28px 90px}
-  @media(max-width:880px){.shell{grid-template-columns:1fr;gap:24px}}
+  .head{text-align:center;padding:30px 20px 6px;flex:none}
+  .head .eyebrow{font:700 11px var(--mono);letter-spacing:.24em;color:var(--fern)}
+  .head h1{font-size:clamp(26px,4.2vw,42px);letter-spacing:-.03em;margin:10px 0 4px}
+  .head p{color:var(--dim);font-size:14px;margin:0}
 
-  .toc{position:sticky;top:78px;align-self:start}
-  .toc h4{font:700 10.5px var(--mono);letter-spacing:.2em;color:var(--fern);margin:0 0 14px}
-  .toc a{display:block;padding:9px 12px;border-radius:9px;text-decoration:none;color:var(--dim);
-    font-size:13.5px;border-left:2px solid transparent;transition:.15s}
-  .toc a:hover{color:var(--ink);background:rgba(232,245,238,.04)}
-  .toc a.on{color:var(--ink);border-left-color:var(--fern);background:rgba(82,183,136,.08)}
+  /* ── the book ── */
+  .stage{flex:1;display:flex;align-items:center;justify-content:center;gap:18px;padding:20px 22px 8px;min-height:0}
+  .arrow{flex:none;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(12,31,23,.7);color:var(--ink);font-size:22px;cursor:pointer;display:grid;place-items:center;
+    transition:.16s;-webkit-user-select:none;user-select:none}
+  .arrow:hover:not(:disabled){transform:scale(1.08);border-color:var(--fern);color:var(--fern);
+    box-shadow:0 0 26px rgba(82,183,136,.3)}
+  .arrow:disabled{opacity:.25;cursor:not-allowed}
 
-  .hero{margin-bottom:52px}
-  .hero .eyebrow{font:700 11px var(--mono);letter-spacing:.24em;color:var(--fern)}
-  .hero h1{font-size:clamp(34px,5.6vw,60px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 18px}
-  .hero p{color:var(--dim);font-size:17px;max-width:60ch}
-  .canonbox{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--canopy2);margin-top:28px}
-  .canonbox .k{font:700 10px var(--mono);letter-spacing:.18em;color:var(--glow)}
-  .canonbox p{margin:8px 0 20px;color:var(--ink);font-size:15px}
-  .canonbox ul{margin:8px 0 0;padding-left:18px;color:var(--dim);font-size:14px}
-  .canonbox li{margin:6px 0}
+  .book{position:relative;width:min(760px,92vw);max-height:76vh;flex:1 1 auto;
+    display:flex;align-items:center;justify-content:center}
+  .page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    opacity:0;transform:translateX(28px) scale(.985);pointer-events:none;transition:opacity .34s ease,transform .34s cubic-bezier(.2,.9,.3,1)}
+  .page.on{opacity:1;transform:none;pointer-events:auto;position:relative}
+  .page.prevflip{transform:translateX(-28px) scale(.985)}
 
-  .chapter{padding:44px 0;border-top:1px solid var(--line)}
-  .chapter .n{font:700 11px var(--mono);letter-spacing:.2em;color:var(--fern)}
-  .chapter h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em;margin:12px 0 6px}
-  .chapter .hook{font-size:18px;color:var(--glow);font-style:italic;margin:0 0 20px}
-  .chapter .body{font-size:16px;color:#C7DBD0;max-width:64ch}
+  .art{width:100%;border-radius:14px;border:1px solid var(--line);display:block;
+    box-shadow:0 26px 70px rgba(0,0,0,.55);max-height:60vh;object-fit:contain;background:#0A1710}
+  /* fallback card when the drawn page isn't in yet */
+  .fallback{width:100%;border-radius:14px;border:1px dashed rgba(232,245,238,.22);
+    background:linear-gradient(170deg,var(--canopy2),#0A1710);padding:34px 30px;text-align:left}
+  .fallback .pn{font:700 10px var(--mono);letter-spacing:.2em;color:var(--fern)}
+  .fallback h2{font-size:24px;letter-spacing:-.02em;margin:10px 0 6px}
+  .fallback .hook{color:var(--glow);font-style:italic;font-size:16px;margin:0 0 16px}
+  .fallback .narration{color:#C7DBD0;font-size:14.5px;line-height:1.7;margin:0 0 18px}
+  .fallback ol{margin:0;padding-left:20px;color:var(--dim);font-size:12.5px;line-height:1.6}
+  .fallback li{margin:4px 0}
+  .fallback .drop{margin-top:20px;font:12px var(--mono);color:var(--lilac);letter-spacing:.04em}
 
-  .panels{margin-top:26px;display:grid;gap:14px}
-  .panel{border:1px dashed rgba(232,245,238,.16);border-radius:14px;padding:18px 20px;background:rgba(12,31,23,.55)}
-  .panel .pn{font:700 10px var(--mono);letter-spacing:.16em;color:var(--lilac)}
-  .panel .desc{font-size:14px;color:var(--dim);margin-top:7px}
-  .panel img{width:100%;border-radius:10px;display:block;margin-top:12px}
-  .status{display:inline-flex;align-items:center;gap:7px;font:11px var(--mono);letter-spacing:.1em;
-    color:#5E7D6E;margin-top:18px}
-  .status i{width:6px;height:6px;border-radius:50%;background:#5E7D6E;font-style:normal}
-  footer{border-top:1px solid var(--line);padding:30px 28px 60px;color:var(--dim);font-size:13px;text-align:center}
+  .cap{max-width:760px;margin:14px auto 0;text-align:center;padding:0 12px;flex:none}
+  .cap .t{font:700 12px var(--mono);letter-spacing:.14em;color:var(--fern)}
+  .cap .h{font-size:17px;color:var(--ink);margin:7px 0 0;font-style:italic}
+
+  /* ── controls ── */
+  .foot{flex:none;padding:14px 22px 26px;text-align:center}
+  .dots{display:flex;gap:9px;justify-content:center;margin-bottom:12px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--moss);cursor:pointer;transition:.18s;border:0;padding:0}
+  .dot.on{background:var(--fern);box-shadow:0 0 10px var(--fern);transform:scale(1.15)}
+  .kbd{font:11px var(--mono);color:var(--dim);letter-spacing:.06em}
+  .kbd b{color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:1px 7px;background:rgba(12,31,23,.8)}
+
+  /* ── dev drag-drop ── */
+  .dz{position:fixed;inset:0;z-index:80;display:none;place-items:center;
+    background:rgba(7,19,14,.92);backdrop-filter:blur(6px);text-align:center}
+  .dz.show{display:grid}
+  .dz .card{border:2px dashed var(--fern);border-radius:20px;padding:54px 60px;max-width:560px}
+  .dz h3{font-size:26px;margin:0 0 10px}
+  .dz p{color:var(--dim);margin:0 0 6px;font-size:14px}
+  .dz code{color:var(--fern);font-family:var(--mono);font-size:12.5px}
+  .devbar{position:fixed;bottom:14px;left:14px;z-index:70;font:11px var(--mono);color:var(--dim);
+    background:rgba(12,31,23,.85);border:1px solid var(--line);border-radius:9px;padding:8px 12px}
+  .devbar b{color:var(--fern)}
+  .toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:90;
+    background:var(--fern);color:#04120C;font:600 13px var(--font);padding:11px 18px;border-radius:10px;
+    opacity:0;transition:opacity .3s;pointer-events:none}
+  .toast.show{opacity:1}
+
+  @media (prefers-reduced-motion:reduce){.page{transition:opacity .2s linear}.arrow:hover{transform:none}}
+  @media(max-width:640px){.arrow{width:44px;height:44px;font-size:18px}.stage{gap:8px;padding:12px}}
 </style>
 </head>
 <body>
@@ -66,83 +99,155 @@
   <a href="/jungle">← The Canopy</a>
   <a href="/jungle#gear">Gear</a>
   <a href="/jarvis">Talk to Timmy</a>
+  <span class="sp"></span>
+  <a href="/jungle#family">Meet the family</a>
 </nav>
 
-<div class="shell">
-  <aside class="toc">
-    <h4>THE ORIGIN</h4>
-    <div id="toc"></div>
-  </aside>
-
-  <main>
-    <div class="hero">
-      <div class="eyebrow">Lore · Canon</div>
-      <h1>The Origin of the Sturdys</h1>
-      <p id="premise"></p>
-      <div class="canonbox">
-        <div class="k">THE GLOW</div>
-        <p id="antagonist"></p>
-        <div class="k">THE THESIS</div>
-        <p id="thesis"></p>
-        <div class="k">RULES THAT CANNOT BREAK</div>
-        <ul id="rules"></ul>
-      </div>
-    </div>
-    <div id="chapters"></div>
-  </main>
+<div class="head">
+  <div class="eyebrow">Lore · The Origin</div>
+  <h1>The Origin of the Sturdys</h1>
+  <p>Four pages. Use the arrows — or your ← → keys — to turn them.</p>
 </div>
 
-<footer>Written by Philippe Tapsoba · art in progress · panels appear here as they're drawn</footer>
+<div class="stage">
+  <button class="arrow" id="prev" aria-label="Previous page">‹</button>
+  <div class="book" id="book"></div>
+  <button class="arrow" id="next" aria-label="Next page">›</button>
+</div>
+
+<div class="cap" id="cap"></div>
+
+<div class="foot">
+  <div class="dots" id="dots"></div>
+  <div class="kbd">Turn the page with <b>←</b> <b>→</b></div>
+</div>
+
+<!-- dev-only: drag the drawn comic pages anywhere to save them -->
+<div class="dz" id="dz"><div class="card">
+  <h3>Drop your comic pages 🍌</h3>
+  <p>Release to save them into the story.</p>
+  <p>Name them <code>origin-1.png</code> … <code>origin-4.png</code>, or just drop them
+     <b>in order</b> and I'll number them for you.</p>
+</div></div>
+<div class="devbar" id="devbar" style="display:none">
+  DEV · drag comic images here to add them · <b id="artcount">0/4 pages</b>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
 (function () {
   const $ = (s) => document.querySelector(s);
+  const book = $('#book'), cap = $('#cap'), dots = $('#dots');
+  let PAGES = [], idx = 0, isDev = false;
 
-  fetch('/api/lore/chapters').then((r) => r.json()).then(async (d) => {
-    $('#premise').textContent = d.canon.premise;
-    $('#antagonist').textContent = d.canon.antagonist;
-    $('#thesis').textContent = d.canon.thesis;
-    $('#rules').innerHTML = d.canon.rules.map((r) => '<li>' + r + '</li>').join('');
+  function render() {
+    book.innerHTML = PAGES.map((p, i) => {
+      const art = `<img class="art" src="/comic/${p.image}?v=${Date.now()}" alt="${p.title}"
+                    onerror="this.closest('.page').dataset.noart='1';this.replaceWith(fallbackEl(${i}))">`;
+      return `<div class="page ${i === 0 ? 'on' : ''}" data-i="${i}">${art}</div>`;
+    }).join('');
+    dots.innerHTML = PAGES.map((_, i) =>
+      `<button class="dot ${i === 0 ? 'on' : ''}" data-i="${i}" aria-label="Page ${i + 1}"></button>`).join('');
+    dots.querySelectorAll('.dot').forEach((d) => d.onclick = () => go(+d.dataset.i));
+    go(0, true);
+  }
 
-    $('#toc').innerHTML = d.chapters.map((c) =>
-      `<a href="#${c.id}" data-id="${c.id}">${String(c.n).padStart(2, '0')} · ${c.title}</a>`).join('');
+  // build the written fallback node for a page whose art isn't in yet
+  window.fallbackEl = function (i) {
+    const p = PAGES[i];
+    const d = document.createElement('div');
+    d.className = 'fallback';
+    d.innerHTML =
+      `<div class="pn">PAGE ${String(p.n).padStart(2, '0')} — ${p.status.toUpperCase()}</div>
+       <h2>${p.title}</h2>
+       <div class="hook">${p.hook}</div>
+       <div class="narration">${p.narration}</div>
+       <div class="drop">◆ Drop <b>${p.image}</b> anywhere to illustrate this page.</div>`;
+    return d;
+  };
 
-    // full text per chapter, panels included
-    const full = await Promise.all(d.chapters.map((c) =>
-      fetch('/api/lore/chapter?id=' + encodeURIComponent(c.id)).then((r) => r.json())));
+  function go(n, silent) {
+    n = Math.max(0, Math.min(PAGES.length - 1, n));
+    const pages = [...book.querySelectorAll('.page')];
+    pages.forEach((el, i) => {
+      el.classList.toggle('on', i === n);
+      el.classList.toggle('prevflip', i < n);
+    });
+    dots.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('on', i === n));
+    const p = PAGES[n];
+    cap.innerHTML = `<div class="t">PAGE ${String(p.n).padStart(2, '0')} · ${p.title}</div>
+                     <div class="h">“${p.hook}”</div>`;
+    $('#prev').disabled = n === 0;
+    $('#next').disabled = n === PAGES.length - 1;
+    idx = n;
+    if (!silent) location.replace('#' + p.id);
+    // preload neighbours
+    [n - 1, n + 1].forEach((k) => { if (PAGES[k]) new Image().src = '/comic/' + PAGES[k].image; });
+  }
 
-    $('#chapters').innerHTML = full.map((c, i) => `
-      <article class="chapter" id="${c.id}">
-        <div class="n">CHAPTER ${String(c.n).padStart(2, '0')}</div>
-        <h2>${c.title}</h2>
-        <p class="hook">${c.hook}</p>
-        <p class="body">${c.body}</p>
-        <div class="panels">
-          ${c.panels.map((p, j) => `
-            <div class="panel">
-              <div class="pn">PANEL ${j + 1}</div>
-              <div class="desc">${p}</div>
-              <img src="/comic/${c.id}-${j + 1}.png" alt="" onerror="this.remove()">
-            </div>`).join('')}
-        </div>
-        <div class="status ${d.chapters[i].art ? 'art' : ''}"><i></i>${d.chapters[i].art ? 'ILLUSTRATED' : 'WRITTEN — ART IN PROGRESS'}</div>
-      </article>`).join('');
-
-    // highlight the chapter you're reading
-    const links = [...document.querySelectorAll('#toc a')];
-    const io = new IntersectionObserver((es) => es.forEach((en) => {
-      if (!en.isIntersecting) return;
-      links.forEach((a) => a.classList.toggle('on', a.dataset.id === en.target.id));
-    }), { rootMargin: '-25% 0px -65% 0px' });
-    document.querySelectorAll('.chapter').forEach((el) => io.observe(el));
-
-    if (location.hash) {
-      const el = document.querySelector(location.hash);
-      if (el) el.scrollIntoView();
-    }
-  }).catch(() => {
-    $('#chapters').innerHTML = '<p style="color:#7E9A8C">The story is offline right now.</p>';
+  $('#prev').onclick = () => go(idx - 1);
+  $('#next').onclick = () => go(idx + 1);
+  addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); go(idx - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
   });
+  // swipe on touch
+  let sx = 0;
+  book.addEventListener('touchstart', (e) => sx = e.touches[0].clientX, { passive: true });
+  book.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  // ── dev drag-drop: save dropped images into /comic ──
+  function wireDropzone() {
+    const dz = $('#dz');
+    let depth = 0;
+    addEventListener('dragenter', (e) => { e.preventDefault(); if (++depth === 1) dz.classList.add('show'); });
+    addEventListener('dragover', (e) => e.preventDefault());
+    addEventListener('dragleave', (e) => { if (--depth <= 0) { depth = 0; dz.classList.remove('show'); } });
+    addEventListener('drop', async (e) => {
+      e.preventDefault(); depth = 0; dz.classList.remove('show');
+      const files = [...(e.dataTransfer.files || [])].filter((f) => /^image\//.test(f.type));
+      if (!files.length) return;
+      // if names contain 1..4 use them; else assign in drop order from current page
+      let seq = idx + 1;
+      for (const f of files) {
+        const m = f.name.match(/(\d)/);
+        const num = m ? Math.min(4, Math.max(1, +m[1])) : seq++;
+        const b64 = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
+        const resp = await fetch('/api/comic/save', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ page: num, dataUrl: b64 })
+        }).then((r) => r.json()).catch(() => ({ ok: false }));
+        if (resp.ok) toast('Saved page ' + num + ' ✓');
+        else toast('Could not save page ' + num);
+      }
+      setTimeout(() => location.reload(), 900);
+    });
+  }
+
+  // ── boot ──
+  fetch('/api/lore/pages').then((r) => r.json()).then((d) => {
+    PAGES = d.pages;
+    isDev = !!d.dev;
+    render();
+    if (isDev) {
+      $('#devbar').style.display = '';
+      $('#artcount').textContent = PAGES.filter((p) => p.art).length + '/' + PAGES.length + ' pages';
+      wireDropzone();
+    }
+    // deep link to a page by hash
+    if (location.hash) {
+      const k = PAGES.findIndex((p) => p.id === location.hash.slice(1));
+      if (k >= 0) go(k, true);
+    }
+  }).catch(() => { book.innerHTML = '<p style="color:#7E9A8C">The story is offline right now.</p>'; });
 })();
 </script>
 </body>
