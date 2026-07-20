@@ -8,6 +8,8 @@ package-lock.json
 # env / secrets
 .env
 .env.*
+# the template carries no secrets and must ship (gitignore has no inline comments)
+!.env.example
 *.pem
 *.key
 
