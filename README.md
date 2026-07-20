@@ -75,6 +75,26 @@ he is explicitly instructed never to invent a number.
 node services/jarvis-skills.test.js     # 23 assertions proving exactly that
 ```
 
+### The conversation stack — four replaceable layers
+
+A voice agent is four jobs, not one. Fusing them locks you to a single vendor.
+
+| Layer | Today | Next | Why this way |
+|:--|:--|:--|:--|
+| **Brain** | Claude Haiku 4.5 · Sonnet 5 for depth | — | Tool-calling depth is the product. Timmy's voice already lives here. |
+| **Ears** | Browser `SpeechRecognition` | Dedicated STT | No key, no cost, full Chrome/Edge support |
+| **Mouth** | Browser `SpeechSynthesis` | Real voice model | Swap when *sounding* like Timmy beats the bill |
+| **Transport** | HTTP + SSE token streaming | WebRTC realtime | Only when measured latency proves it — not before |
+
+Speech-to-speech models optimize for **latency**. Giving Timmy a task is a **reasoning
+and tool-use** problem first. Keeping the brain separate from the voice costs nothing
+now and means either can be replaced without the agent losing its mind.
+
+Known browser limits, handled rather than ignored: Chrome cuts utterances at ~15 s
+(speech is chunked and queued), recognition needs a network round trip, Firefox has it
+off by default (feature-detected, falls back to text), and voices differ per OS (best
+available English voice is picked at runtime).
+
 ---
 
 ## 🌍 The Living World
@@ -169,6 +189,25 @@ Without a key, `/api/timmy/checkin` returns honest fallback lines and reports `a
 
 Optional production env: `ANTHROPIC_API_KEY`, `SMS_BACKEND_URL`, `SMS_BACKEND_SECRET`,
 `TIMMY_DRIFT_HOURS`.
+
+---
+
+## 🧭 Status — what is real
+
+No phantom success. This table is the honest state of the build.
+
+| | Feature | Where |
+|:--|:--|:--|
+| ✅ **Shipped** | Jarvis voice + text agent, 9 tools, 4 lanes | `/jarvis` |
+| ✅ **Shipped** | Reactive Timmy avatar, 4 states, real-signal glow | `public/js/timmy-avatar.js` |
+| ✅ **Shipped** | Timmy 2.0 state machine (7 test groups) | `public/js/timmy2/` |
+| ✅ **Shipped** | Monkey Room · Boss Battles · Jungle FM · hero loop | `public/js/`, `public/hero/` |
+| ✅ **Shipped** | Timmy Buddy Chrome extension (MV3) | `public/extension/timmy-buddy/` |
+| ✅ **Shipped** | SMS drift check-in engine | `services/timmy_engine.js` |
+| 🟡 **Local only** | Everything above runs on `dev-server.js`; production deploy pending | — |
+| ⬜ **Next** | Real voice model, so Timmy sounds like Timmy | Phase 2 |
+| ⬜ **Next** | Desktop shell — tray, global hotkey, always-on-top | Phase 3 |
+| ⬜ **Next** | Proactive: Timmy speaks first when a promise breaks | Phase 4 |
 
 ---
 
