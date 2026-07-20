@@ -25,3 +25,5 @@ desktop.ini
 # logs
 *.log
 npm-debug.log*
+docs/
+_push*.bat
