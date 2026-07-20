@@ -49,7 +49,13 @@ jobs:
           node --check services/gear.js
           node --check services/lore.js
           node --check services/keycheck.js
+          node --check services/store.js
           node --check public/js/jarvis-live.js
+          node --check server.js
+          node --check migrate.js
+          node --check routes/gear.js
+          node --check routes/lore.js
+          node --check routes/jarvis_web.js
 
       - name: Boot the dev server and hit real routes
         run: |

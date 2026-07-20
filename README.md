@@ -257,15 +257,30 @@ fakes a number.** The key-shape guard catches a temporary Google token (`AQ.` / 
 
 ---
 
-## 🚀 Two servers, one repo
+## 🚀 Two servers, one repo — same site on both
 
 | File | Purpose | Requires |
 |:--|:--|:--|
-| **`dev-server.js`** | Local testing & demos | Nothing. Just Node 18+. |
+| **`dev-server.js`** | Local testing & demos | Nothing. Just Node 18+ (22+ for Live voice). |
 | **`server.js`** | Production deployment | `npm install`, `DATABASE_URL`, `SESSION_SECRET` |
 
-Optional production env: `ANTHROPIC_API_KEY`, `SMS_BACKEND_URL`, `SMS_BACKEND_SECRET`,
-`TIMMY_DRIFT_HOURS`.
+**Both serve the identical site** — jungle, comic, setup, Jarvis, gear. The production
+server reuses the same tested services (`services/*.js`) through thin Express routers
+(`routes/gear.js`, `routes/lore.js`, `routes/jarvis_web.js`) and persists via
+`services/store.js` — Postgres when `DATABASE_URL` is set, in-memory otherwise, so it
+boots and serves even before a database is attached.
+
+Optional production env: `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `SMS_BACKEND_URL`,
+`SMS_BACKEND_SECRET`, `TIMMY_DRIFT_HOURS`.
+
+## 🌍 Deploy it yourself — off any third-party platform
+
+The repo is one-click deployable to hosting **you** control. See **[DEPLOY.md](DEPLOY.md)**.
+
+- **`render.yaml`** — Render Blueprint: provisions the web service + Postgres and links them
+- **`Dockerfile`** — universal (Railway, Fly, Cloud Run, your own box)
+- **`migrate.js`** — the build step; runs migrations and ensures the `sturdy_kv` table
+- Keys are set as env vars in your host dashboard; `/setup` shows the manual path in production
 
 ---
 

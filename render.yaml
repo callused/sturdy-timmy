@@ -1,0 +1,50 @@
+# render.yaml — one-click deploy of SturdyBuddy to YOUR Render account.
+# This is a Render Blueprint: push the repo, click "New → Blueprint", point it
+# at your fork, and Render provisions the web service + a Postgres database and
+# wires them together. No Polsia in the loop.
+#
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: sturdybuddy
+    runtime: node
+    plan: starter            # free tier works to start; bump when you have traffic
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true         # every push to your default branch redeploys
+    envVars:
+      - key: NODE_VERSION
+        value: "22"          # 22+ so Jarvis Live's built-in WebSocket client exists
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sturdy-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true  # Render generates a strong secret for you
+      # ── set these yourself in the Render dashboard (never commit them) ──
+      - key: ANTHROPIC_API_KEY
+        sync: false          # Timmy's text brain + tools
+      - key: GEMINI_API_KEY
+        sync: false          # Jarvis Live voice
+      - key: ADMIN_EMAIL
+        sync: false
+      # optional integrations — leave unset if unused
+      - key: SMS_BACKEND_URL
+        sync: false
+      - key: SMS_BACKEND_SECRET
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: SPOTIFY_CLIENT_ID
+        sync: false
+      - key: SPOTIFY_CLIENT_SECRET
+        sync: false
+
+databases:
+  - name: sturdy-db
+    plan: free
+    postgresMajorVersion: "16"

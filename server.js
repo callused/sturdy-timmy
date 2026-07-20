@@ -97,6 +97,12 @@ app.use('/api', require('./routes/friends'));
 app.use('/api', require('./routes/account'));
 app.use('/api', require('./routes/onboarding'));
 app.use('/api', require('./routes/daily_goals'));
+
+// ── The Canopy: jungle site, comic lore, gear, Jarvis, key setup ──
+app.use('/api', require('./routes/gear'));
+app.use('/api', require('./routes/lore'));
+app.use('/api', require('./routes/jarvis_web'));
+
 app.use('/api/admin', require('./routes/admin'));
 
 // Demo page
@@ -328,12 +334,31 @@ app.get('/protocols', trackPageView('/protocols'), (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'protocols.html'));
 });
 
+// ── The Canopy pages ──
+app.get('/jungle', trackPageView('/jungle'), (req, res) => res.sendFile(path.join(__dirname, 'public', 'jungle.html')));
+app.get('/canopy', (req, res) => res.sendFile(path.join(__dirname, 'public', 'jungle.html')));
+app.get('/comic', trackPageView('/comic'), (req, res) => res.sendFile(path.join(__dirname, 'public', 'comic.html')));
+app.get('/setup', (req, res) => res.sendFile(path.join(__dirname, 'public', 'setup.html')));
+app.get('/keys', (req, res) => res.sendFile(path.join(__dirname, 'public', 'setup.html')));
+app.get('/jarvis', trackPageView('/jarvis'), (req, res) => res.sendFile(path.join(__dirname, 'public', 'jarvis.html')));
+
 // TimmyLite — the focus-session SPA at / (registered before static, above)
 
-app.listen(port, () => {
+const server = app.listen(port, () => {
   console.log(`Sturdy server running on port ${port}`);
   // Start waitlist nurture scheduler (Day 3 + Day 7 follow-up emails)
-  require('./routes/waitlist_nurture').startNurtureScheduler();
+  try { require('./routes/waitlist_nurture').startNurtureScheduler(); } catch (e) { console.error('[nurture]', e.message); }
   // Start Timmy drift check-in engine (claude-3-5-haiku → SMS via Vercel backend)
-  require('./services/timmy_engine').startDriftScheduler();
+  try { require('./services/timmy_engine').startDriftScheduler(); } catch (e) { console.error('[drift]', e.message); }
 });
+
+// Jarvis Live: full-duplex voice over WebSocket, attached to the same server.
+try {
+  const wsServer = require('./services/ws-server');
+  const jarvisWeb = require('./routes/jarvis_web');
+  wsServer.attach(server, '/api/jarvis/live', (sock, req) => {
+    Promise.resolve(jarvisWeb.liveSocket(sock, req)).catch((e) => {
+      try { sock.send(JSON.stringify({ type: 'error', message: e.message })); sock.close(1011); } catch (x) {}
+    });
+  });
+} catch (e) { console.error('[ws] live voice attach failed:', e.message); }

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node dev-server.js",
     "start": "node server.js",
-    "test": "node public/js/timmy2/machine.test.js",
+    "test": "node public/js/timmy2/machine.test.js && node services/jarvis-skills.test.js && node services/jarvis-live.test.js && node services/gear.test.js && node services/lore.test.js",
     "build": "npm run migrate",
     "migrate": "node migrate.js"
   },
