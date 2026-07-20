@@ -47,6 +47,16 @@
     padding:5px 11px;background:var(--panel);cursor:pointer;transition:.15s}
   .lane:hover{color:var(--ink);border-color:rgba(124,77,255,.5);background:var(--panel2)}
 
+  .livebtn{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:7px 15px;background:var(--panel);
+    cursor:pointer;transition:.18s;font-family:inherit}
+  .livebtn:hover{color:var(--ink);border-color:rgba(0,229,255,.45)}
+  .livebtn[data-on="1"]{color:#0A0A1A;background:linear-gradient(135deg,var(--cyan),var(--blue));border-color:transparent}
+  .livebtn[data-on="1"] .ldot{background:#0A0A1A;animation:lpulse 1.1s ease-in-out infinite}
+  .livebtn:disabled{opacity:.35;cursor:not-allowed}
+  .ldot{width:7px;height:7px;border-radius:50%;background:#4B4766;flex:none}
+  @keyframes lpulse{50%{opacity:.25}}
+
   /* ── conversation ────────────────────────────────── */
   .convo{display:flex;flex-direction:column;min-height:0}
   #log{flex:1;overflow-y:auto;padding:26px 30px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
@@ -104,6 +114,9 @@
         <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/>
       </svg>
     </button>
+    <button class="livebtn" id="liveBtn" title="Full-duplex voice — Timmy hears and answers continuously">
+      <span class="ldot"></span><span id="liveLabel">Live voice</span>
+    </button>
     <div class="lanes">
       <button class="lane" data-q="Where am I at today?">Discipline</button>
       <button class="lane" data-q="How's my traffic this week?">Analytics</button>
@@ -123,6 +136,7 @@
 </main>
 
 <script src="/js/timmy-avatar.js"></script>
+<script src="/js/jarvis-live.js"></script>
 <script>
 (function () {
   const $ = (s) => document.querySelector(s);
@@ -329,7 +343,84 @@
   document.querySelectorAll('.lane').forEach((b) =>
     b.addEventListener('click', () => ask(b.dataset.q)));
 
+  // ── LIVE MODE: full-duplex audio with Gemini Live ─────────
+  // Same nine tools, same real data store — different brain and a real voice.
+  // While live is on, the avatar's glow comes from Timmy's actual output
+  // waveform, not from word-boundary estimates.
+  const liveBtn = $('#liveBtn'), liveLabel = $('#liveLabel');
+  let live = null, liveRAF = 0;
+
+  function driveGlowFromAudio(analyser) {
+    const buf = new Uint8Array(analyser.frequencyBinCount);
+    cancelAnimationFrame(liveRAF);
+    (function loop() {
+      analyser.getByteTimeDomainData(buf);
+      let sum = 0;
+      for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
+      const rms = Math.sqrt(sum / buf.length);
+      if (rms > 0.008) { timmy.setState('speaking'); timmy.pulse(Math.min(1, rms * 5)); }
+      else if (timmy.state === 'speaking') timmy.setState('listening');
+      liveRAF = requestAnimationFrame(loop);
+    })();
+  }
+
+  async function startLive() {
+    liveBtn.disabled = true;
+    liveLabel.textContent = 'connecting…';
+    live = JarvisLive.create({
+      on: (ev, d) => {
+        if (ev === 'analyser')   driveGlowFromAudio(d.analyser);
+        if (ev === 'ready')      { sys('🎙 Live voice on — <b>' + d.model + '</b>, voice ' + d.voice + '. Just talk.'); setState('listening'); }
+        if (ev === 'transcript' && d.text) {
+          const last = log.lastElementChild;
+          const cls = d.who === 'user' ? 'me' : 'tim';
+          if (last && last.classList.contains(cls) && last.dataset.streaming === '1') last.textContent += d.text;
+          else { const b = bubble(cls, d.text); b.dataset.streaming = '1'; }
+        }
+        if (ev === 'turn_complete') { [...log.children].forEach((c) => c.dataset.streaming = '0'); }
+        if (ev === 'tool')        chip(d.name);
+        if (ev === 'ui')          handleUI(d);
+        if (ev === 'interrupted') setState('listening');
+        if (ev === 'error')       { sys('⚠ ' + d.message); stopLive(); }
+        if (ev === 'closed')      stopLive();
+      }
+    });
+    try {
+      await live.start();
+      liveBtn.dataset.on = '1';
+      liveLabel.textContent = 'Live voice on';
+      micBtn.style.opacity = .3; micBtn.style.pointerEvents = 'none';
+      if (synth) synth.cancel();
+      voiceOn = false;                       // browser TTS steps aside
+    } catch (e) {
+      sys('⚠ Could not start live voice: ' + e.message);
+      stopLive();
+    }
+    liveBtn.disabled = false;
+  }
+
+  function stopLive() {
+    cancelAnimationFrame(liveRAF);
+    if (live) { try { live.stop(); } catch (e) {} live = null; }
+    liveBtn.dataset.on = '0';
+    liveBtn.disabled = false;
+    liveLabel.textContent = 'Live voice';
+    micBtn.style.opacity = ''; micBtn.style.pointerEvents = '';
+    voiceOn = true;
+    setState('idle');
+  }
+
+  liveBtn.onclick = () => (live ? stopLive() : startLive());
+
   // ── boot ──────────────────────────────────────────────────
+  fetch('/api/jarvis/live-status').then((r) => r.json()).then((s) => {
+    if (!s.available) {
+      liveBtn.disabled = true;
+      liveBtn.title = s.reason || 'live voice unavailable';
+      liveLabel.textContent = 'Live voice — ' + (s.key ? 'needs Node 22+' : 'no Gemini key');
+    }
+  }).catch(() => { liveBtn.disabled = true; });
+
   fetch('/api/jarvis/status').then((r) => r.json()).then((s) => {
     $('#dot').className = 'dot' + (s.ai ? ' on' : '');
     $('#brain').textContent = s.ai ? (s.models.fast.split('-').slice(0, 3).join(' ')) : 'no API key';

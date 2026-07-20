@@ -75,25 +75,50 @@ he is explicitly instructed never to invent a number.
 node services/jarvis-skills.test.js     # 23 assertions proving exactly that
 ```
 
-### The conversation stack — four replaceable layers
+### Two brains, one set of tools
 
-A voice agent is four jobs, not one. Fusing them locks you to a single vendor.
+Timmy runs in either mode. **The tools are the asset — the model is a swappable service.**
+Both paths call the same nine skills against the same real data store.
 
-| Layer | Today | Next | Why this way |
-|:--|:--|:--|:--|
-| **Brain** | Claude Haiku 4.5 · Sonnet 5 for depth | — | Tool-calling depth is the product. Timmy's voice already lives here. |
-| **Ears** | Browser `SpeechRecognition` | Dedicated STT | No key, no cost, full Chrome/Edge support |
-| **Mouth** | Browser `SpeechSynthesis` | Real voice model | Swap when *sounding* like Timmy beats the bill |
-| **Transport** | HTTP + SSE token streaming | WebRTC realtime | Only when measured latency proves it — not before |
+| | **Standard** *(default)* | **Live** *(toggle in the UI)* |
+|:--|:--|:--|
+| Brain | Claude Haiku 4.5 · Sonnet 5 | Gemini 2.5 Flash native audio |
+| Ears | Browser `SpeechRecognition` | Raw PCM streamed to the model |
+| Mouth | Browser `SpeechSynthesis` | Native model audio, real voice |
+| Transport | HTTP + SSE tokens | WebSocket, full duplex, barge-in |
+| Turn-taking | Push to talk | Continuous — just talk |
+| Needs | `ANTHROPIC_API_KEY` | `GEMINI_API_KEY` + Node 22+ |
 
-Speech-to-speech models optimize for **latency**. Giving Timmy a task is a **reasoning
-and tool-use** problem first. Keeping the brain separate from the voice costs nothing
-now and means either can be replaced without the agent losing its mind.
+Neither is a rewrite of the other. `services/jarvis-skills.js` is shared verbatim;
+`gemini-live.js` converts the tool schemas on the way out. Turn either off and the
+other still works.
 
-Known browser limits, handled rather than ignored: Chrome cuts utterances at ~15 s
-(speech is chunked and queued), recognition needs a network round trip, Firefox has it
-off by default (feature-detected, falls back to text), and voices differ per OS (best
-available English voice is picked at runtime).
+**In Live mode the avatar's glow is driven by Timmy's real output waveform** through an
+`AnalyserNode` — not by word-boundary estimates. That's the honest version of the light.
+
+### Live audio: the three numbers that break silently
+
+```
+input   raw 16-bit PCM · 16 kHz · little-endian
+output  raw 16-bit PCM · 24 kHz · little-endian     ← 16-BIT at 24 kHz, not "24-bit"
+model   gemini-2.5-flash-native-audio-preview-12-2025   ← not plain "gemini-2.5-flash"
+```
+
+Get any of these wrong and you get noise or silence — **no exception, no error log**.
+`services/jarvis-live.test.js` asserts all three, plus clamping, endianness, the
+resampling ratio, and the schema conversion.
+
+**`MediaRecorder` cannot capture this.** It emits compressed WebM/Opus, not raw PCM.
+Capture goes through an `AudioWorklet`, downsampled and converted to `Int16` by hand.
+
+**No SDK, no `ws`.** Node 22+ ships a WebSocket *client*; the server side is ~120 lines
+of RFC 6455 in `services/ws-server.js`. That is deliberate: an unlisted dependency
+(`@anthropic-ai/sdk`) is what crashed this server at boot and pinned production to a
+three-week-old build. `dev-server.js` stays dependency-free.
+
+Browser limits in Standard mode, handled rather than ignored: Chrome cuts utterances at
+~15 s (speech is chunked and queued), recognition needs a network round trip, Firefox has
+it off by default (feature-detected, falls back to text), and voices differ per OS.
 
 ---
 
@@ -160,15 +185,21 @@ sturdybuddy/
 
 ---
 
-## 🤖 Give Timmy a real brain (optional)
+## 🤖 Give Timmy a brain and a voice
 
 ```bash
-set ANTHROPIC_API_KEY=sk-ant-...        # Windows
-export ANTHROPIC_API_KEY=sk-ant-...     # macOS/Linux
+set ANTHROPIC_API_KEY=sk-ant-...        # Standard mode: reasoning + tools
+set GEMINI_API_KEY=...                  # Live mode:     full-duplex native voice
+node dev-server.js
 ```
 
-Without a key, `/api/timmy/checkin` returns honest fallback lines and reports `ai: false`.
-**It never fakes AI.**
+macOS/Linux: `export` instead of `set`.
+
+Both are optional and independent. Without them Timmy still answers — and says plainly
+that his brain isn't plugged in. **He never fakes AI, and never fakes a number.**
+
+`/api/jarvis/live-status` reports exactly what's missing (`no key` vs `Node 22+ required`),
+and the Live button in the UI disables itself with that reason on it.
 
 ---
 
@@ -204,8 +235,9 @@ No phantom success. This table is the honest state of the build.
 | ✅ **Shipped** | Monkey Room · Boss Battles · Jungle FM · hero loop | `public/js/`, `public/hero/` |
 | ✅ **Shipped** | Timmy Buddy Chrome extension (MV3) | `public/extension/timmy-buddy/` |
 | ✅ **Shipped** | SMS drift check-in engine | `services/timmy_engine.js` |
+| ✅ **Shipped** | Gemini Live full-duplex voice, sharing the same tools | `services/gemini-live.js` |
 | 🟡 **Local only** | Everything above runs on `dev-server.js`; production deploy pending | — |
-| ⬜ **Next** | Real voice model, so Timmy sounds like Timmy | Phase 2 |
+| 🟡 **Untested live** | Live voice needs a `GEMINI_API_KEY` to prove end-to-end | — |
 | ⬜ **Next** | Desktop shell — tray, global hotkey, always-on-top | Phase 3 |
 | ⬜ **Next** | Proactive: Timmy speaks first when a promise breaks | Phase 4 |
 

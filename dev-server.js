@@ -20,6 +20,8 @@ const crypto = require('crypto');
 const url = require('url');
 const jarvisBrain = require('./services/jarvis-brain');
 const jarvisSkills = require('./services/jarvis-skills');
+const geminiLive = require('./services/gemini-live');
+const wsServer = require('./services/ws-server');
 
 const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
@@ -467,6 +469,19 @@ async function api(req, res, pathname, query) {
     case '/api/jarvis/chat':
       return jarvisChat(req, res, me, body);
 
+    case '/api/jarvis/live-status':
+      return send(res, 200, {
+        available: geminiLive.isConfigured() && geminiLive.hasWebSocket(),
+        key: geminiLive.isConfigured(),
+        node_ws: geminiLive.hasWebSocket(),
+        node: process.version,
+        model: geminiLive.MODEL,
+        voice: geminiLive.VOICE,
+        reason: !geminiLive.isConfigured() ? 'GEMINI_API_KEY not set'
+              : !geminiLive.hasWebSocket() ? 'Node 22+ required for the built-in WebSocket client'
+              : null
+      });
+
     default:
       console.log('[dev] unhandled API:', req.method, pathname);
       return send(res, 200, {});
@@ -486,6 +501,62 @@ const server = http.createServer((req, res) => {
     return;
   }
   serveStatic(req, res, pathname);
+});
+
+// ── Jarvis Live: browser  <—PCM—>  this server  <—PCM—>  Gemini Live ──
+// The browser never sees the API key. Tools are the same jarvis-skills the
+// Claude path uses, so both brains act on the same real data.
+wsServer.attach(server, '/api/jarvis/live', (sock, req) => {
+  const me = currentUser(req);
+  const userId = (me && me.id) || 'local';
+  const userName = (me && (me.name || me.first_name)) || 'Philippe';
+
+  const ctrl = (type, data) => sock.send(JSON.stringify({ type, ...data }));
+
+  if (!geminiLive.isConfigured() || !geminiLive.hasWebSocket()) {
+    ctrl('error', {
+      message: !geminiLive.isConfigured()
+        ? 'GEMINI_API_KEY not set — live voice is off. Text and browser voice still work.'
+        : `Node ${process.version} has no built-in WebSocket client. Node 22+ required.`
+    });
+    return sock.close(1011);
+  }
+
+  const uiQueue = [];
+  const ctx = {
+    userId, userName,
+    read: (k) => DB[k],
+    write: (k, v) => { DB[k] = v; saveDB(); },
+    ui: (command, payload) => { uiQueue.push({ command, payload }); ctrl('ui', { command, payload }); }
+  };
+  const skills = jarvisSkills.createSkills(ctx);
+
+  let session;
+  try {
+    session = geminiLive.connect({
+      systemInstruction: jarvisBrain.systemPrompt(userName) + jarvisSkills.memoryPreamble(ctx),
+      toolSchemas: skills.schemas,
+      runTool: (name, args) => skills.run(name, args),
+      onAudio: (pcm24k) => sock.send(pcm24k),                     // binary frame
+      onText:  (text, who) => ctrl('transcript', { text, who }),
+      onEvent: (type, data) => ctrl(type, data)
+    });
+  } catch (e) {
+    ctrl('error', { message: e.message });
+    return sock.close(1011);
+  }
+
+  sock.on('message', (data, isBinary) => {
+    if (isBinary) return session.sendAudio(data);                 // raw 16 kHz PCM up
+    try {
+      const msg = JSON.parse(data);
+      if (msg.type === 'text' && msg.text) session.sendText(msg.text);
+      if (msg.type === 'bye') { session.close(); sock.close(); }
+    } catch (e) { /* ignore malformed control frames */ }
+  });
+
+  sock.on('close', () => { try { session.close(); } catch (e) {} });
+  console.log(`[live] session open for ${userName} (${geminiLive.MODEL})`);
 });
 
 server.listen(PORT, () => {
