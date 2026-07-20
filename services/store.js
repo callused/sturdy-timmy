@@ -49,12 +49,15 @@ async function set(key, val) {
 // jarvis-skills (whose tool handlers call ctx.read/ctx.write synchronously).
 // Persist the dirty keys back afterward.
 async function snapshot(keys) {
+  // Parallelize gets to avoid serial awaits — faster when multiple keys exist.
+  const entries = await Promise.all(keys.map(k => get(k, null).then(v => [k, v])));
   const o = {};
-  for (const k of keys) o[k] = await get(k, null);
+  for (const [k, v] of entries) o[k] = v;
   return o;
 }
 async function persist(obj, keys) {
-  for (const k of keys) await set(k, obj[k]);
+  // Parallelize sets to speed writes when multiple keys need persistence.
+  await Promise.all(keys.map(k => set(k, obj[k])));
 }
 
 module.exports = { get, set, snapshot, persist, hasDb: () => hasDb, usingMemory: () => !pool };
