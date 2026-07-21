@@ -57,15 +57,20 @@
 
   // ── observe the real session timer → world events ──────────
   // (same read-only DOM observation boss-battle uses; zero session logic touched)
+  var timerEl = null, phaseEl = null, timerRegex = /^(\d{2}):(\d{2})$/;
+  function cacheElements() {
+    if (!timerEl) timerEl = document.getElementById('timer-display');
+    if (!phaseEl) phaseEl = document.getElementById('timer-phase-label');
+  }
   function parseTimer() {
-    var el = document.getElementById('timer-display');
-    if (!el) return null;
-    var m = /^(\d{2}):(\d{2})$/.exec(el.textContent.trim());
+    cacheElements();
+    if (!timerEl) return null;
+    var m = timerRegex.exec(timerEl.textContent.trim());
     return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : null;
   }
   function phase() {
-    var el = document.getElementById('timer-phase-label');
-    return el ? el.textContent.trim().toLowerCase() : '';
+    cacheElements();
+    return phaseEl ? phaseEl.textContent.trim().toLowerCase() : '';
   }
 
   var inFocus = false, focusStartedAt = 0, focusPeakSec = 0;
