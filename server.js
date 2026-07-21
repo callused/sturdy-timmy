@@ -136,11 +136,15 @@ app.get('/robots.txt', (req, res) => {
   ].join('\n'));
 });
 
-app.get('/sitemap.xml', (req, res) => {
+// Sitemap cache — regenerate only on date change
+let sitemapCache = { date: null, xml: null };
+
+function generateSitemap() {
   const today = new Date().toISOString().split('T')[0];
-  res.type('application/xml');
-  res.set('Cache-Control', 'public, max-age=3600');
-  res.send(`<?xml version="1.0" encoding="UTF-8"?>
+  if (sitemapCache.date === today && sitemapCache.xml) {
+    return sitemapCache.xml;
+  }
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sturdybuddy.com/</loc>
@@ -208,7 +212,15 @@ app.get('/sitemap.xml', (req, res) => {
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-</urlset>`);
+</urlset>`;
+  sitemapCache = { date: today, xml };
+  return xml;
+}
+
+app.get('/sitemap.xml', (req, res) => {
+  res.type('application/xml');
+  res.set('Cache-Control', 'public, max-age=3600');
+  res.send(generateSitemap());
 });
 
 app.get('/og-image.svg', (req, res) => {
