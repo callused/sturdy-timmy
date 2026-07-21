@@ -31,6 +31,9 @@ const URL_PATTERN = /(https?:\/\/|www\")/i;
 // In-memory rate limit store — TODO: replace with Redis when scaling
 const rateLimitMap = new Map();
 
+// Cache the bad-words Filter instance (stateless, safe to reuse)
+const profanityFilter = new Filter();
+
 function checkRateLimit(sessionId) {
   const now = Date.now();
   const windowMs = 60_000;
@@ -110,8 +113,7 @@ router.post('/study-hall/messages', async (req, res) => {
     return res.status(400).json({ error: "Links aren't allowed in Study Hall." });
   }
 
-  const filter = new Filter();
-  if (filter.isProfane(body)) {
+  if (profanityFilter.isProfane(body)) {
     return res.status(400).json({ error: "Keep it encouraging — Timmy's watching." });
   }
 
