@@ -10,12 +10,14 @@ const MINUTES = 'jarvis_minutes';
 
 router.get('/gear/vitrine', async (req, res) => {
   const ledger = (await store.get(LEDGER, {})) || {};
+  res.set('Cache-Control', 'public, max-age=300, must-revalidate');
   res.json({ gear: gear.vitrine(ledger) });
 });
 
 router.get('/gear/tiers', async (req, res) => {
   const ledger = (await store.get(LEDGER, {})) || {};
   const claimed = (ledger['jersey-firstgen'] || []).length;
+  res.set('Cache-Control', 'public, max-age=300, must-revalidate');
   res.json({
     tiers: gear.TIERS,
     founding_claimed: claimed,

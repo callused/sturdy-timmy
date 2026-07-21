@@ -19,12 +19,17 @@ function artIndex() {
 
 router.get(['/lore/pages', '/lore/chapters'], (req, res) => {
   const pages = lore.pages(artIndex());
+  res.set('Cache-Control', 'public, max-age=3600');
   res.json({ canon: lore.CANON, family: lore.FAMILY, pages, chapters: pages, dev: isLocal(req) });
 });
 
 router.get(['/lore/page', '/lore/chapter'], (req, res) => {
   const c = lore.page(req.query.id);
-  return c ? res.json(c) : res.status(404).json({ error: 'no such page' });
+  if (c) {
+    res.set('Cache-Control', 'public, max-age=3600');
+    return res.json(c);
+  }
+  return res.status(404).json({ error: 'no such page' });
 });
 
 // Local-only: on a hosted server this always 403s — in production you add comic
