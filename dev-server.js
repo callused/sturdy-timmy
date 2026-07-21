@@ -67,16 +67,21 @@ function writeEnvKey(name, value) {
   let lines = [];
   try { if (fs.existsSync(file)) lines = fs.readFileSync(file, 'utf8').split(/\r?\n/); } catch (e) {}
   let found = false;
+  // compile regex once to avoid repeated RegExp construction in the map
+  const re = new RegExp('^\\s*' + name + '\\s*=');
   lines = lines.map((l) => {
-    if (new RegExp('^\\s*' + name + '\\s*=').test(l)) { found = true; return `${name}=${value}`; }
+    if (re.test(l)) { found = true; return `${name}=${value}`; }
     return l;
   });
   if (!found) {
     if (lines.length && lines[lines.length - 1].trim() !== '') lines.push('');
     lines.push(`${name}=${value}`);
   }
-  fs.writeFileSync(file, lines.join('\n'));
+  // set the runtime env immediately, write file asynchronously to avoid blocking
   process.env[name] = value;   // live for this run, so no restart needed for reads via process.env
+  fs.writeFile(file, lines.join('\n'), (err) => {
+    if (err) console.error('[dev] writeEnvKey failed', err.message);
+  });
 }
 
 // comic pages live here; the drag-drop saves into it. Computed lazily because
@@ -114,7 +119,11 @@ let saveTimer = null;
 function saveDB() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
-    try { fs.writeFileSync(DATA_FILE, JSON.stringify(DB, null, 2)); } catch (e) { console.error('[dev] save failed', e.message); }
+    try {
+      fs.writeFile(DATA_FILE, JSON.stringify(DB, null, 2), (err) => {
+        if (err) console.error('[dev] save failed', err.message);
+      });
+    } catch (e) { console.error('[dev] save failed', e.message); }
   }, 150);
 }
 loadDB();
