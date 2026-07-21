@@ -5,8 +5,23 @@ const { upsertPresence, getActiveCount, insertMessage, getRecentMessages, getMes
 const Filter = require('bad-words');
 const OpenAI = require('openai');
 
+function looksLikeGoal(text) {
+  const lower = text.toLowerCase().trim();
+  const goalPatterns = [
+    /^(i'm|im|i am|gonna|going to|working on|need to|gotta|have to|will|plan to|starting|finishing|completing)\b/,
+    /\b(working|building|fixing|creating|writing|studying|learning|finishing|tackling|solving|implementing)\b/,
+    /^(today|this session|right now|next|asap)[\s:,].*\b(finish|complete|work|build|create|fix|solve)/i,
+  ];
+  return goalPatterns.some(p => p.test(lower));
+}
+
 async function detectAndStoreGoal(userId, text) {
   if (!process.env.OPENAI_API_KEY) return;
+  
+  if (!looksLikeGoal(text)) {
+    return;
+  }
+  
   const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
   const resp = await openai.chat.completions.create({
     model: 'gpt-4o-mini',
